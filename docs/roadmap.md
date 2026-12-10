@@ -17,7 +17,7 @@ Order: **F → (C and W, either order or interleaved) → S**. Within a track, g
 - [x] **F4 — Content schema**: Zod schemas + types, `categories.ts`, `npm run schema` → `schema/week.schema.json`. Note: Zod 4, strict objects, 25 tests, `docs/content-model.md`. v3 probe parses; its cleaned copy is already in `tests/fixtures/probe/` (18 `change` fields dropped, `promptVersion` added, since it is required by spec §8 and the v3 prompt predates it). JSON Schema uses named `$defs` only; a test fails when the file is stale.
 F5 (validator + fixtures) is split in two phases (user decision, 2026-12-10):
 - [x] **F5a — Validator**: `npm run validate` with the spec §8 rules, `--base <ref>` immutability check, 22 invalid fixtures, cleaned v1 (RTF → JSON) and v2 probes. Note: v3 passes clean; v1 reproduces the errors found by hand in spec §16. Season files gained `sources[]` (spec gap: seasons cite `sourceIds` but had nowhere to define them). Rules and levels in `docs/content-model.md`.
-- [ ] **F5b — Preview fixture**: preview → `tests/fixtures/weeks/2026-12-07.json` (`contentStatus: fixture`), `docs/fixture-coverage.md` with 0 unmapped lines, and a test that enforces it.
+- [x] **F5b — Preview fixture**: preview → `tests/fixtures/weeks/2026-12-07.json` (`contentStatus: fixture`), `docs/fixture-coverage.md` with 0 unmapped lines, and a test that enforces it. Note: 9 events, 5 rotations, 7 news, 10 deadlines; all times local, no sources (the preview has no URLs), validator clean. 179 lines mapped (131 data, 22 derived, 26 layout). The preview is copied next to the fixture (`2026-12-07.preview.md`) so tests never read `source/`.
 
 ## Track C — Content pipeline (no automation yet)
 
@@ -46,6 +46,7 @@ F5 (validator + fixtures) is split in two phases (user decision, 2026-12-10):
 ## Open decisions
 
 - `tests/fixtures/source/` (dev-investigation backup): keep, or remove once nothing needs it. Decide later.
+- Before W2: how the site gets a week to render while `content/weeks/` is empty (e.g. load the fixture in dev only, or commit it under `content/weeks/` until the first real week). Track W says it "works on fixture/real files already in `content/weeks/`".
 
 ## Later
 
