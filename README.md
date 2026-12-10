@@ -20,6 +20,7 @@ An unofficial, English-language Pokémon GO weekly briefing and event calendar f
 | [`docs/roadmap.md`](docs/roadmap.md) | Phase checklist |
 | [`docs/content-model.md`](docs/content-model.md) | Content files, schema vs validator |
 | [`docs/time-semantics.md`](docs/time-semantics.md) | How times are stored, resolved and shown |
+| [`docs/publishing.md`](docs/publishing.md) | Weekly PR flow: CI, guard, link check, preview comment |
 | [`CLAUDE.md`](CLAUDE.md) | Working rules for Claude Code sessions |
 
 ## Development

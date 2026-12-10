@@ -1,0 +1,119 @@
+// Builds the PR report: guard verdict, validation, link check and week previews (spec §10).
+// Runs in CI from the PR's base checkout (trusted code) and reads the PR head as data only,
+// so a PR cannot change the code that judges it.
+//   --base <dir> --head <dir>          checkouts of the PR base and head
+//   --base-sha <sha> --head-sha <sha>  commits to diff (head checkout needs both)
+//   --out <file>                       full report (job summary)
+//   --comment <file>                   written only when the PR touches content/ (sticky comment)
+//   --label <file>                     guard verdict: weekly-auto | manual
+//   --skip-links                       do not fetch source URLs
+// Exit code 1 when a source link is broken (404/410). Validation failures are reported by the
+// Checks job and do not change this exit code.
+import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { parseArgs } from "node:util";
+import { guardVerdict, parseNameStatus } from "../src/ci/guard.ts";
+import { checkLinks, type LinkResult } from "../src/ci/links.ts";
+import { renderReport, type WeekSection } from "../src/ci/report.ts";
+import { SeasonSchema, WeekSchema, type Week } from "../src/content/schema/index.ts";
+import { compareWithBase, validateContent, type ContentFile, type Issue } from "../src/content/validate/index.ts";
+
+const { values } = parseArgs({
+  options: {
+    base: { type: "string" },
+    head: { type: "string" },
+    "base-sha": { type: "string" },
+    "head-sha": { type: "string" },
+    out: { type: "string" },
+    comment: { type: "string" },
+    label: { type: "string" },
+    "skip-links": { type: "boolean", default: false },
+  },
+});
+for (const name of ["base", "head", "base-sha", "head-sha", "out", "label"] as const) {
+  if (!values[name]) throw new Error(`Missing --${name}`);
+}
+const baseDir = path.resolve(values.base as string);
+const headDir = path.resolve(values.head as string);
+
+const jsonIssues: Issue[] = [];
+async function readContent(root: string, subdir: string): Promise<ContentFile[]> {
+  const dir = path.join(root, "content", subdir);
+  const names = await readdir(dir).then((entries) => entries.filter((name) => name.endsWith(".json")).sort(), () => []);
+  const files: ContentFile[] = [];
+  for (const name of names) {
+    const file = `content/${subdir}/${name}`;
+    try {
+      files.push({ file, data: JSON.parse(await readFile(path.join(dir, name), "utf8")) });
+    } catch (error) {
+      if (root === headDir) jsonIssues.push({ level: "error", rule: "json", file, message: `Not valid JSON: ${(error as Error).message}` });
+    }
+  }
+  return files;
+}
+
+const diff = execFileSync("git", ["-C", headDir, "diff", "--name-status", "--no-renames", `${values["base-sha"]}...${values["head-sha"]}`], { encoding: "utf8" });
+const changes = parseNameStatus(diff);
+const verdict = guardVerdict(changes, (file) => existsSync(path.join(baseDir, file)));
+
+const [headWeeks, headSeasons, baseWeeks] = await Promise.all([
+  readContent(headDir, "weeks"),
+  readContent(headDir, "seasons"),
+  readContent(baseDir, "weeks"),
+]);
+const promptVersion = await readFile(path.join(baseDir, "prompts", "VERSION"), "utf8").then((text) => text.trim(), () => undefined);
+const issues = [
+  ...jsonIssues,
+  ...validateContent({ weeks: headWeeks, seasons: headSeasons, ...(promptVersion === undefined ? {} : { promptVersion }) }),
+  ...compareWithBase(baseWeeks, headWeeks),
+];
+
+const parsedBaseWeeks = baseWeeks.flatMap((file) => {
+  const result = WeekSchema.safeParse(file.data);
+  return result.success ? [{ file: file.file, week: result.data }] : [];
+});
+const previousOf = (week: Week) =>
+  parsedBaseWeeks.filter((entry) => entry.week.id < week.id).sort((a, b) => a.week.id.localeCompare(b.week.id)).at(-1);
+const links = (urls: string[]): Promise<LinkResult[] | null> => (values["skip-links"] ? Promise.resolve(null) : checkLinks(urls));
+
+const changedContent = changes.filter((change) => change.path.startsWith("content/"));
+const weeks: WeekSection[] = [];
+const otherFiles: string[] = [];
+const otherLinks: { file: string; links: LinkResult[] }[] = [];
+for (const change of changedContent) {
+  const data = [...headWeeks, ...headSeasons].find((file) => file.file === change.path)?.data;
+  if (change.status !== "D" && change.path.startsWith("content/weeks/") && data !== undefined) {
+    const parsed = WeekSchema.safeParse(data);
+    const week = parsed.success ? parsed.data : null;
+    const previous = week ? previousOf(week) : undefined;
+    weeks.push({
+      file: change.path,
+      week,
+      issues: issues.filter((issue) => issue.file === change.path),
+      links: week ? await links(week.sources.map((source) => source.url)) : null,
+      ...(previous ? { previous } : {}),
+    });
+    continue;
+  }
+  otherFiles.push(change.path);
+  const season = change.path.startsWith("content/seasons/") ? SeasonSchema.safeParse(data) : null;
+  if (season?.success) {
+    const result = await links(season.data.sources.map((source) => source.url));
+    if (result) otherLinks.push({ file: change.path, links: result });
+  }
+}
+const otherIssues = issues.filter((issue) => otherFiles.includes(issue.file));
+
+const report = renderReport({ verdict, changes, weeks, otherIssues, otherLinks });
+await writeFile(values.out as string, report);
+await writeFile(values.label as string, `${verdict.label}\n`);
+if (values.comment && changedContent.length > 0) await writeFile(values.comment, report);
+
+const allLinks = [...weeks.flatMap((section) => section.links ?? []), ...otherLinks.flatMap((entry) => entry.links)];
+const broken = allLinks.filter((link) => link.outcome === "broken");
+console.log(`Guard: ${verdict.label}. ${verdict.reasons.join(" ")}`);
+console.log(`Content files changed: ${changedContent.length}. Links checked: ${allLinks.length}, broken: ${broken.length}.`);
+for (const link of broken) console.log(`Broken link: ${link.url} (${link.detail})`);
+process.exitCode = broken.length > 0 ? 1 : 0;

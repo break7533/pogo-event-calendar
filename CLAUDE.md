@@ -47,6 +47,13 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 - Fixtures: `tests/fixtures/probe/` (cleaned probe runs), `tests/fixtures/seasons/` (fictional example season), `tests/fixtures/invalid/`, `tests/fixtures/weeks/2026-12-07.json` (dev fixture from the preview briefing, next to its `.preview.md` copy). Test helpers in `tests/support/`.
 - Changing the dev fixture means updating `docs/fixture-coverage.md` too; `tests/fixture-coverage.test.ts` fails on any unmapped line or broken path.
 
+## CI and PRs (`docs/publishing.md`)
+
+- `.github/workflows/ci.yml`: job **Checks** (runs the PR's code, read-only token) and job **PR helpers** (guard label, link check, sticky preview comment; write token for labels/comments only).
+- PR helpers run the **base** branch's `scripts/pr-report.ts` and `src/ci/` against the PR head as data. Never change that job to run code from the PR head.
+- A change to `src/ci/` or `scripts/pr-report.ts` only takes effect on PRs opened after it is merged. To test one before merging, open a throwaway PR whose base is the phase branch.
+- Actions are pinned by commit SHA with the version in a comment.
+
 ## Times (`docs/time-semantics.md`)
 
 - All date/time logic goes through `src/lib/time`. Its functions take the viewer zone and `now` as arguments; only `getViewerTimeZone()` reads the environment.
