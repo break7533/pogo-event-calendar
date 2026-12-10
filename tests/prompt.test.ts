@@ -3,11 +3,14 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { REPORT_MARKER, renderReport } from "../src/ci/report.ts";
 import { CATEGORY_IDS } from "../src/content/categories.ts";
-import { COVERAGE_AREAS, VerificationSchema } from "../src/content/schema/index.ts";
+import { COVERAGE_AREAS, VerificationSchema, WeekSchema } from "../src/content/schema/index.ts";
+import { readFixture } from "./support/fixtures.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const prompt = await readFile(path.join(root, "prompts/weekly-task.md"), "utf8");
+const fixPrompt = await readFile(path.join(root, "prompts/weekly-fix.md"), "utf8");
 const version = (await readFile(path.join(root, "prompts/VERSION"), "utf8")).trim();
 
 /** The string literals of a TypeScript union that starts after `marker`. */
@@ -44,5 +47,57 @@ describe("prompts/weekly-task.md", () => {
     expect(prompt).toContain("create exactly one new file, `content/weeks/<PERIOD_START>.json`");
     expect(prompt).toContain("Open a pull request from that branch into `main`");
     expect(prompt).not.toMatch(/SCHEMA: /);
+  });
+});
+
+describe("prompts/weekly-fix.md", () => {
+  const file = "content/weeks/2026-12-07.json";
+  const changes = [{ status: "A", path: file }];
+  const verdict = { label: "weekly-auto" as const, reasons: ["Adds one new week file."] };
+  const headSha = "0123456789abcdef0123456789abcdef01234567";
+
+  it("uses the version in prompts/VERSION", () => {
+    expect(fixPrompt).toContain(`(prompt ${version})\n`);
+  });
+
+  it("quotes the report exactly as src/ci/report.ts prints it", async () => {
+    const week = WeekSchema.parse(await readFixture("weeks/2026-12-07.json"));
+    const passing = renderReport({ verdict, changes, weeks: [{ file, week, issues: [], links: [] }], otherIssues: [], otherLinks: [], headSha });
+    const failing = renderReport({
+      verdict,
+      changes,
+      weeks: [
+        {
+          file,
+          week,
+          issues: [{ level: "error", rule: "event-outside-period", file, path: "events[0].window", message: "x" }],
+          links: [{ url: "https://example.com/gone", outcome: "broken", status: 404, detail: "HTTP 404" }],
+        },
+      ],
+      otherIssues: [],
+      otherLinks: [],
+      headSha,
+    });
+
+    expect(fixPrompt).toContain(REPORT_MARKER);
+    expect(passing).toContain(REPORT_MARKER);
+    // The readiness check: the prompt describes the line the report prints.
+    expect(fixPrompt).toContain("Checked commit `<sha>`.");
+    expect(passing).toContain(`Checked commit \`${headSha}\`.`);
+    // The pass condition.
+    for (const phrase of ["**Validation:** passed", "0 broken"]) {
+      expect(fixPrompt).toContain(phrase);
+      expect(passing).toContain(phrase);
+    }
+    // The sections the fixer works from.
+    for (const heading of ["#### Validation", "#### Links needing attention"]) {
+      expect(fixPrompt).toContain(heading);
+      expect(failing).toContain(heading);
+    }
+  });
+
+  it("only ever touches the week file on the PR's branch", () => {
+    expect(fixPrompt).toContain("Change only `content/weeks/<PERIOD_START>.json`, on the PR's own branch.");
+    expect(fixPrompt).toContain("never merge, close or comment");
   });
 });

@@ -6,14 +6,34 @@ import { compareWithBase, validateContent, type ContentFile, type Issue } from "
 const v1 = await readFixture("probe/probe-v1-2026-12-13.json");
 const v2 = await readFixture("probe/probe-v2-2026-12-06.json");
 const v3 = await readFixture("probe/probe-v3-2026-12-06.json");
+const c3Run = await readFixture("probe/run-c3-2026-12-06.json");
 const exampleSeason = await readFixture("seasons/example-season.json");
 
 const week = (data: unknown, name: string): ContentFile => ({ file: `content/weeks/${name}`, data });
 const summary = (issues: Issue[]) => issues.map((issue) => `${issue.level} ${issue.rule} ${issue.path ?? "-"}`);
+// v3 cites two schedule/overview pages (listing-url warnings); tests about other rules ignore them.
+const withoutListingWarnings = (issues: Issue[]) => issues.filter((issue) => issue.rule !== "listing-url");
 
 describe("probe runs (real model output)", () => {
-  it("v3 has no issues", () => {
-    expect(validateContent({ weeks: [week(v3, "2026-12-06.json")], seasons: [] })).toEqual([]);
+  it("v3 has no errors, only two schedule/overview pages as sources", () => {
+    expect(summary(validateContent({ weeks: [week(v3, "2026-12-06.json")], seasons: [] }))).toEqual([
+      "warning listing-url sources[14].url",
+      "warning listing-url sources[15].url",
+    ]);
+  });
+
+  it("the first scheduled run (C3, PR #7) shows every mistake found in its review", () => {
+    expect(summary(validateContent({ weeks: [week(c3Run, "2026-12-06.json")], seasons: [] }))).toEqual([
+      "error event-outside-period events[6].window",
+      "error event-outside-period events[7].window",
+      "error event-outside-period events[8].window",
+      "error rotation-outside-period rotations[3].entries[1].window",
+      "warning slug-title events[1].id",
+      "warning id-date news[3].id",
+      "warning listing-url sources[10].url",
+      "warning listing-url sources[11].url",
+      "warning coverage-mismatch validationSummary.coverage.go-pass",
+    ]);
   });
 
   it("v2 only cites a listing page (spec §16)", () => {
@@ -52,7 +72,7 @@ describe("seasons", () => {
       weeks: [week(known, "2026-12-06.json")],
       seasons: [{ file: "content/seasons/example-season.json", data: exampleSeason }],
     });
-    expect(issues).toEqual([]);
+    expect(withoutListingWarnings(issues)).toEqual([]);
   });
 });
 
@@ -64,14 +84,34 @@ describe("fixtures", () => {
       { op: "replace", path: "/startsOn", value: "2026-12-07" },
       { op: "replace", path: "/events/3/sourceIds", value: [] },
     ]);
-    expect(validateContent({ weeks: [week(fixture, "2026-12-07.json")], seasons: [] })).toEqual([]);
+    expect(withoutListingWarnings(validateContent({ weeks: [week(fixture, "2026-12-07.json")], seasons: [] }))).toEqual([]);
   });
 });
 
 describe("warnings", () => {
+  it("flags coverage answers that contradict the items", () => {
+    const contradicted = applyPatch(v3, [
+      { op: "replace", path: "/validationSummary/coverage/hatch-day", value: "included" },
+      { op: "replace", path: "/validationSummary/coverage/community-day", value: "none-announced" },
+    ]);
+    const issues = summary(validateContent({ weeks: [week(contradicted, "2026-12-06.json")], seasons: [] }));
+    expect(issues).toEqual(
+      expect.arrayContaining([
+        "warning coverage-mismatch validationSummary.coverage.hatch-day",
+        "warning coverage-mismatch validationSummary.coverage.community-day",
+      ]),
+    );
+  });
+
+  it("flags an item that cites an official source but is not marked official", () => {
+    const underLabelled = applyPatch(v3, [{ op: "replace", path: "/events/7/verification", value: "single-source" }]);
+    const issues = summary(validateContent({ weeks: [week(underLabelled, "2026-12-06.json")], seasons: [] }));
+    expect(issues).toContain("warning verification events[7].verification");
+  });
+
   it("flags a promptVersion that differs from prompts/VERSION", () => {
     const issues = validateContent({ weeks: [week(v3, "2026-12-06.json")], seasons: [], promptVersion: "2" });
-    expect(summary(issues)).toEqual(["warning prompt-version promptVersion"]);
+    expect(summary(withoutListingWarnings(issues))).toEqual(["warning prompt-version promptVersion"]);
   });
 
   it("flags a reused id whose category changed between weeks", () => {

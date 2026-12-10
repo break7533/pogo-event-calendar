@@ -106,7 +106,7 @@ for (const change of changedContent) {
 }
 const otherIssues = issues.filter((issue) => otherFiles.includes(issue.file));
 
-const report = renderReport({ verdict, changes, weeks, otherIssues, otherLinks });
+const report = renderReport({ verdict, changes, weeks, otherIssues, otherLinks, headSha: values["head-sha"] as string });
 await writeFile(values.out as string, report);
 await writeFile(values.label as string, `${verdict.label}\n`);
 if (values.comment && changedContent.length > 0) await writeFile(values.comment, report);

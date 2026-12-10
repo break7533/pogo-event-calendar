@@ -30,6 +30,8 @@ export type ReportInput = {
   /** Validation issues for other changed content files (seasons, deleted weeks…). */
   otherIssues: Issue[];
   otherLinks: { file: string; links: LinkResult[] }[];
+  /** PR head commit this report checked; the fixer task compares it with the PR's latest commit. */
+  headSha?: string;
 };
 
 const cell = (text: string) => text.replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
@@ -184,6 +186,7 @@ export function renderReport(input: ReportInput): string {
     REPORT_MARKER,
     "## PR report",
     "",
+    ...(input.headSha ? [`Checked commit \`${input.headSha}\`.`, ""] : []),
     verdict.label === "weekly-auto"
       ? `**Guard:** \`weekly-auto\` · ${verdict.reasons.join(" ")}`
       : `**Guard:** \`manual\` (needs a human review and merge)`,

@@ -1,0 +1,23 @@
+{
+  "description": "A rotation entry only starts after the period (a future pool belongs in news).",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/rotations/0/entries/0/window",
+          "value": { "start": { "kind": "local", "at": "2026-12-14T06:00" }, "end": { "kind": "local", "at": "2026-12-20T21:00" } }
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "rotation-outside-period",
+      "path": "rotations[0].entries[0].window",
+      "message": "does not overlap the period 2026-12-06 – 2026-12-13. Rotations list only pools active in the period"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import {
   type TimePoint,
   type TimeWindow,
 } from "../../lib/time/index.ts";
-import type { Week } from "../schema/index.ts";
+import type { CoverageArea, Week } from "../schema/index.ts";
 import { baseName, DATE_SUFFIX_RE, type Report } from "./issues.ts";
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
@@ -88,10 +88,13 @@ function slugWordsMissingFromTitle(id: string, title: string): string[] {
     .filter((word) => !titleWords.some((titleWord) => titleWord.startsWith(word) || word.startsWith(titleWord)));
 }
 
+// …and slugs ending in such a word: "spotlight-hour-schedule", "raid-calendar".
+const LISTING_SUFFIX_RE = /-(?:schedule|schedules|calendar|events|news|list)$/;
+
 function looksLikeListing(url: string): boolean {
   const segments = new URL(url).pathname.split("/").filter(Boolean);
   const last = segments.at(-1)?.toLowerCase();
-  return last === undefined || LISTING_SEGMENTS.has(last);
+  return last === undefined || LISTING_SEGMENTS.has(last) || LISTING_SUFFIX_RE.test(last);
 }
 
 const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
@@ -196,7 +199,14 @@ export function validateWeek(week: Week, context: WeekContext): void {
     }
   });
   week.rotations.forEach((rotation, i) =>
-    rotation.entries.forEach((entry, j) => expectOrdered(entry.window, `rotations[${i}].entries[${j}].window`, `${rotation.id} entry ${j}`)),
+    rotation.entries.forEach((entry, j) => {
+      const path = `rotations[${i}].entries[${j}].window`;
+      expectOrdered(entry.window, path, `${rotation.id} entry ${j}`);
+      if (!overlapsPeriod(entry.window, week.startsOn, week.endsOn)) {
+        const label = entry.label ?? entry.pokemon?.map((pokemon) => pokemon.name).join(", ") ?? `entry ${j}`;
+        report("error", "rotation-outside-period", path, `${rotation.id}: "${label}" (${formatWindow(entry.window).text}) does not overlap the period ${week.startsOn} – ${week.endsOn}. Rotations list only pools active in the period; move a future pool to news.`);
+      }
+    }),
   );
   week.news.forEach((item, i) => {
     expectOrdered(item.occurs, `news[${i}].occurs`, item.id);
@@ -220,8 +230,12 @@ export function validateWeek(week: Week, context: WeekContext): void {
     if (published && item.sourceIds.length === 0) {
       report("error", "missing-source", `${path}.sourceIds`, `${item.id} cites no source. Published items need at least one.`);
     }
-    if (item.verification === "official" && !item.sourceIds.some((id) => sourcesById.get(id)?.type === "official")) {
+    const citesOfficial = item.sourceIds.some((id) => sourcesById.get(id)?.type === "official");
+    if (item.verification === "official" && !citesOfficial) {
       report("error", "official-source", `${path}.verification`, `${item.id} is marked official but cites no official source.`);
+    }
+    if (citesOfficial && (item.verification === "single-source" || item.verification === "corroborated" || item.verification === "unverified")) {
+      report("warning", "verification", `${path}.verification`, `${item.id} cites an official source but is marked ${item.verification}; use "official".`);
     }
     if (item.verification === "corroborated") {
       const hosts = new Set(item.sourceIds.flatMap((id) => {
@@ -289,6 +303,42 @@ export function validateWeek(week: Week, context: WeekContext): void {
   const priorityRanks = week.priorities.map((item) => item.rank).sort((a, b) => a - b);
   if (priorityRanks.some((rank, index) => rank !== index + 1)) {
     report("warning", "priorities", "priorities", `Priority ranks should run 1…${priorityRanks.length} without gaps or repeats; found ${priorityRanks.join(", ")}.`);
+  }
+
+  // --- Coverage answers vs items (warnings) ------------------------------------------------------
+  const inPeriod = (window: TimeWindow) => overlapsPeriod(window, week.startsOn, week.endsOn);
+  const activeEvents = week.events.filter((event) => inPeriod(event.window));
+  const hasEvent = (...categories: string[]) => activeEvents.some((event) => categories.includes(event.category));
+  const activeEntries = (kind: string) =>
+    week.rotations.filter((rotation) => rotation.kind === kind).flatMap((rotation) => rotation.entries.filter((entry) => inPeriod(entry.window)));
+  const raidPokemon = activeEntries("raid").flatMap((entry) => entry.pokemon ?? []);
+  // Areas with a clear matching item; "research" has none and is not checked.
+  const evidence: Partial<Record<CoverageArea, boolean>> = {
+    "community-day": hasEvent("community-day", "community-day-classic"),
+    "spotlight-hour": hasEvent("spotlight-hour"),
+    "raid-hour": hasEvent("raid-hour"),
+    "raid-day": hasEvent("raid-day"),
+    "hatch-day": hasEvent("hatch-day"),
+    "max-monday": hasEvent("max-battles"),
+    "five-star-raids": raidPokemon.some((pokemon) => pokemon.variant !== "mega" && pokemon.variant !== "shadow"),
+    "mega-raids": raidPokemon.some((pokemon) => pokemon.variant === "mega"),
+    "shadow-raids": raidPokemon.some((pokemon) => pokemon.variant === "shadow"),
+    "max-battles": activeEntries("max-battle").length > 0 || hasEvent("max-battles"),
+    "go-battle-league": activeEntries("battle-league").length > 0 || hasEvent("go-battle-league"),
+    "go-pass": activeEvents.some((event) => event.category === "go-pass" || event.pass !== undefined),
+    "limited-events": hasEvent("event", "seasonal-event", "go-tour"),
+    deadlines: week.deadlines.length > 0,
+    news: week.news.length > 0,
+    season: (week.season.detected?.length ?? 0) > 0 || week.season.currentSeasonId !== null,
+  };
+  for (const [area, found] of Object.entries(evidence) as [CoverageArea, boolean][]) {
+    const answer = week.validationSummary.coverage[area];
+    const path = `validationSummary.coverage.${area}`;
+    if (answer === "included" && !found) {
+      report("warning", "coverage-mismatch", path, `Coverage says "${area}" is included, but no matching item is active in the period. Add the item or change the answer.`);
+    } else if (answer === "none-announced" && found) {
+      report("warning", "coverage-mismatch", path, `Coverage says "${area}" has none announced, but the week has a matching item. Change the answer to "included".`);
+    }
   }
 
   // --- Naming (warnings) -------------------------------------------------------------------------
