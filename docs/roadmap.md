@@ -1,7 +1,7 @@
 # Roadmap
 
 Phase checklist. Scope and acceptance criteria for each phase: [`spec.md` §12](spec.md#12-roadmap--acceptance-criteria-one-phase-at-a-time-each-approved-separately).
-One phase per PR. Tick it in the same PR, with a one-line note.
+One phase per branch (`phase/<id>-<slug>`), merged into `main` with `--no-ff` once typecheck, lint, test and build pass; from C1 on, via PR with CI green. Tick the phase on its branch, with a one-line note.
 
 Order: **F → (C and W, either order or interleaved) → S**. Within a track, go in order.
 
@@ -12,7 +12,7 @@ Order: **F → (C and W, either order or interleaved) → S**. Within a track, g
 ## Track F — Foundation (code only, nothing visible)
 
 - [x] **F1 — Repo bootstrap**: README, `.gitignore`, `.nvmrc` (26), MIT `LICENSE`, `CLAUDE.md`, `docs/spec.md`, `docs/roadmap.md`, raw fixtures. Note: probe files renamed to `probe-v1-2026-12-13.rtf.json` (RTF), `probe-v2-2026-12-06.json`, `probe-v3-2026-12-06.json`. Node 26 instead of the plan's 24 (24 is in maintenance LTS).
-- [ ] **F2 — App scaffold**: Vite + React + TS + React Router v7 (prerender, base path), placeholder page, ESLint, Vitest, npm scripts. `package.json` gets `"license": "MIT"`.
+- [x] **F2 — App scaffold**: Vite + React + TS + React Router v8 (prerender, base path), placeholder page, ESLint, Vitest, npm scripts. Note: React Router 8 + TypeScript 6.0 instead of v7 / TS 7 (typescript-eslint supports TS <6.1). Prerender writes pages under the basename folder, so `scripts/hoist-prerendered.ts` (`buildEnd`) moves them to `build/client/` and the SPA fallback becomes `404.html` (pulled forward from W7). Preview checked: `/pogo-event-calendar/` 200 with prerendered HTML.
 - [ ] **F3 — Time library**: `TimePoint` parse/compare/format, local vs zoned, DST + zone edge tests.
 - [ ] **F4 — Content schema**: Zod schemas + types, `categories.ts`, `npm run schema` → `schema/week.schema.json`.
 - [ ] **F5 — Validator + fixtures**: `npm run validate`, invalid fixtures, preview → `tests/fixtures/weeks/2026-12-07.json`, `docs/fixture-coverage.md`, cleaned probe copies in `tests/fixtures/probe/` (v1 RTF → JSON). `source/` stays untouched.
@@ -32,7 +32,7 @@ Order: **F → (C and W, either order or interleaved) → S**. Within a track, g
 - [ ] **W4 — Week pages + history**: `/weeks/:id`, prev/next, notices, identityKey labels.
 - [ ] **W5 — Events + News pages**: cross-week aggregation, URL filters, dated vs pending news.
 - [ ] **W6 — Season theming**: `getActiveSeason`, no-flash head script, neutral fallback, Season page.
-- [ ] **W7 — Prerender all routes**: every content route, `404.html`, base-path checks.
+- [ ] **W7 — Prerender all routes**: every content route, `404.html`, base-path checks. `404.html` already exists from F2 (SPA fallback); check where `.data` files land once routes have loaders.
 
 ## Track S — Switches (each turns on one automation)
 

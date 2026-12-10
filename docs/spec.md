@@ -1,6 +1,6 @@
 # GO Field Guide — Phase 0 Specification
 
-> Copy of the approved Phase 0 plan (2026-12-10). Changes from the original: local absolute paths replaced with repo-relative ones; Node 24 → 26 (decided in F1: 24 is in maintenance LTS); probe fixture files renamed in F1 (mapping in §16); `tests/fixtures/source/` added to the §11 layout. Progress lives in `docs/roadmap.md`.
+> Copy of the approved Phase 0 plan (2026-12-10). Changes from the original: local absolute paths replaced with repo-relative ones; Node 24 → 26 (decided in F1: 24 is in maintenance LTS); probe fixture files renamed in F1 (mapping in §16); `tests/fixtures/source/` added to the §11 layout; React Router v7 → v8 and TypeScript 6.0 (decided in F2: v8 is current; typescript-eslint does not support TS 7 yet). Progress lives in `docs/roadmap.md`.
 
 ## Context
 Brief `go-field-guide-codex-brief.md` defines an editorial Pokémon GO weekly briefing + event calendar (React/TS/Vite, JSON canonical, GitHub Pages). Phase 0 = inspect repo, review brief + preview briefing, produce spec + prompt set, list decisions. Work proceeds in **small stop-safe phases (§12); approving this plan = start F1 only.** The schema probe (Appendix B, runs v1–v3) is done; findings are in §8/§16.
@@ -10,7 +10,7 @@ Brief `go-field-guide-codex-brief.md` defines an editorial Pokémon GO weekly br
 - Clone: **user clones the repo locally**, then starts a **new Claude Code session there** for F1.
 - Name **GO Field Guide**. Audience **English, global**. **US English**.
 - Times: **local unless marked**; viewer always sees own local hour.
-- Routing: **React Router v7 prerender**. Artwork v1: **none stored; CSS treatment + official links**.
+- Routing: **React Router v8 prerender**. Artwork v1: **none stored; CSS treatment + official links**.
 - Coverage: **Sunday → following Sunday (8 days)**; overlap Sunday intentional; homepage = **latest published**.
 - History v1: **all JSON kept in repo** + **week pages with ‹ prev / next ›**. Archive list later.
 - Preview `pokemon_go_weekly_briefing_2026-12-07_to_13.md` = **dev fixture**.
@@ -58,7 +58,7 @@ Brief `go-field-guide-codex-brief.md` defines an editorial Pokémon GO weekly br
 - **Fixture modelling**: all times `local`, `semanticsVerified: false`; `contentStatus: fixture` exempts it from Sunday-ID + source rules.
 
 ## 4. Architecture
-- **Stack**: Vite + React + TS, React Router v7 (framework mode, `ssr:false` + `prerender`), Zod, lucide-react, CSS Modules + custom properties. Vitest + Testing Library, ESLint. npm, Node 26 LTS.
+- **Stack**: Vite + React + TS 6.0, React Router v8 (framework mode, `ssr:false` + `prerender`), Zod, lucide-react, CSS Modules + custom properties. Vitest + Testing Library, ESLint. npm, Node 26 LTS.
 - **Content**: `content/weeks/<id>.json`, `content/seasons/<id>.json`. Build validates all, emits derived index (weeks, latest, prev/next, season table). JSON Schema exported to `schema/week.schema.json` for the ChatGPT task.
 - **History**: files never moved/deleted; new week = new file; "latest" derived.
 - **Routing**: prerender all routes → static HTML, 200s, link previews. `base: /pogo-event-calendar/`. SPA fallback → `404.html`.
@@ -320,7 +320,7 @@ Dependencies: **F → (C and W in either order or interleaved) → S**. Within a
 **F1 — Repo bootstrap.** You: clone locally; copy the preview + three test-run JSONs into `tests/fixtures/source/`; start Claude Code there. I: `README`, `.gitignore`, `.nvmrc` (Node 26), `CLAUDE.md`, `docs/spec.md` (this plan), `docs/roadmap.md`. First commit → `main` (ask first).
 Done when: `main` exists, docs readable, no code yet. (Env note: `gh api` needs the sandbox off — TLS OSStatus -26276.)
 
-**F2 — App scaffold.** Vite + React + TS + React Router v7 (framework mode, `ssr:false`, `prerender`, `base: /pogo-event-calendar/`), one placeholder page, ESLint, Vitest, npm scripts `dev/build/preview/test/lint/typecheck`.
+**F2 — App scaffold.** Vite + React + TS + React Router v8 (framework mode, `ssr:false`, `prerender`, `base: /pogo-event-calendar/`), one placeholder page, ESLint, Vitest, npm scripts `dev/build/preview/test/lint/typecheck`.
 Done when: all scripts pass; `npm run preview` shows the placeholder under the base path.
 
 **F3 — Time library.** `src/lib/time`: parse/compare/format `TimePoint`, `local` vs `zoned` (Intl), date/month/unknown, ranges, "now" helpers. Tests incl. DST + zone edges.
