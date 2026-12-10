@@ -36,6 +36,13 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 - `src/app/` = React Router app directory: `root.tsx`, `routes.ts`, thin route modules in `src/app/routes/` (meta, loaders) that render page components from `src/pages/`.
 - Other code goes in `src/{components,content,lib,theme}` (spec §11). Build/CI scripts in `scripts/`.
 - Unit tests sit next to the code: `*.test.ts(x)`. `tests/` holds fixtures and cross-file tests only. Node-only tests start with `// @vitest-environment node`.
+- Relative imports carry the file extension (`./zone.ts`, `./HomePage.tsx`) and code uses erasable TypeScript only (no enums/namespaces), so `scripts/` can run under plain Node.
+
+## Times (`docs/time-semantics.md`)
+
+- All date/time logic goes through `src/lib/time`. Its functions take the viewer zone and `now` as arguments; only `getViewerTimeZone()` reads the environment.
+- ESLint bans `Date` methods that use the machine zone (`getHours`, `toLocaleString`, …). Tests run with `TZ=Pacific/Chatham`.
+- Display format is fixed for every viewer: day-first, 24-hour ("Sun 13 Dec · 14:00–17:00").
 
 ## Conventions
 
