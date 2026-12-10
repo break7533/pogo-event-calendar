@@ -1,3 +1,4 @@
+// Throwaway C2 test change (do not merge).
 export function HomePage() {
   return (
     <main>
