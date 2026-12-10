@@ -179,6 +179,36 @@
   ],
   "events": [
     {
+      "id": "go-pass-december-2026-12-01",
+      "title": "GO Pass: December",
+      "category": "go-pass",
+      "summary": "December GO Pass progression and reward-claim period.",
+      "status": "scheduled",
+      "scope": "global",
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-01T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2027-01-05T10:00"
+        }
+      },
+      "pass": {
+        "freeRewards": [],
+        "milestones": [],
+        "claimBy": {
+          "kind": "local",
+          "at": "2027-01-07T10:00"
+        }
+      },
+      "verification": "official",
+      "sourceIds": [
+        "s14"
+      ]
+    },
+    {
       "id": "dynamax-deino-during-max-monday-2026-12-07",
       "title": "Dynamax Deino during Max Monday",
       "category": "max-battles",
@@ -1292,7 +1322,8 @@
       "Tropical Paradise was visible in the official December content announcement and Leek Duck event index, but its own official item page and exact event window were not verified; it is not included as a verified event.",
       "Shadow Raid lineup and research coverage could not be fully verified.",
       "The season artwork image itself was not inspected; the theme proposal is an interpretive palette based on the season page's presentation.",
-      "Mega raid rotation omitted because no item-specific source page was verified."
+      "Mega raid rotation omitted because no item-specific source page was verified.",
+      "Fixed by the weekly fix task: ref-unresolved (2 deadline references) and coverage-mismatch (go-pass)."
     ],
     "unresolved": [
       "Tropical Paradise: active early in the period according to the official monthly update teaser and event listing, but exact window and item-specific page were not verified.",
