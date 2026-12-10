@@ -6,5 +6,7 @@ export default defineConfig({
     environment: "jsdom",
     include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts", "tests/**/*.test.ts"],
     setupFiles: ["./vitest.setup.ts"],
+    // An odd machine zone (UTC+13:45, southern DST) makes any accidental use of it fail loudly.
+    env: { TZ: "Pacific/Chatham" },
   },
 });
