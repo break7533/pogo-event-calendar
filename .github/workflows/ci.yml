@@ -1,4 +1,6 @@
 # Checks every pull request (spec §10). Report only: nothing here merges or deploys.
+# Jobs: "Checks" (typecheck, lint, test, validate, build) and "PR helpers" (guard label,
+# link check, preview comment).
 name: CI
 
 on:
@@ -55,3 +57,103 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  # Guard label, link check and preview comment (spec §10). Runs the BASE branch's code on the
+  # PR's files as data, so a PR cannot change the code that judges it. The connector token
+  # cannot edit .github/workflows/, but it can edit scripts/.
+  pr-helpers:
+    name: PR helpers
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write # create the labels
+      pull-requests: write # label the PR, post the comment
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check out base (trusted code)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+
+      - name: Check out PR head (data only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check that the base branch has the helpers
+        id: helpers
+        run: |
+          if [ -f base/scripts/pr-report.ts ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "PR helpers are not on the base branch yet; skipped." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Set up Node
+        if: steps.helpers.outputs.ready == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: base/.nvmrc
+          cache: npm
+          cache-dependency-path: base/package-lock.json
+
+      - name: Install (base)
+        if: steps.helpers.outputs.ready == 'true'
+        working-directory: base
+        run: npm ci
+
+      - name: Build report
+        if: steps.helpers.outputs.ready == 'true'
+        id: report
+        run: |
+          set +e
+          node base/scripts/pr-report.ts --base base --head head --base-sha "$BASE_SHA" --head-sha "$HEAD_SHA" \
+            --out report.md --label label.txt --comment comment.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Label the PR
+        if: steps.helpers.outputs.ready == 'true'
+        run: |
+          gh label create weekly-auto --repo "$REPO" --force --color 0E8A16 \
+            --description "Adds exactly one new week file; eligible for auto-merge"
+          gh label create manual --repo "$REPO" --force --color D4C5F9 \
+            --description "Needs a human review and merge"
+          label="$(cat label.txt)"
+          other="manual"; [ "$label" = "manual" ] && other="weekly-auto"
+          gh pr edit "$PR" --repo "$REPO" --add-label "$label"
+          gh pr edit "$PR" --repo "$REPO" --remove-label "$other" || true
+
+      - name: Post or update the preview comment
+        if: steps.helpers.outputs.ready == 'true'
+        run: |
+          if [ ! -f comment.md ]; then
+            echo "No content files changed; no comment."
+            exit 0
+          fi
+          id="$(gh api "repos/$REPO/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.body | contains("<!-- go-field-guide-pr-report -->")) | .id' | head -n 1)"
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -F body=@comment.md > /dev/null
+          else
+            gh pr comment "$PR" --repo "$REPO" --body-file comment.md
+          fi
+
+      - name: Fail on broken links
+        if: steps.helpers.outputs.ready == 'true' && steps.report.outputs.status != '0'
+        run: |
+          echo "At least one source link is broken (404/410). See the report above."
+          exit 1
