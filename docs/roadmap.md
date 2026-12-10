@@ -28,7 +28,7 @@ F5 (validator + fixtures) is split in two phases (user decision, 2026-12-10):
 
 ## Track W — Website
 
-- [ ] **W1 — Design system + shell**: tokens, fonts, neutral theme, layout, nav, footer, empty pages.
+- [x] **W1 — Design system + shell**: tokens, fonts, neutral theme, layout, nav, footer, empty pages. Note: tokens in `src/theme/tokens.css` (every text pair ≥ 4.5:1, tested), Fraunces (opsz) + Inter self-hosted, `SiteLayout` with skip link, header + mobile menu sheet (disclosure, Escape returns focus), footer disclaimer; This week / Events / News / Season / 404 pages. Playwright + axe in CI: 360/768/1280, one shell per page, no horizontal scroll, 0 serious/critical, keyboard order and focus ring. Found and fixed: `vite preview` served the home HTML for `/events` (page hydrated twice); `scripts/pages-preview.ts` now mimics GitHub Pages (`/dir` → `/dir/`, unknown → `404.html`). `HomePage` renamed `WeekPage` (spec §11).
 - [ ] **W2 — This week, top half**: header, intro, highlights, deadlines aside, 8-day timeline.
 - [ ] **W3 — This week, bottom half**: featured events, other events, rotations, passes, priorities, coming soon, sources.
 - [ ] **W4 — Week pages + history**: `/weeks/:id`, prev/next, notices, identityKey labels.

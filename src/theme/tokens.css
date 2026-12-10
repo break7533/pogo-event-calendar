@@ -1,0 +1,87 @@
+/*
+ * Design tokens (spec §7). Light only in v1. Season tokens start as the neutral fallback;
+ * W6 swaps them for the active season's palette.
+ */
+:root {
+  color-scheme: light;
+
+  /* Neutral */
+  --paper: #faf8f4;
+  --surface: #ffffff;
+  --surface-sunken: #f3f0ea;
+  --ink: #1d1c1a;
+  --ink-muted: #57544e;
+  --rule: #e4e0d8;
+
+  /* Season (neutral fallback) */
+  --season-primary: #3e4c6b;
+  --season-secondary: #c9d1e3;
+  --season-accent: #e8ecf5;
+  --season-background: #f5f7fb;
+  --season-surface: #ffffff;
+  --season-text: #1d2433;
+  --season-border: #d5dbe8;
+  --season-on-primary: #ffffff;
+
+  /* Semantic (always paired with an icon and text) */
+  --status-official: #1f7a4d;
+  --status-caution: #8a5a00;
+  --status-disputed: #b3261e;
+  --status-info: #1f5fa8;
+
+  --focus: #1a5fb4;
+
+  /* Type: scale 1.25 */
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-xs: 0.8125rem; /* 13 */
+  --text-sm: 0.9375rem; /* 15 */
+  --text-body: 1rem; /* 16 mobile, 17 from 640 */
+  --text-lg: 1.3125rem; /* 21 */
+  --text-xl: 1.625rem; /* 26 */
+  --text-2xl: 2.0625rem; /* 33 */
+  --text-3xl: 2.5625rem; /* 41 */
+  --leading-body: 1.6;
+  --leading-tight: 1.15;
+  --measure: 68ch;
+
+  /* Space: 4px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --section-gap: var(--space-7);
+
+  /* Layout */
+  --container: 1200px;
+  --main: 720px;
+  --aside: 300px;
+  --gutter: var(--space-8);
+  --page-inline: var(--space-4);
+  --tap-target: 44px;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 1px 2px rgb(29 28 26 / 0.06), 0 6px 20px rgb(29 28 26 / 0.06);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --text-body: 1.0625rem;
+    --section-gap: var(--space-8);
+    --page-inline: var(--space-6);
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --page-inline: var(--space-8);
+  }
+}

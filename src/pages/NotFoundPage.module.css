@@ -1,0 +1,8 @@
+.back {
+  margin-top: var(--space-6);
+  font-weight: 550;
+}
+
+.back a {
+  color: var(--season-primary);
+}

@@ -2,7 +2,7 @@
 
 An unofficial, English-language Pokémon GO weekly briefing and event calendar for players worldwide.
 
-> **Status:** foundation (Track F). App scaffold with a placeholder page; not deployed yet. Progress: [`docs/roadmap.md`](docs/roadmap.md).
+> **Status:** site shell built (W1); content pages and deployment still to come. Progress: [`docs/roadmap.md`](docs/roadmap.md).
 
 ## How it works (planned)
 
@@ -33,6 +33,7 @@ npm run dev         # dev server: http://localhost:5173/pogo-event-calendar/
 npm run build       # prerendered static site in build/client/
 npm run preview     # serve the build: http://localhost:4173/pogo-event-calendar/
 npm test            # unit tests (Vitest)
+npm run test:e2e    # browser tests at 360/768/1280 with axe (after npm run build; first time: npx playwright install chromium)
 npm run lint        # ESLint
 npm run typecheck   # React Router typegen + tsc
 npm run schema      # regenerate schema/week.schema.json from the Zod schema

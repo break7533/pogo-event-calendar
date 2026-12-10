@@ -32,3 +32,8 @@ Thumbs.db
 # Claude Code (machine-local)
 .claude/settings.local.json
 .claude/.cc-writes/
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
