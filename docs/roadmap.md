@@ -21,7 +21,7 @@ F5 (validator + fixtures) is split in two phases (user decision, 2026-12-10):
 
 ## Track C — Content pipeline (no automation yet)
 
-- [ ] **C1 — CI checks (report only)**: `ci.yml` typecheck · lint · test · validate · build.
+- [x] **C1 — CI checks (report only)**: `ci.yml` typecheck · lint · test · validate · build. Note: one `Checks` job on `pull_request` + `workflow_dispatch`, Node from `.nvmrc`, actions pinned by commit SHA (checkout v7.0.1, setup-node v7.2.0), read-only token without persisted credentials. On PRs, validate also runs `--base origin/<base>` (published weeks unchanged). Verified with a green PR and a deliberately red PR (closed).
 - [ ] **C2 — PR helpers**: link check, preview comment, guard label (`weekly-auto` / `manual`). No merging.
 - [ ] **C3 — Weekly prompt + manual run**: `prompts/`, scoped PAT + GitHub MCP connector (user), one manual ChatGPT run. Verify: approval-pause behaviour on writes.
 - [ ] **C4 — Prompt tuning** (repeatable, optional).
