@@ -44,7 +44,8 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 - After any schema change run `npm run schema` and commit `schema/week.schema.json`; a test fails when it is stale. Prompts change in the same PR as the schema (spec §13).
 - Shape and field formats live in the schema; cross-field and cross-file rules live in the validator (`src/content/validate/`, CLI `npm run validate [-- --dir <root>] [-- --base <ref>]`).
 - A new validator rule gets a fixture in `tests/fixtures/invalid/` (a JSON patch on a valid base plus the expected message) and a row in `docs/content-model.md`.
-- Fixtures: `tests/fixtures/probe/` (cleaned probe runs), `tests/fixtures/seasons/` (fictional example season), `tests/fixtures/invalid/`, `tests/fixtures/weeks/` (F5b). Test helpers in `tests/support/`.
+- Fixtures: `tests/fixtures/probe/` (cleaned probe runs), `tests/fixtures/seasons/` (fictional example season), `tests/fixtures/invalid/`, `tests/fixtures/weeks/2026-12-07.json` (dev fixture from the preview briefing, next to its `.preview.md` copy). Test helpers in `tests/support/`.
+- Changing the dev fixture means updating `docs/fixture-coverage.md` too; `tests/fixture-coverage.test.ts` fails on any unmapped line or broken path.
 
 ## Times (`docs/time-semantics.md`)
 
