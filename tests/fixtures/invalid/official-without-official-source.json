@@ -1,0 +1,23 @@
+{
+  "description": "An event is marked official but only cites a news site.",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/events/3/verification",
+          "value": "official"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "official-source",
+      "path": "events[3].verification",
+      "message": "raid-hour-2026-12-09 is marked official but cites no official source"
+    }
+  ]
+}

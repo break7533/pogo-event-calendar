@@ -1,0 +1,28 @@
+{
+  "description": "A detected season id carries a date suffix.",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/season/detected/0/id",
+          "value": "daydream-destinations-2026-12"
+        },
+        {
+          "op": "replace",
+          "path": "/season/currentSeasonId",
+          "value": "daydream-destinations-2026-12"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "season-id",
+      "path": "season.detected[0].id",
+      "message": "Season id \"daydream-destinations-2026-12\" ends with a date"
+    }
+  ]
+}

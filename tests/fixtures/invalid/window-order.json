@@ -1,0 +1,26 @@
+{
+  "description": "An event ends before it starts.",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/events/3/window/end",
+          "value": {
+            "kind": "local",
+            "at": "2026-12-09T17:00"
+          }
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "window-order",
+      "path": "events[3].window",
+      "message": "raid-hour-2026-12-09 ends before it starts (Wed 9 Dec · 18:00–17:00)"
+    }
+  ]
+}

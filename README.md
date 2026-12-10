@@ -35,6 +35,7 @@ npm test            # unit tests (Vitest)
 npm run lint        # ESLint
 npm run typecheck   # React Router typegen + tsc
 npm run schema      # regenerate schema/week.schema.json from the Zod schema
+npm run validate    # check content/ (weeks + seasons) against the schema and cross-file rules
 ```
 
 ## Site

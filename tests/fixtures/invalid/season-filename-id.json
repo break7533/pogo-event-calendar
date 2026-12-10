@@ -1,0 +1,16 @@
+{
+  "description": "A season file name does not match its id.",
+  "seasons": {
+    "daydream.json": {
+      "from": "seasons/example-season.json",
+      "patch": []
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "filename-id",
+      "message": "File name \"daydream.json\" does not match id \"example-season\""
+    }
+  ]
+}

@@ -27,7 +27,7 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 
 - Node 26 (`.nvmrc`), npm. React 19, React Router v8 framework mode (`ssr: false` + `prerender: true`), Vite 8, TypeScript 6.0, Zod 4, Vitest 5 + Testing Library (jsdom), ESLint 10 + typescript-eslint. Later phases add lucide-react, CSS Modules.
 - Stay on TypeScript 6.0 until typescript-eslint supports TS 7 (its peer range is `<6.1`).
-- `npm run dev | build | preview | test | test:watch | lint | typecheck | schema`. `typecheck` runs `react-router typegen` first. Scripts in `scripts/` run with plain `node scripts/<name>.ts`.
+- `npm run dev | build | preview | test | test:watch | lint | typecheck | schema | validate`. `typecheck` runs `react-router typegen` first. Scripts in `scripts/` run with plain `node scripts/<name>.ts`.
 - Base path `/pogo-event-calendar/`, set once as `basename` in `react-router.config.ts`; `vite.config.ts` reads it.
 - Prerendered pages are written under `build/client/pogo-event-calendar/`. A `buildEnd` hook (`scripts/hoist-prerendered.ts`) moves them to `build/client/`, and the SPA fallback becomes `404.html`. `build/client` is the Pages artifact.
 
@@ -42,7 +42,9 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 
 - `src/content/schema/` (Zod) is the source of truth for the JSON files; types are inferred from it. Objects are strict.
 - After any schema change run `npm run schema` and commit `schema/week.schema.json`; a test fails when it is stale. Prompts change in the same PR as the schema (spec §13).
-- Shape and field formats live in the schema; cross-field and cross-file rules live in the validator (F5).
+- Shape and field formats live in the schema; cross-field and cross-file rules live in the validator (`src/content/validate/`, CLI `npm run validate [-- --dir <root>] [-- --base <ref>]`).
+- A new validator rule gets a fixture in `tests/fixtures/invalid/` (a JSON patch on a valid base plus the expected message) and a row in `docs/content-model.md`.
+- Fixtures: `tests/fixtures/probe/` (cleaned probe runs), `tests/fixtures/seasons/` (fictional example season), `tests/fixtures/invalid/`, `tests/fixtures/weeks/` (F5b). Test helpers in `tests/support/`.
 
 ## Times (`docs/time-semantics.md`)
 

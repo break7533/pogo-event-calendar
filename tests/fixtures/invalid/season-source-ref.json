@@ -1,0 +1,23 @@
+{
+  "description": "A season cites a source that is not in its sources[].",
+  "seasons": {
+    "example-season.json": {
+      "from": "seasons/example-season.json",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/sourceIds/-",
+          "value": "s2"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "ref-unresolved",
+      "path": "sourceIds[1]",
+      "message": "\"s2\" does not match any source in this file"
+    }
+  ]
+}

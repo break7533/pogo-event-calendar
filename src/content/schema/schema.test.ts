@@ -82,7 +82,16 @@ describe("SeasonSchema", () => {
     startsAt: { kind: "local", at: "2026-12-01T10:00" },
     endsAt: { kind: "local", at: "2027-03-01T10:00" },
     verification: "official",
-    sourceIds: [],
+    sourceIds: ["s1"],
+    sources: [
+      {
+        id: "s1",
+        name: "Pokémon GO: Daydream Destinations",
+        url: "https://pokemongolive.com/news/daydream-destinations",
+        type: "official",
+        checkedAt: "2026-12-10",
+      },
+    ],
     theme: { version: 1, light: tokens },
   };
 

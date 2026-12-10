@@ -1,0 +1,32 @@
+{
+  "description": "An event takes place entirely after the period.",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/events/3/window",
+          "value": {
+            "start": {
+              "kind": "local",
+              "at": "2027-03-03T18:00"
+            },
+            "end": {
+              "kind": "local",
+              "at": "2027-03-03T19:00"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "event-outside-period",
+      "path": "events[3].window",
+      "message": "raid-hour-2026-12-09 (Wed 3 Mar · 18:00–19:00) does not overlap the period 2026-12-06 – 2026-12-13"
+    }
+  ]
+}

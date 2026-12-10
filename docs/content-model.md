@@ -7,7 +7,7 @@ The data model is spec §8. The source of truth is the Zod code in `src/content/
 | Path | Schema | Notes |
 |---|---|---|
 | `content/weeks/<startsOn>.json` | `WeekSchema` (`week.ts`) | One per briefing, Sunday → following Sunday. Never moved or deleted. |
-| `content/seasons/<id>.json` | `SeasonSchema` (`season.ts`) | Changed only by manual PR; merging = approval (spec §9). |
+| `content/seasons/<id>.json` | `SeasonSchema` (`season.ts`) | Changed only by manual PR; merging = approval (spec §9). Carries its own `sources[]`. |
 | `schema/week.schema.json` | generated | `npm run schema`. A test fails when it is out of date. |
 | `src/content/categories.ts` | — | Category ids, labels, Lucide icon names. The schema enum is derived from it. |
 
@@ -18,9 +18,37 @@ The data model is spec §8. The source of truth is the Zod code in `src/content/
 - **Enums:** categories, verification levels, statuses, coverage areas (all 17 required) and the other enum fields.
 - **Small limits:** at most 3 highlights (ranks 1–3) and 3 featured events; daily hours must differ.
 
-## What the validator checks (F5, `npm run validate`)
+## What the validator checks
 
-Rules across fields or files: filename = `id`; `startsOn` is a Sunday and `endsOn` = `startsOn` + 7; unique ids; every reference resolves; windows are ordered (`isWindowOrdered`); sources required for published items; `official` needs an official source; season ids exist; theme contrast; published weeks unchanged except `corrections[]`; plus the warnings in spec §8.
+`npm run validate` (`scripts/validate-content.ts`, logic in `src/content/validate/`). Runs the schema first; the rules below run only on schema-valid files. Errors fail (exit code 1); warnings never do.
+
+| Rule | Level | Checks |
+|---|---|---|
+| `json`, `schema` | error | File is JSON and matches the schema. |
+| `filename-id` | error | File name is `<id>.json` (weeks and seasons). |
+| `id-start` | error | Week `id` = `startsOn`. |
+| `period-sunday`, `period-length` | error | Published weeks start on a Sunday and end 7 days later. Fixtures are exempt. |
+| `duplicate-id` | error | Item ids unique within a week; window ids unique within an event. |
+| `ref-unresolved` | error | Every `refId`, `refIds`, `eventId`, `featuredEventIds`, `sourceIds` and `windowId` resolves. |
+| `window-order` | error | No window ends before it starts, for any viewer zone. |
+| `event-outside-period` | error | Every event overlaps the period. |
+| `news-in-period` | error / warning | News starts after the period (error); a month-only start that may overlap is a warning. |
+| `missing-source` | error | Published items cite at least one source. Fixtures are exempt. |
+| `official-source` | error | `official` items cite an official source. |
+| `season-ref` | error | `known` → season in `content/seasons/`; `proposal-required` → in `detected[]`; `missing` → `currentSeasonId` null. |
+| `season-id` | error | Season ids carry no date suffix. |
+| `highlights` | error | Exactly 3 highlights, ranked 1, 2, 3. |
+| `season-overlap` | error | Season files do not overlap in time. |
+| `theme-contrast` | error | Season text pairs (text/background, text/surface, primary/surface) reach 4.5:1, light and dark. |
+| `published-changed`, `published-deleted` | error | With `--base <ref>`: published weeks in `<ref>` are unchanged except appended `corrections[]`. |
+| `verification` | warning | `corroborated` cites two independent sites. |
+| `listing-url` | warning | Sources are an item's own page, not a home, index or listing page. |
+| `slug-title`, `id-date` | warning | Id words appear in the title; the id ends with the start date. |
+| `priorities` | warning | Priority ranks run 1…n. |
+| `prompt-version` | warning | `promptVersion` matches `prompts/VERSION` (when that file exists). |
+| `category-changed` | warning | A reused id keeps its category across weeks. |
+
+Every rule has a fixture in `tests/fixtures/invalid/` (a patch on a valid base plus the expected message), except a few covered by unit tests (`validate.test.ts`).
 
 ## JSON Schema export
 
