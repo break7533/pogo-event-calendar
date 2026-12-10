@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output (Vite / React Router framework mode)
+dist/
+build/
+.react-router/
+coverage/
+
+# Caches
+.vite/
+.eslintcache
+*.tsbuildinfo
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code (machine-local)
+.claude/settings.local.json
+.claude/.cc-writes/

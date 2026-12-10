@@ -1,0 +1,50 @@
+# Roadmap
+
+Phase checklist. Scope and acceptance criteria for each phase: [`spec.md` §12](spec.md#12-roadmap--acceptance-criteria-one-phase-at-a-time-each-approved-separately).
+One phase per PR. Tick it in the same PR, with a one-line note.
+
+Order: **F → (C and W, either order or interleaved) → S**. Within a track, go in order.
+
+## Schema probe
+
+- [x] **Probe v1–v3** (2026-12-10): schema stable for Track F. Findings in spec §16.
+
+## Track F — Foundation (code only, nothing visible)
+
+- [x] **F1 — Repo bootstrap**: README, `.gitignore`, `.nvmrc` (26), MIT `LICENSE`, `CLAUDE.md`, `docs/spec.md`, `docs/roadmap.md`, raw fixtures. Note: probe files renamed to `probe-v1-2026-12-13.rtf.json` (RTF), `probe-v2-2026-12-06.json`, `probe-v3-2026-12-06.json`. Node 26 instead of the plan's 24 (24 is in maintenance LTS).
+- [ ] **F2 — App scaffold**: Vite + React + TS + React Router v7 (prerender, base path), placeholder page, ESLint, Vitest, npm scripts. `package.json` gets `"license": "MIT"`.
+- [ ] **F3 — Time library**: `TimePoint` parse/compare/format, local vs zoned, DST + zone edge tests.
+- [ ] **F4 — Content schema**: Zod schemas + types, `categories.ts`, `npm run schema` → `schema/week.schema.json`.
+- [ ] **F5 — Validator + fixtures**: `npm run validate`, invalid fixtures, preview → `tests/fixtures/weeks/2026-12-07.json`, `docs/fixture-coverage.md`, cleaned probe copies in `tests/fixtures/probe/` (v1 RTF → JSON). `source/` stays untouched.
+
+## Track C — Content pipeline (no automation yet)
+
+- [ ] **C1 — CI checks (report only)**: `ci.yml` typecheck · lint · test · validate · build.
+- [ ] **C2 — PR helpers**: link check, preview comment, guard label (`weekly-auto` / `manual`). No merging.
+- [ ] **C3 — Weekly prompt + manual run**: `prompts/`, scoped PAT + GitHub MCP connector (user), one manual ChatGPT run. Verify: approval-pause behaviour on writes.
+- [ ] **C4 — Prompt tuning** (repeatable, optional).
+
+## Track W — Website
+
+- [ ] **W1 — Design system + shell**: tokens, fonts, neutral theme, layout, nav, footer, empty pages.
+- [ ] **W2 — This week, top half**: header, intro, highlights, deadlines aside, 8-day timeline.
+- [ ] **W3 — This week, bottom half**: featured events, other events, rotations, passes, priorities, coming soon, sources.
+- [ ] **W4 — Week pages + history**: `/weeks/:id`, prev/next, notices, identityKey labels.
+- [ ] **W5 — Events + News pages**: cross-week aggregation, URL filters, dated vs pending news.
+- [ ] **W6 — Season theming**: `getActiveSeason`, no-flash head script, neutral fallback, Season page.
+- [ ] **W7 — Prerender all routes**: every content route, `404.html`, base-path checks.
+
+## Track S — Switches (each turns on one automation)
+
+- [ ] **S1 — Go live (deploy only)**: repo public + Pages via Actions (user), `deploy.yml`.
+- [ ] **S2 — Auto-merge**: `main` ruleset, `automerge` job, deploy dispatch.
+- [ ] **S3 — Season PRs**: detect/propose season, contrast check, "Allow GitHub Actions to create and approve pull requests" (user).
+- [ ] **S4 — Schedule on**: ChatGPT scheduled task, Sundays 10:00 Europe/Lisbon (user). Verify: custom MCP connector works from a *scheduled* task; schedule time zone.
+
+## Open decisions
+
+- `tests/fixtures/source/` (dev-investigation backup): keep, or remove once nothing needs it. Decide later.
+
+## Later
+
+Archive list page · event detail pages · dark mode · display time-zone selector · artwork revisit.
