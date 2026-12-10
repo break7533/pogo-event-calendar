@@ -27,7 +27,7 @@ GitHub → Settings → Developer settings → Personal access tokens → **Fine
 
 A custom connector (developer mode) for GitHub's MCP server, `https://api.githubcopilot.com/mcp/`, authenticated with the token. The research task needs `create_branch`, `create_or_update_file` and `create_pull_request`; the fix task also reads pull requests, their comments and files.
 
-Verified in C3 (2026-12-10): a **scheduled** task with this connector opened the PR by itself, with **no approval pauses**, and the full prompt (about 18,000 characters) fit. Prompt 2 is about 20,000 characters; check it still fits.
+Verified in C3 (2026-12-10): a **scheduled** task with this connector opened the PR by itself, with **no approval pauses**, and the full prompt (about 18,000 characters) fit; prompt 2 (about 20,000) fit too. Prompt 3 is about 22,000 characters; check it still fits.
 
 ### 3. The two scheduled tasks
 

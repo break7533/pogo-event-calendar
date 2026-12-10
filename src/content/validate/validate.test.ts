@@ -7,18 +7,29 @@ const v1 = await readFixture("probe/probe-v1-2026-12-13.json");
 const v2 = await readFixture("probe/probe-v2-2026-12-06.json");
 const v3 = await readFixture("probe/probe-v3-2026-12-06.json");
 const c3Run = await readFixture("probe/run-c3-2026-12-06.json");
+const c4Run = await readFixture("probe/run-c4-2026-12-06.json");
 const exampleSeason = await readFixture("seasons/example-season.json");
 
 const week = (data: unknown, name: string): ContentFile => ({ file: `content/weeks/${name}`, data });
 const summary = (issues: Issue[]) => issues.map((issue) => `${issue.level} ${issue.rule} ${issue.path ?? "-"}`);
-// v3 cites two schedule/overview pages (listing-url warnings); tests about other rules ignore them.
-const withoutListingWarnings = (issues: Issue[]) => issues.filter((issue) => issue.rule !== "listing-url");
+// v3's own warnings (two schedule/overview pages, the Sunday Max Battle pool); tests about other rules ignore them.
+const withoutListingWarnings = (issues: Issue[]) => issues.filter((issue) => issue.rule !== "listing-url" && issue.rule !== "rotation-gap");
 
 describe("probe runs (real model output)", () => {
-  it("v3 has no errors, only two schedule/overview pages as sources", () => {
+  it("v3 has no errors, only two schedule/overview pages and a missing Sunday Max Battle pool", () => {
     expect(summary(validateContent({ weeks: [week(v3, "2026-12-06.json")], seasons: [] }))).toEqual([
+      "warning rotation-gap rotations[1].entries",
       "warning listing-url sources[14].url",
       "warning listing-url sources[15].url",
+    ]);
+  });
+
+  it("the fixed prompt-2 run (C4, PR #10) passes but misses the pools before mid-week changes", () => {
+    expect(summary(validateContent({ weeks: [week(c4Run, "2026-12-06.json")], seasons: [] }))).toEqual([
+      "warning rotation-gap rotations[0].entries",
+      "warning rotation-gap rotations[1].entries",
+      "warning rotation-gap rotations[2].entries",
+      "warning rotation-gap rotations[4].entries",
     ]);
   });
 
@@ -30,14 +41,20 @@ describe("probe runs (real model output)", () => {
       "error rotation-outside-period rotations[3].entries[1].window",
       "warning slug-title events[1].id",
       "warning id-date news[3].id",
+      "warning rotation-gap rotations[0].entries",
+      "warning rotation-gap rotations[1].entries",
+      "warning rotation-gap rotations[3].entries",
+      "warning rotation-gap rotations[4].entries",
       "warning listing-url sources[10].url",
       "warning listing-url sources[11].url",
       "warning coverage-mismatch validationSummary.coverage.go-pass",
     ]);
   });
 
-  it("v2 only cites a listing page (spec §16)", () => {
+  it("v2 cites a listing page (spec §16) and misses the pools before mid-week changes", () => {
     expect(summary(validateContent({ weeks: [week(v2, "2026-12-06.json")], seasons: [] }))).toEqual([
+      "warning rotation-gap rotations[0].entries",
+      "warning rotation-gap rotations[1].entries",
       "warning listing-url sources[5].url",
     ]);
   });

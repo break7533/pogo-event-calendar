@@ -17,6 +17,8 @@ import { baseName, DATE_SUFFIX_RE, type Report } from "./issues.ts";
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
 // Fixed-offset zones at both ends of the world's offsets (UTC−12, UTC+14).
 const EXTREME_ZONES = ["Etc/GMT+12", "Etc/GMT-14"] as const;
+// A rotation whose first entry starts more than this after the period starts has a gap.
+const ROTATION_GAP_MS = 12 * 3_600_000;
 // Last URL path segments that mark an index or listing page, not an item's own page.
 const LISTING_SEGMENTS = new Set(["events", "news", "calendar", "blog", "posts", "latest", "schedule", "articles"]);
 
@@ -208,6 +210,25 @@ export function validateWeek(week: Week, context: WeekContext): void {
       }
     }),
   );
+  // A pool that only starts well after the period starts leaves its first days uncovered:
+  // usually the previous pool (e.g. bosses "until Tuesday") is missing.
+  week.rotations.forEach((rotation, i) => {
+    const firstStart = (zone: string) => {
+      const starts = rotation.entries.map((entry) => startEdge(entry.window.start, zone));
+      return starts.length === 0 || starts.some((start) => start === null) ? null : Math.min(...(starts as number[]));
+    };
+    const late = EXTREME_ZONES.every((zone) => {
+      const start = firstStart(zone);
+      const periodStart = startEdge(day(week.startsOn), zone) ?? 0;
+      return start !== null && start - periodStart > ROTATION_GAP_MS;
+    });
+    if (!late) return;
+    const earliest = [...rotation.entries].sort(
+      (a, b) => (startEdge(a.window.start, "Etc/UTC") ?? 0) - (startEdge(b.window.start, "Etc/UTC") ?? 0),
+    )[0];
+    const startText = earliest ? formatTimePoint(earliest.window.start).text : "";
+    report("warning", "rotation-gap", `rotations[${i}].entries`, `${rotation.id}: the earliest entry starts ${startText}, so the pool active at the start of the period (${week.startsOn}) is missing. Add it as its own entry (e.g. bosses "until Tuesday").`);
+  });
   week.news.forEach((item, i) => {
     expectOrdered(item.occurs, `news[${i}].occurs`, item.id);
     item.parts?.forEach((part, j) => expectOrdered(part.occurs, `news[${i}].parts[${j}].occurs`, `${item.id} part "${part.label}"`));
