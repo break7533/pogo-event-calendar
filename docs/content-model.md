@@ -33,6 +33,7 @@ The data model is spec §8. The source of truth is the Zod code in `src/content/
 | `window-order` | error | No window ends before it starts, for any viewer zone. |
 | `event-outside-period` | error | Every event overlaps the period. |
 | `rotation-outside-period` | error | Every rotation entry overlaps the period (a future pool is news). |
+| `rotation-gap` | warning | A rotation covers the start of the period: its first entry starts no more than 12 hours after it (otherwise the pool before a mid-week change is missing). |
 | `news-in-period` | error / warning | News starts after the period (error); a month-only start that may overlap is a warning. |
 | `missing-source` | error | Published items cite at least one source. Fixtures are exempt. |
 | `official-source` | error | `official` items cite an official source. |

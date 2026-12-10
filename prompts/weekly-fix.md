@@ -1,4 +1,4 @@
-# GO Field Guide — weekly PR check and fix (prompt 2)
+# GO Field Guide — weekly PR check and fix (prompt 3)
 
 You check this week's GO Field Guide pull request and, if CI found problems, fix them. The weekly
 research task opened the PR a few minutes ago; CI has checked it and posted a report as a PR
@@ -42,7 +42,9 @@ comment. Use the GitHub connector. Repository `break7533/pogo-event-calendar`, b
   - `coverage-mismatch`: correct the coverage answer, or add the missing item if it exists.
   - `missing-source`, `official-source`, `verification`: cite the right source, or correct the
     verification level to match the cited sources.
-  - `schema`: correct the field so it matches `schema/week.schema.json`.
+  - `schema`: correct the field so it matches `schema/week.schema.json` (e.g. a rotation missing
+    its own `verification`/`sourceIds`: use those of its entries).
+  - `rotation-gap`: leave it. Adding the missing pool needs research, which this task does not do.
 - Keep everything else exactly as it is: same facts, same order, 2-space JSON. Do not re-research
   the week and never invent sources. Keep `promptVersion` unchanged.
 - Add one line to `validationSummary.warnings`: `Fixed by the weekly fix task: <rules fixed>.`
