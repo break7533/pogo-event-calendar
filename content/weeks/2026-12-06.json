@@ -1011,6 +1011,11 @@
           ],
           "note": "The daily boss order has not been announced."
         }
+      ],
+      "verification": "official",
+      "sourceIds": [
+        "s3",
+        "s10"
       ]
     },
     {
@@ -1046,6 +1051,10 @@
             "s2"
           ]
         }
+      ],
+      "verification": "single-source",
+      "sourceIds": [
+        "s2"
       ]
     },
     {
@@ -1081,6 +1090,10 @@
             "s11"
           ]
         }
+      ],
+      "verification": "single-source",
+      "sourceIds": [
+        "s11"
       ]
     },
     {
@@ -1116,6 +1129,10 @@
             "s12"
           ]
         }
+      ],
+      "verification": "single-source",
+      "sourceIds": [
+        "s12"
       ]
     },
     {
@@ -1147,6 +1164,11 @@
             "s14"
           ]
         }
+      ],
+      "verification": "official",
+      "sourceIds": [
+        "s13",
+        "s14"
       ]
     }
   ],
@@ -1520,7 +1542,8 @@
       "No official standalone announcement for the December 9 Raid Hour or December 10 Starly Spotlight Hour was located; both are single-source Tier 2.",
       "The daily order of the eight five-star raid bosses is not announced.",
       "The Minior Core colors debuting in each hemisphere during the Geminids are not named in the official announcement.",
-      "The complete Max Battle pool, lower-tier raid rotations, and all free/paid research opportunities were not exhaustively verified."
+      "The complete Max Battle pool, lower-tier raid rotations, and all free/paid research opportunities were not exhaustively verified.",
+      "Fixed by the weekly fix task: schema (added rotation-level verification and sourceIds to all 5 rotations)."
     ],
     "unresolved": [
       "Research coverage remains not-verified: free Timed/Special Research and paid research beyond the identified Community Day ticket were not fully checked.",
