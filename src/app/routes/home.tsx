@@ -1,12 +1,8 @@
-import { HomePage } from "../../pages/HomePage.tsx";
+import { WeekPage } from "../../pages/WeekPage.tsx";
+import { pageMeta } from "../meta.ts";
 
-export function meta() {
-  return [
-    { title: "GO Field Guide" },
-    { name: "description", content: "Unofficial Pokémon GO weekly briefing and event calendar." },
-  ];
-}
+export const meta = () => pageMeta("This week");
 
 export default function Home() {
-  return <HomePage />;
+  return <WeekPage />;
 }

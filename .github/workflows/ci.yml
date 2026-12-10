@@ -1,6 +1,6 @@
 # Checks every pull request (spec §10). Report only: nothing here merges or deploys.
-# Jobs: "Checks" (typecheck, lint, test, validate, build) and "PR helpers" (guard label,
-# link check, preview comment).
+# Jobs: "Checks" (typecheck, lint, test, validate, build, end-to-end) and "PR helpers"
+# (guard label, link check, preview comment).
 name: CI
 
 on:
@@ -57,6 +57,12 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end (shell, keyboard, accessibility)
+        run: npm run test:e2e
 
   # Guard label, link check and preview comment (spec §10). Runs the BASE branch's code on the
   # PR's files as data, so a PR cannot change the code that judges it. The connector token

@@ -25,18 +25,25 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 
 ## Stack and commands
 
-- Node 26 (`.nvmrc`), npm. React 19, React Router v8 framework mode (`ssr: false` + `prerender: true`), Vite 8, TypeScript 6.0, Zod 4, Vitest 5 + Testing Library (jsdom), ESLint 10 + typescript-eslint. Later phases add lucide-react, CSS Modules.
+- Node 26 (`.nvmrc`), npm. React 19, React Router v8 framework mode (`ssr: false` + `prerender: true`), Vite 8, TypeScript 6.0, Zod 4, CSS Modules + custom properties, lucide-react, self-hosted Fraunces + Inter (`@fontsource-variable`), Vitest 5 + Testing Library (jsdom), Playwright + axe (Chromium), ESLint 10 + typescript-eslint.
 - Stay on TypeScript 6.0 until typescript-eslint supports TS 7 (its peer range is `<6.1`).
-- `npm run dev | build | preview | test | test:watch | lint | typecheck | schema | validate`. `typecheck` runs `react-router typegen` first. Scripts in `scripts/` run with plain `node scripts/<name>.ts`.
+- `npm run dev | build | preview | test | test:watch | test:e2e | lint | typecheck | schema | validate`. `typecheck` runs `react-router typegen` first. `test:e2e` needs `npm run build` first. Scripts in `scripts/` run with plain `node scripts/<name>.ts`.
 - Base path `/pogo-event-calendar/`, set once as `basename` in `react-router.config.ts`; `vite.config.ts` reads it.
 - Prerendered pages are written under `build/client/pogo-event-calendar/`. A `buildEnd` hook (`scripts/hoist-prerendered.ts`) moves them to `build/client/`, and the SPA fallback becomes `404.html`. `build/client` is the Pages artifact.
+- `vite preview` behaves like GitHub Pages (`scripts/pages-preview.ts`): `/dir` → 301 `/dir/`, unknown paths → `404.html` with status 404. Without it the preview serves the home HTML for `/dir` and the page hydrates twice.
+
+## UI (spec §7, §11)
+
+- Design tokens are CSS custom properties in `src/theme/tokens.css` (neutral, season fallback, status, type, space, layout, shape); `src/theme/tokens.test.ts` checks every text pair reaches 4.5:1. Components use CSS Modules and tokens only, no raw colors.
+- Every route renders inside `SiteLayout` (skip link, header + primary nav, main, footer disclaimer), including the error boundary.
+- Browser tests in `tests/e2e/*.spec.ts` run at 360/768/1280: one shell per page, no horizontal scroll, axe 0 serious/critical, keyboard order and focus ring. New pages get added to them.
 
 ## Code layout
 
 - `src/app/` = React Router app directory: `root.tsx`, `routes.ts`, thin route modules in `src/app/routes/` (meta, loaders) that render page components from `src/pages/`.
 - Other code goes in `src/{components,content,lib,theme}` (spec §11). Build/CI scripts in `scripts/`.
 - Unit tests sit next to the code: `*.test.ts(x)`. `tests/` holds fixtures and cross-file tests only. Node-only tests start with `// @vitest-environment node`.
-- Relative imports carry the file extension (`./zone.ts`, `./HomePage.tsx`) and code uses erasable TypeScript only (no enums/namespaces), so `scripts/` can run under plain Node.
+- Relative imports carry the file extension (`./zone.ts`, `./WeekPage.tsx`) and code uses erasable TypeScript only (no enums/namespaces), so `scripts/` can run under plain Node.
 
 ## Content schema (`docs/content-model.md`)
 
@@ -80,4 +87,5 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 - `git push` needs the sandbox off (SSH keys are not readable inside it). `git config` writes to `.git/config` also need it.
 - Harmless sandbox noise: Node prints `failed to copy trust settings of system certificate`; the dev server logs `EMFILE` watcher errors (none outside the sandbox).
 - The sandbox can't list or kill processes from earlier commands. Stop dev/preview servers in the same command that started them (`... & PID=$!; ...; kill $PID`).
+- Playwright's Chromium crashes inside the sandbox (SIGTRAP): run `npm run test:e2e` unsandboxed. Bind servers to `127.0.0.1`; `vite preview` on `localhost` may listen on IPv6 only.
 - `origin` uses SSH: `git@github.com:break7533/pogo-event-calendar.git`. Repo-local `user.email` is the GitHub noreply address.

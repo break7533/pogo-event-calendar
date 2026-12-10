@@ -1,0 +1,115 @@
+.header {
+  position: relative;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: var(--container);
+  min-height: 64px;
+  margin-inline: auto;
+  padding-inline: var(--page-inline);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--ink);
+  padding-block: var(--space-3);
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: var(--text-sm);
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.nav {
+  display: none;
+}
+
+.nav[data-open="true"] {
+  display: block;
+  position: absolute;
+  inset: 100% 0 auto;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: var(--shadow-card);
+}
+
+.list {
+  margin: 0;
+  padding: var(--space-2) var(--page-inline) var(--space-4);
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  padding-inline: var(--space-2);
+  border-left: 3px solid transparent;
+  font-weight: 550;
+  text-decoration: none;
+  color: var(--ink-muted);
+}
+
+.link:hover {
+  color: var(--ink);
+}
+
+.link[aria-current="page"] {
+  color: var(--season-primary);
+  border-left-color: var(--season-primary);
+}
+
+@media (min-width: 640px) {
+  .menuButton {
+    display: none;
+  }
+
+  .nav,
+  .nav[data-open="true"] {
+    display: block;
+    position: static;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .list {
+    display: flex;
+    gap: var(--space-5);
+    padding: 0;
+  }
+
+  .link {
+    min-height: 64px;
+    padding-inline: 0;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    font-size: var(--text-sm);
+  }
+
+  .link[aria-current="page"] {
+    border-bottom-color: var(--season-primary);
+  }
+}
