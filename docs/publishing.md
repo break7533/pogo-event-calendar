@@ -4,12 +4,13 @@ How a weekly briefing gets from the ChatGPT task to the site (spec §10). Phases
 
 ## Flow
 
-1. **ChatGPT task** (C3; scheduled in S4): researches the week, then through the GitHub connector creates `week/<id>-<HHMM>`, commits `content/weeks/<id>.json` and opens a PR. Nothing else.
-2. **CI** (`.github/workflows/ci.yml`, on every PR):
-   - **Checks**: typecheck, lint, test, `npm run validate` (with `--base origin/<base>`, so published weeks stay unchanged), build.
+1. **Research task** (ChatGPT, `prompts/weekly-task.md`): researches the week, then through the GitHub connector creates `week/<id>-<HHMM>`, commits `content/weeks/<id>.json` and opens a PR. Nothing else.
+2. **CI** (`.github/workflows/ci.yml`, on every PR and every push to it):
+   - **Checks**: typecheck, lint, test, `npm run validate` (with `--base origin/<base>`, so published weeks stay unchanged), build, browser tests.
    - **PR helpers**: guard label, link check, preview comment (below).
-3. **Auto-merge** (S2): only `weekly-auto` PRs with every check green. Everything else waits for a human.
-4. **Deploy** (S1): GitHub Pages from `main`.
+3. **Fix task** (ChatGPT, `prompts/weekly-fix.md`, a few minutes later; added in C4): finds the week's PR and reads the report comment. It goes on only if the report checked the PR's latest commit (otherwise CI is not done and it stops). If validation failed, it fixes the listed issues in the same file, as one commit on the same branch; CI then runs again. It never merges, closes, comments, or touches other files, so the PR still adds exactly one file and stays `weekly-auto`.
+4. **Auto-merge** (S2): only `weekly-auto` PRs with every check green. Everything else waits for a human.
+5. **Deploy** (S1): GitHub Pages from `main`.
 
 ## Guard (`src/ci/guard.ts`)
 

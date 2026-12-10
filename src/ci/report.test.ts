@@ -36,7 +36,7 @@ describe("renderReport", () => {
   });
 
   it("summarizes validation and links, listing only the problems", () => {
-    expect(report).toContain("**Validation:** failed (5 errors, 5 warnings) · **Links:** 2 checked: 1 ok, 1 broken, 0 warnings");
+    expect(report).toContain("**Validation:** failed (5 errors, 9 warnings) · **Links:** 2 checked: 1 ok, 1 broken, 0 warnings");
     expect(report).toContain('- **error** `ref-unresolved` at `deadlines[7].eventId`: "go-pass-december-2026-12-01" does not match any event in this week.');
     expect(report).toContain("| **broken**: HTTP 404 (page not found) |");
     expect(report).not.toContain("| **ok**");
@@ -55,6 +55,12 @@ describe("renderReport", () => {
     expect(report).toContain("### Week 13–20 Dec · ");
     expect(report).toContain("| Sat 12 Dec · 14:00 – Sun 13 Dec · 17:00 | December Community Day 2026 | Community Day | official | continuing |");
     expect(report).toContain("| season | **not-verified** |");
+  });
+
+  it("names the commit it checked, for the fixer task", () => {
+    const sha = "0123456789abcdef0123456789abcdef01234567";
+    const withSha = renderReport({ verdict: guardVerdict(changes, () => false), changes, weeks: [], otherIssues: [], otherLinks: [], headSha: sha });
+    expect(withSha).toContain(`## PR report\n\nChecked commit \`${sha}\`.\n\n**Guard:**`);
   });
 
   it("explains a manual verdict", () => {

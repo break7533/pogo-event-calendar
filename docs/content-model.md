@@ -32,6 +32,7 @@ The data model is spec §8. The source of truth is the Zod code in `src/content/
 | `ref-unresolved` | error | Every `refId`, `refIds`, `eventId`, `featuredEventIds`, `sourceIds` and `windowId` resolves. |
 | `window-order` | error | No window ends before it starts, for any viewer zone. |
 | `event-outside-period` | error | Every event overlaps the period. |
+| `rotation-outside-period` | error | Every rotation entry overlaps the period (a future pool is news). |
 | `news-in-period` | error / warning | News starts after the period (error); a month-only start that may overlap is a warning. |
 | `missing-source` | error | Published items cite at least one source. Fixtures are exempt. |
 | `official-source` | error | `official` items cite an official source. |
@@ -41,12 +42,13 @@ The data model is spec §8. The source of truth is the Zod code in `src/content/
 | `season-overlap` | error | Season files do not overlap in time. |
 | `theme-contrast` | error | Season text pairs (text/background, text/surface, primary/surface) reach 4.5:1, light and dark. |
 | `published-changed`, `published-deleted` | error | With `--base <ref>`: published weeks in `<ref>` are unchanged except appended `corrections[]`. |
-| `verification` | warning | `corroborated` cites two independent sites. |
-| `listing-url` | warning | Sources are an item's own page, not a home, index or listing page. |
+| `verification` | warning | `corroborated` cites two independent sites; an item citing an official source is marked `official`. |
+| `listing-url` | warning | Sources are an item's own page, not a home, index, listing or schedule page (`/events`, `…-schedule`). |
 | `slug-title`, `id-date` | warning | Id words appear in the title; the id ends with the start date. |
 | `priorities` | warning | Priority ranks run 1…n. |
 | `prompt-version` | warning | `promptVersion` matches `prompts/VERSION` (when that file exists). |
 | `category-changed` | warning | A reused id keeps its category across weeks. |
+| `coverage-mismatch` | warning | A coverage answer matches the items: "included" has a matching item active in the period; "none-announced" has none. |
 
 Every rule has a fixture in `tests/fixtures/invalid/` (a patch on a valid base plus the expected message), except a few covered by unit tests (`validate.test.ts`).
 
