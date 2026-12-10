@@ -18,6 +18,8 @@ An unofficial, English-language Pokémon GO weekly briefing and event calendar f
 |---|---|
 | [`docs/spec.md`](docs/spec.md) | Full specification: architecture, data model, design, publishing, phases |
 | [`docs/roadmap.md`](docs/roadmap.md) | Phase checklist |
+| [`docs/content-model.md`](docs/content-model.md) | Content files, schema vs validator |
+| [`docs/time-semantics.md`](docs/time-semantics.md) | How times are stored, resolved and shown |
 | [`CLAUDE.md`](CLAUDE.md) | Working rules for Claude Code sessions |
 
 ## Development
@@ -32,6 +34,7 @@ npm run preview     # serve the build: http://localhost:4173/pogo-event-calendar
 npm test            # unit tests (Vitest)
 npm run lint        # ESLint
 npm run typecheck   # React Router typegen + tsc
+npm run schema      # regenerate schema/week.schema.json from the Zod schema
 ```
 
 ## Site

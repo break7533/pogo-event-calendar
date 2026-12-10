@@ -25,9 +25,9 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 
 ## Stack and commands
 
-- Node 26 (`.nvmrc`), npm. React 19, React Router v8 framework mode (`ssr: false` + `prerender: true`), Vite 8, TypeScript 6.0, Vitest 5 + Testing Library (jsdom), ESLint 10 + typescript-eslint. Later phases add Zod, lucide-react, CSS Modules.
+- Node 26 (`.nvmrc`), npm. React 19, React Router v8 framework mode (`ssr: false` + `prerender: true`), Vite 8, TypeScript 6.0, Zod 4, Vitest 5 + Testing Library (jsdom), ESLint 10 + typescript-eslint. Later phases add lucide-react, CSS Modules.
 - Stay on TypeScript 6.0 until typescript-eslint supports TS 7 (its peer range is `<6.1`).
-- `npm run dev | build | preview | test | test:watch | lint | typecheck`. `typecheck` runs `react-router typegen` first.
+- `npm run dev | build | preview | test | test:watch | lint | typecheck | schema`. `typecheck` runs `react-router typegen` first. Scripts in `scripts/` run with plain `node scripts/<name>.ts`.
 - Base path `/pogo-event-calendar/`, set once as `basename` in `react-router.config.ts`; `vite.config.ts` reads it.
 - Prerendered pages are written under `build/client/pogo-event-calendar/`. A `buildEnd` hook (`scripts/hoist-prerendered.ts`) moves them to `build/client/`, and the SPA fallback becomes `404.html`. `build/client` is the Pages artifact.
 
@@ -37,6 +37,12 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 - Other code goes in `src/{components,content,lib,theme}` (spec §11). Build/CI scripts in `scripts/`.
 - Unit tests sit next to the code: `*.test.ts(x)`. `tests/` holds fixtures and cross-file tests only. Node-only tests start with `// @vitest-environment node`.
 - Relative imports carry the file extension (`./zone.ts`, `./HomePage.tsx`) and code uses erasable TypeScript only (no enums/namespaces), so `scripts/` can run under plain Node.
+
+## Content schema (`docs/content-model.md`)
+
+- `src/content/schema/` (Zod) is the source of truth for the JSON files; types are inferred from it. Objects are strict.
+- After any schema change run `npm run schema` and commit `schema/week.schema.json`; a test fails when it is stale. Prompts change in the same PR as the schema (spec §13).
+- Shape and field formats live in the schema; cross-field and cross-file rules live in the validator (F5).
 
 ## Times (`docs/time-semantics.md`)
 

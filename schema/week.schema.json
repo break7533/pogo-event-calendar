@@ -1,0 +1,1396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "description": "Equals startsOn (a Sunday).",
+      "$ref": "#/$defs/IsoDate"
+    },
+    "startsOn": {
+      "$ref": "#/$defs/IsoDate"
+    },
+    "endsOn": {
+      "description": "startsOn + 7 days (the following Sunday).",
+      "$ref": "#/$defs/IsoDate"
+    },
+    "contentStatus": {
+      "type": "string",
+      "enum": [
+        "fixture",
+        "published"
+      ]
+    },
+    "generatedAt": {
+      "$ref": "#/$defs/UtcDateTime"
+    },
+    "publishedAt": {
+      "$ref": "#/$defs/UtcDateTime"
+    },
+    "promptVersion": {
+      "description": "Version of the prompt that produced this file.",
+      "$ref": "#/$defs/Text"
+    },
+    "timeContext": {
+      "type": "object",
+      "properties": {
+        "sourceZone": {
+          "$ref": "#/$defs/TimeZone"
+        },
+        "semanticsVerified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "semanticsVerified"
+      ],
+      "additionalProperties": false
+    },
+    "season": {
+      "type": "object",
+      "properties": {
+        "currentSeasonId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "upcomingSeasonId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "known",
+            "missing",
+            "proposal-required"
+          ]
+        },
+        "detected": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "verification": {
+                "$ref": "#/$defs/Verification"
+              },
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                }
+              },
+              "lastVerifiedAt": {
+                "$ref": "#/$defs/IsoDate"
+              },
+              "caveats": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Text"
+                }
+              },
+              "unknowns": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Text"
+                }
+              },
+              "id": {
+                "$ref": "#/$defs/Id"
+              },
+              "name": {
+                "$ref": "#/$defs/Text"
+              },
+              "startsAt": {
+                "$ref": "#/$defs/TimePoint"
+              },
+              "endsAt": {
+                "$ref": "#/$defs/TimePoint"
+              },
+              "bonuses": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Text"
+                }
+              },
+              "themeProposal": {
+                "type": "object",
+                "properties": {
+                  "light": {
+                    "$ref": "#/$defs/SeasonTokens"
+                  },
+                  "rationale": {
+                    "$ref": "#/$defs/Text"
+                  },
+                  "artworkUrl": {
+                    "$ref": "#/$defs/HttpsUrl"
+                  }
+                },
+                "required": [
+                  "light",
+                  "rationale"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "verification",
+              "sourceIds",
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "currentSeasonId",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "title": {
+      "$ref": "#/$defs/Text"
+    },
+    "intro": {
+      "$ref": "#/$defs/Text"
+    },
+    "bottomLine": {
+      "$ref": "#/$defs/Text"
+    },
+    "highlights": {
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rank": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 1
+              },
+              {
+                "type": "number",
+                "const": 2
+              },
+              {
+                "type": "number",
+                "const": 3
+              }
+            ]
+          },
+          "title": {
+            "$ref": "#/$defs/Text"
+          },
+          "text": {
+            "$ref": "#/$defs/Text"
+          },
+          "refId": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "required": [
+          "rank",
+          "title",
+          "text",
+          "refId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "priorities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "title": {
+            "$ref": "#/$defs/Text"
+          },
+          "reason": {
+            "$ref": "#/$defs/Text"
+          },
+          "refIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Id"
+            }
+          }
+        },
+        "required": [
+          "rank",
+          "title",
+          "reason",
+          "refIds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "recommendation": {
+      "$ref": "#/$defs/Text"
+    },
+    "deadlines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/Id"
+          },
+          "label": {
+            "$ref": "#/$defs/Text"
+          },
+          "at": {
+            "$ref": "#/$defs/TimePoint"
+          },
+          "eventId": {
+            "$ref": "#/$defs/Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ends",
+              "claim-by",
+              "evolve-by",
+              "expires",
+              "last-chance"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "at",
+          "kind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "featuredEventIds": {
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Id"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Event"
+      }
+    },
+    "rotations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Rotation"
+      }
+    },
+    "news": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/NewsItem"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Source"
+      }
+    },
+    "validationSummary": {
+      "type": "object",
+      "properties": {
+        "checkedAt": {
+          "$ref": "#/$defs/UtcDateTime"
+        },
+        "checkedBy": {
+          "type": "string",
+          "enum": [
+            "human",
+            "model",
+            "script"
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "community-day",
+              "spotlight-hour",
+              "raid-hour",
+              "raid-day",
+              "hatch-day",
+              "max-monday",
+              "five-star-raids",
+              "mega-raids",
+              "shadow-raids",
+              "max-battles",
+              "go-battle-league",
+              "go-pass",
+              "research",
+              "limited-events",
+              "deadlines",
+              "news",
+              "season"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "enum": [
+              "included",
+              "none-announced",
+              "not-verified"
+            ]
+          },
+          "required": [
+            "community-day",
+            "spotlight-hour",
+            "raid-hour",
+            "raid-day",
+            "hatch-day",
+            "max-monday",
+            "five-star-raids",
+            "mega-raids",
+            "shadow-raids",
+            "max-battles",
+            "go-battle-league",
+            "go-pass",
+            "research",
+            "limited-events",
+            "deadlines",
+            "news",
+            "season"
+          ]
+        }
+      },
+      "required": [
+        "checkedAt",
+        "checkedBy",
+        "warnings",
+        "unresolved",
+        "coverage"
+      ],
+      "additionalProperties": false
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "$ref": "#/$defs/IsoDate"
+          },
+          "text": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "required": [
+          "on",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "startsOn",
+    "endsOn",
+    "contentStatus",
+    "generatedAt",
+    "promptVersion",
+    "timeContext",
+    "season",
+    "title",
+    "intro",
+    "highlights",
+    "priorities",
+    "deadlines",
+    "featuredEventIds",
+    "events",
+    "rotations",
+    "news",
+    "sources",
+    "validationSummary"
+  ],
+  "additionalProperties": false,
+  "title": "GO Field Guide week",
+  "description": "One weekly briefing: content/weeks/<startsOn>.json, Sunday to the following Sunday.",
+  "$defs": {
+    "IsoDate": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Calendar date, YYYY-MM-DD."
+    },
+    "UtcDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+      "description": "UTC timestamp, e.g. 2026-12-13T10:00:00Z."
+    },
+    "Text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "TimeZone": {
+      "type": "string",
+      "description": "IANA time zone name, never a raw offset."
+    },
+    "Id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Stable kebab-case id, reused across weeks for the same item."
+    },
+    "Verification": {
+      "type": "string",
+      "enum": [
+        "official",
+        "corroborated",
+        "single-source",
+        "unverified",
+        "disputed"
+      ]
+    },
+    "TimePoint": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "local"
+            },
+            "at": {
+              "$ref": "#/$defs/LocalDateTime"
+            }
+          },
+          "required": [
+            "kind",
+            "at"
+          ],
+          "additionalProperties": false,
+          "description": "Same wall-clock time for every player, in their own zone. The default."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "zoned"
+            },
+            "at": {
+              "$ref": "#/$defs/LocalDateTime"
+            },
+            "zone": {
+              "$ref": "#/$defs/TimeZone"
+            }
+          },
+          "required": [
+            "kind",
+            "at",
+            "zone"
+          ],
+          "additionalProperties": false,
+          "description": "One global instant. Only when the source names a zone (13:00 PT)."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "date"
+            },
+            "on": {
+              "$ref": "#/$defs/IsoDate"
+            }
+          },
+          "required": [
+            "kind",
+            "on"
+          ],
+          "additionalProperties": false,
+          "description": "Only the day is known."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "month"
+            },
+            "month": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}$",
+              "description": "Calendar month, YYYY-MM."
+            }
+          },
+          "required": [
+            "kind",
+            "month"
+          ],
+          "additionalProperties": false,
+          "description": "Only the month is known."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "description": "Not announced."
+        }
+      ],
+      "description": "A moment exactly as the source states it. Never converted."
+    },
+    "LocalDateTime": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$",
+      "description": "Wall-clock date-time without offset or seconds, YYYY-MM-DDTHH:MM."
+    },
+    "SeasonTokens": {
+      "type": "object",
+      "properties": {
+        "primary": {
+          "$ref": "#/$defs/HexColor"
+        },
+        "secondary": {
+          "$ref": "#/$defs/HexColor"
+        },
+        "accent": {
+          "$ref": "#/$defs/HexColor"
+        },
+        "background": {
+          "$ref": "#/$defs/HexColor"
+        },
+        "surface": {
+          "$ref": "#/$defs/HexColor"
+        },
+        "text": {
+          "$ref": "#/$defs/HexColor"
+        },
+        "border": {
+          "$ref": "#/$defs/HexColor"
+        }
+      },
+      "required": [
+        "primary",
+        "secondary",
+        "accent",
+        "background",
+        "surface",
+        "text",
+        "border"
+      ],
+      "additionalProperties": false,
+      "description": "Season palette, #RRGGBB per role."
+    },
+    "HexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "HttpsUrl": {
+      "type": "string",
+      "pattern": "^https:\\/\\/\\S+$"
+    },
+    "Event": {
+      "type": "object",
+      "properties": {
+        "verification": {
+          "$ref": "#/$defs/Verification"
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "lastVerifiedAt": {
+          "$ref": "#/$defs/IsoDate"
+        },
+        "caveats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "title": {
+          "$ref": "#/$defs/Text"
+        },
+        "category": {
+          "$ref": "#/$defs/Category"
+        },
+        "summary": {
+          "$ref": "#/$defs/Text"
+        },
+        "description": {
+          "$ref": "#/$defs/Text"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "scheduled",
+            "announced",
+            "cancelled",
+            "postponed"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "global",
+            "in-person",
+            "regional"
+          ]
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "window": {
+          "$ref": "#/$defs/Window"
+        },
+        "windows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Window"
+          }
+        },
+        "encounters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "$ref": "#/$defs/Text"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "featured",
+                  "wild",
+                  "raid",
+                  "egg",
+                  "research",
+                  "pokestop",
+                  "max-battle"
+                ]
+              },
+              "raidTier": {
+                "type": "string",
+                "enum": [
+                  "1",
+                  "3",
+                  "5",
+                  "mega",
+                  "shadow-5"
+                ]
+              },
+              "windowId": {
+                "$ref": "#/$defs/Id"
+              },
+              "simultaneous": {
+                "type": "boolean"
+              },
+              "pokemon": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/PokemonRef"
+                }
+              }
+            },
+            "required": [
+              "label",
+              "kind",
+              "pokemon"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "bonuses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "$ref": "#/$defs/Text"
+              },
+              "windowId": {
+                "$ref": "#/$defs/Id"
+              },
+              "condition": {
+                "$ref": "#/$defs/Text"
+              },
+              "caveat": {
+                "$ref": "#/$defs/Text"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "moves": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "$ref": "#/$defs/Text"
+              },
+              "to": {
+                "$ref": "#/$defs/Text"
+              },
+              "move": {
+                "$ref": "#/$defs/Text"
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "evolve",
+                  "raid",
+                  "catch",
+                  "other"
+                ]
+              },
+              "windowId": {
+                "$ref": "#/$defs/Id"
+              }
+            },
+            "required": [
+              "from",
+              "move",
+              "method"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "$ref": "#/$defs/Text"
+              },
+              "until": {
+                "$ref": "#/$defs/TimePoint"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "pass": {
+          "type": "object",
+          "properties": {
+            "freeRewards": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Text"
+              }
+            },
+            "milestones": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "rank": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "reward": {
+                    "$ref": "#/$defs/Text"
+                  },
+                  "tier": {
+                    "type": "string",
+                    "enum": [
+                      "free",
+                      "deluxe"
+                    ]
+                  }
+                },
+                "required": [
+                  "rank",
+                  "reward",
+                  "tier"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "claimBy": {
+              "$ref": "#/$defs/TimePoint"
+            },
+            "expiresAt": {
+              "$ref": "#/$defs/TimePoint"
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Text"
+              }
+            }
+          },
+          "required": [
+            "freeRewards",
+            "milestones"
+          ],
+          "additionalProperties": false
+        },
+        "paid": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "$ref": "#/$defs/Text"
+              },
+              "optional": {
+                "type": "boolean"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "ticket",
+                  "research",
+                  "other"
+                ]
+              }
+            },
+            "required": [
+              "text",
+              "optional"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "artwork": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "official",
+                "illustrative"
+              ]
+            },
+            "src": {
+              "$ref": "#/$defs/HttpsUrl"
+            },
+            "alt": {
+              "$ref": "#/$defs/Text"
+            },
+            "sourceUrl": {
+              "$ref": "#/$defs/HttpsUrl"
+            },
+            "attribution": {
+              "$ref": "#/$defs/Text"
+            }
+          },
+          "required": [
+            "kind",
+            "src",
+            "alt",
+            "sourceUrl",
+            "attribution"
+          ],
+          "additionalProperties": false
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        }
+      },
+      "required": [
+        "verification",
+        "sourceIds",
+        "id",
+        "title",
+        "category",
+        "summary",
+        "status",
+        "scope",
+        "window"
+      ],
+      "additionalProperties": false
+    },
+    "Category": {
+      "type": "string",
+      "enum": [
+        "community-day",
+        "community-day-classic",
+        "raid-day",
+        "raid-hour",
+        "spotlight-hour",
+        "hatch-day",
+        "max-battles",
+        "go-battle-league",
+        "go-pass",
+        "event",
+        "seasonal-event",
+        "go-tour",
+        "special-research",
+        "other"
+      ]
+    },
+    "Window": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "label": {
+          "$ref": "#/$defs/Text"
+        },
+        "start": {
+          "$ref": "#/$defs/TimePoint"
+        },
+        "end": {
+          "$ref": "#/$defs/TimePoint"
+        },
+        "daily": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "string",
+              "pattern": "^\\d{2}:\\d{2}$",
+              "description": "Time of day, HH:MM (00:00–23:59)."
+            },
+            "to": {
+              "type": "string",
+              "pattern": "^\\d{2}:\\d{2}$",
+              "description": "Time of day, HH:MM (00:00–23:59)."
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "additionalProperties": false,
+          "description": "Hours repeated every day of the window. to earlier than from runs past midnight."
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false,
+      "description": "Full original span of an item, even outside the period."
+    },
+    "PokemonRef": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Text"
+        },
+        "species": {
+          "$ref": "#/$defs/Id"
+        },
+        "form": {
+          "$ref": "#/$defs/Id"
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "shadow",
+            "mega",
+            "dynamax",
+            "gigantamax",
+            "super-max"
+          ]
+        },
+        "rarer": {
+          "type": "boolean"
+        },
+        "shiny": {
+          "type": "object",
+          "properties": {
+            "availability": {
+              "type": "string",
+              "enum": [
+                "available",
+                "unavailable",
+                "not-announced",
+                "unknown"
+              ]
+            },
+            "odds": {
+              "type": "string",
+              "enum": [
+                "boosted",
+                "standard",
+                "not-announced",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "availability"
+          ],
+          "additionalProperties": false
+        },
+        "specialBackground": {
+          "type": "boolean"
+        },
+        "hemisphere": {
+          "type": "string",
+          "enum": [
+            "northern",
+            "southern"
+          ]
+        },
+        "note": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "required": [
+        "name",
+        "species"
+      ],
+      "additionalProperties": false
+    },
+    "Rotation": {
+      "type": "object",
+      "properties": {
+        "verification": {
+          "$ref": "#/$defs/Verification"
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "lastVerifiedAt": {
+          "$ref": "#/$defs/IsoDate"
+        },
+        "caveats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "raid",
+            "max-battle",
+            "battle-league"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/Text"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "verification": {
+                "$ref": "#/$defs/Verification"
+              },
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                }
+              },
+              "lastVerifiedAt": {
+                "$ref": "#/$defs/IsoDate"
+              },
+              "caveats": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Text"
+                }
+              },
+              "unknowns": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Text"
+                }
+              },
+              "label": {
+                "$ref": "#/$defs/Text"
+              },
+              "pokemon": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/PokemonRef"
+                }
+              },
+              "leagues": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Text"
+                }
+              },
+              "window": {
+                "$ref": "#/$defs/Window"
+              },
+              "simultaneous": {
+                "type": "boolean"
+              },
+              "note": {
+                "$ref": "#/$defs/Text"
+              }
+            },
+            "required": [
+              "window"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "verification",
+        "sourceIds",
+        "id",
+        "kind",
+        "title",
+        "entries"
+      ],
+      "additionalProperties": false
+    },
+    "NewsItem": {
+      "type": "object",
+      "properties": {
+        "verification": {
+          "$ref": "#/$defs/Verification"
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "lastVerifiedAt": {
+          "$ref": "#/$defs/IsoDate"
+        },
+        "caveats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "title": {
+          "$ref": "#/$defs/Text"
+        },
+        "summary": {
+          "$ref": "#/$defs/Text"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "category": {
+          "$ref": "#/$defs/Category"
+        },
+        "announcedOn": {
+          "$ref": "#/$defs/IsoDate"
+        },
+        "occurs": {
+          "$ref": "#/$defs/Window"
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "$ref": "#/$defs/Text"
+              },
+              "occurs": {
+                "$ref": "#/$defs/Window"
+              },
+              "scope": {
+                "type": "string",
+                "enum": [
+                  "global",
+                  "in-person",
+                  "regional"
+                ]
+              }
+            },
+            "required": [
+              "label",
+              "occurs",
+              "scope"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "confirmation": {
+          "type": "string",
+          "enum": [
+            "confirmed-dated",
+            "confirmed-details-pending"
+          ]
+        },
+        "eventId": {
+          "$ref": "#/$defs/Id"
+        },
+        "pokemon": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PokemonRef"
+          }
+        },
+        "artwork": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "official",
+                "illustrative"
+              ]
+            },
+            "src": {
+              "$ref": "#/$defs/HttpsUrl"
+            },
+            "alt": {
+              "$ref": "#/$defs/Text"
+            },
+            "sourceUrl": {
+              "$ref": "#/$defs/HttpsUrl"
+            },
+            "attribution": {
+              "$ref": "#/$defs/Text"
+            }
+          },
+          "required": [
+            "kind",
+            "src",
+            "alt",
+            "sourceUrl",
+            "attribution"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "verification",
+        "sourceIds",
+        "id",
+        "title",
+        "points",
+        "occurs",
+        "confirmation"
+      ],
+      "additionalProperties": false
+    },
+    "Source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "$ref": "#/$defs/Text"
+        },
+        "url": {
+          "$ref": "#/$defs/HttpsUrl"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "official",
+            "news",
+            "reference",
+            "image"
+          ]
+        },
+        "checkedAt": {
+          "$ref": "#/$defs/IsoDate"
+        },
+        "supports": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "url",
+        "type",
+        "checkedAt"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
