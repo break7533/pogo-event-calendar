@@ -11,10 +11,10 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 
 ## Phase rules (stop-safe)
 
-- One phase = one small PR (F1 = the first commit), merged to `main` with checks green.
+- One phase = one branch `phase/<id>-<slug>` (e.g. `phase/f3-time`), merged into `main` with `git merge --no-ff` once `typecheck`, `lint`, `test` and `build` pass. From C1 on, the branch goes through a PR with CI green.
 - Every phase ends in a working state: nothing half-wired, no failing checks, no partly enabled automation.
 - Switches are flipped last, each in its own phase: deploy (S1), auto-merge (S2), season PRs (S3), schedule (S4). Until then nothing runs unattended.
-- Tick the phase in `docs/roadmap.md` with a one-line note, in the same PR.
+- Tick the phase in `docs/roadmap.md` with a one-line note, on the phase branch.
 - Order: F → (C and W, either order or interleaved) → S. Within a track, go in order.
 
 ## Always ask first
@@ -23,11 +23,23 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 - Before any GitHub setting change (visibility, Pages, rulesets, Actions permissions) or ChatGPT task/connector change. The user makes these changes.
 - Before touching a published file in `content/weeks/` (only `corrections[]`, via manual PR) or anything in `content/seasons/`.
 
+## Stack and commands
+
+- Node 26 (`.nvmrc`), npm. React 19, React Router v8 framework mode (`ssr: false` + `prerender: true`), Vite 8, TypeScript 6.0, Vitest 5 + Testing Library (jsdom), ESLint 10 + typescript-eslint. Later phases add Zod, lucide-react, CSS Modules.
+- Stay on TypeScript 6.0 until typescript-eslint supports TS 7 (its peer range is `<6.1`).
+- `npm run dev | build | preview | test | test:watch | lint | typecheck`. `typecheck` runs `react-router typegen` first.
+- Base path `/pogo-event-calendar/`, set once as `basename` in `react-router.config.ts`; `vite.config.ts` reads it.
+- Prerendered pages are written under `build/client/pogo-event-calendar/`. A `buildEnd` hook (`scripts/hoist-prerendered.ts`) moves them to `build/client/`, and the SPA fallback becomes `404.html`. `build/client` is the Pages artifact.
+
+## Code layout
+
+- `src/app/` = React Router app directory: `root.tsx`, `routes.ts`, thin route modules in `src/app/routes/` (meta, loaders) that render page components from `src/pages/`.
+- Other code goes in `src/{components,content,lib,theme}` (spec §11). Build/CI scripts in `scripts/`.
+- Unit tests sit next to the code: `*.test.ts(x)`. `tests/` holds fixtures and cross-file tests only. Node-only tests start with `// @vitest-environment node`.
+
 ## Conventions
 
 - US English everywhere (code, docs, content).
-- Node 26 (`.nvmrc`), npm. Stack from F2: Vite, React, TypeScript, React Router v7 framework mode (`ssr: false` + `prerender`), Zod, lucide-react, CSS Modules, Vitest + Testing Library, ESLint.
-- Base path: `/pogo-event-calendar/`.
 - Commit messages: Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `ci:`, `content:`).
 - No official artwork stored in the repo (v1). Link to official pages instead.
 
@@ -39,7 +51,10 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 - Times: `TimePoint` `local` by default; `zoned` only when the source names a zone. Never convert source times.
 - `tests/fixtures/source/` is a backup of the dev investigation, kept as received: the preview Markdown and probe runs v1–v3 (v1 is RTF). No code or tests read it. F5 derives the real fixtures from it into `tests/fixtures/weeks/` and `tests/fixtures/probe/`. It may be removed later (open decision in `docs/roadmap.md`).
 
-## Environment notes
+## Environment notes (Claude Code sandbox)
 
-- `gh` / `gh api` fails inside the Claude Code sandbox (TLS error OSStatus -26276). Run it unsandboxed.
-- `origin` uses SSH: `git@github.com:break7533/pogo-event-calendar.git`.
+- TLS fails inside the sandbox (macOS keychain trust): `gh` (OSStatus -26276), `npm install` / `npm view` (`UNABLE_TO_GET_ISSUER_CERT_LOCALLY`). Run those unsandboxed.
+- `git push` needs the sandbox off (SSH keys are not readable inside it). `git config` writes to `.git/config` also need it.
+- Harmless sandbox noise: Node prints `failed to copy trust settings of system certificate`; the dev server logs `EMFILE` watcher errors (none outside the sandbox).
+- The sandbox can't list or kill processes from earlier commands. Stop dev/preview servers in the same command that started them (`... & PID=$!; ...; kill $PID`).
+- `origin` uses SSH: `git@github.com:break7533/pogo-event-calendar.git`. Repo-local `user.email` is the GitHub noreply address.

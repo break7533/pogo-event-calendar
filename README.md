@@ -2,12 +2,12 @@
 
 An unofficial, English-language Pokémon GO weekly briefing and event calendar for players worldwide.
 
-> **Status:** bootstrap (phase F1). Docs only, no app code yet. Progress: [`docs/roadmap.md`](docs/roadmap.md).
+> **Status:** foundation (Track F). App scaffold with a placeholder page; not deployed yet. Progress: [`docs/roadmap.md`](docs/roadmap.md).
 
 ## How it works (planned)
 
 - **Content is JSON in this repo.** One file per week, `content/weeks/<sunday>.json`, covering Sunday to the following Sunday (8 days). Seasons live in `content/seasons/`. Indexes (latest week, previous/next) are derived at build time.
-- **Static site.** Vite + React + TypeScript with React Router v7 (prerendered), deployed to GitHub Pages.
+- **Static site.** Vite + React + TypeScript with React Router v8 (prerendered), deployed to GitHub Pages.
 - **Weekly publishing.** A scheduled ChatGPT task researches the week, commits that one JSON file on a new branch and opens a pull request. GitHub Actions validates it (schema, cross-file rules, link check), posts a readable preview, merges eligible weekly PRs and deploys.
 - **Seasons.** A newly detected season opens a separate `season-proposal` PR with a proposed palette. It is always reviewed by hand.
 - **Times.** Event times are stored as the source states them: player-local by default, zoned only when the source names a zone.
@@ -22,7 +22,17 @@ An unofficial, English-language Pokémon GO weekly briefing and event calendar f
 
 ## Development
 
-Requires Node 26 (`nvm use`) and npm. App scaffold and npm scripts arrive in phase F2.
+Requires Node 26 (`nvm use`) and npm.
+
+```sh
+npm install
+npm run dev         # dev server: http://localhost:5173/pogo-event-calendar/
+npm run build       # prerendered static site in build/client/
+npm run preview     # serve the build: http://localhost:4173/pogo-event-calendar/
+npm test            # unit tests (Vitest)
+npm run lint        # ESLint
+npm run typecheck   # React Router typegen + tsc
+```
 
 ## Site
 
