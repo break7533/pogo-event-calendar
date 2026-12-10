@@ -1,0 +1,23 @@
+{
+  "description": "Season status is missing, but a season id is set.",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/season/status",
+          "value": "missing"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "season-ref",
+      "path": "season.currentSeasonId",
+      "message": "status is \"missing\" but currentSeasonId is \"daydream-destinations\""
+    }
+  ]
+}

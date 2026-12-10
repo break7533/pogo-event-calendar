@@ -1,0 +1,33 @@
+{
+  "description": "A published week starts on a Saturday.",
+  "weeks": {
+    "2026-12-05.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/id",
+          "value": "2026-12-05"
+        },
+        {
+          "op": "replace",
+          "path": "/startsOn",
+          "value": "2026-12-05"
+        },
+        {
+          "op": "replace",
+          "path": "/endsOn",
+          "value": "2026-12-12"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "period-sunday",
+      "path": "startsOn",
+      "message": "startsOn 2026-12-05 is a Saturday"
+    }
+  ]
+}

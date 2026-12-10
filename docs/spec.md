@@ -1,6 +1,6 @@
 # GO Field Guide — Phase 0 Specification
 
-> Copy of the approved Phase 0 plan (2026-12-10). Changes from the original: local absolute paths replaced with repo-relative ones; Node 24 → 26 (decided in F1: 24 is in maintenance LTS); probe fixture files renamed in F1 (mapping in §16); `tests/fixtures/source/` added to the §11 layout; React Router v7 → v8 and TypeScript 6.0 (decided in F2: v8 is current; typescript-eslint does not support TS 7 yet). Progress lives in `docs/roadmap.md`.
+> Copy of the approved Phase 0 plan (2026-12-10). Changes from the original: local absolute paths replaced with repo-relative ones; Node 24 → 26 (decided in F1: 24 is in maintenance LTS); probe fixture files renamed in F1 (mapping in §16); `tests/fixtures/source/` added to the §11 layout; React Router v7 → v8 and TypeScript 6.0 (decided in F2: v8 is current; typescript-eslint does not support TS 7 yet); `Season` gains `sources: Source[]` in §8 (F5a: its `sourceIds` had nothing to resolve to); F5 split into F5a (validator) and F5b (preview fixture). Progress lives in `docs/roadmap.md`.
 
 ## Context
 Brief `go-field-guide-codex-brief.md` defines an editorial Pokémon GO weekly briefing + event calendar (React/TS/Vite, JSON canonical, GitHub Pages). Phase 0 = inspect repo, review brief + preview briefing, produce spec + prompt set, list decisions. Work proceeds in **small stop-safe phases (§12); approving this plan = start F1 only.** The schema probe (Appendix B, runs v1–v3) is done; findings are in §8/§16.
@@ -237,6 +237,7 @@ type Season = Attestation & {
   schemaVersion: 1; id: Id; name: string; startsAt: TimePoint; endsAt: TimePoint;
   bonuses?: string[]; features?: string[]; hemisphereNotes?: { northern?: string; southern?: string };
   artwork?: Artwork;   // v1: official URL reference only
+  sources: Source[];   // F5a: resolves sourceIds (the season file carries its own sources)
   theme?: { version: number; light: SeasonTokens; dark?: SeasonTokens; contrastNotes?: string } }; // absent → neutral
 ```
 **Categories** — `src/content/categories.ts` (id, label, icon), Zod enum derived: `community-day`, `community-day-classic`, `raid-day`, `raid-hour`, `spotlight-hour`, `hatch-day`, `max-battles`, `go-battle-league`, `go-pass`, `event`, `seasonal-event`, `go-tour`, `special-research`, `other`.

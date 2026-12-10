@@ -1,0 +1,23 @@
+{
+  "description": "A published event cites no source.",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/events/3/sourceIds",
+          "value": []
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "missing-source",
+      "path": "events[3].sourceIds",
+      "message": "raid-hour-2026-12-09 cites no source"
+    }
+  ]
+}

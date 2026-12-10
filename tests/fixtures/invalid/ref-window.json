@@ -1,0 +1,23 @@
+{
+  "description": "A bonus points at a window the event does not have.",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/events/6/bonuses/1/windowId",
+          "value": "no-such-window"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "ref-unresolved",
+      "path": "events[6].bonuses[1].windowId",
+      "message": "\"no-such-window\" does not match any window of minior-showers-geminids-2026-12-11"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "description": "Only two highlights.",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/highlights/2"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "highlights",
+      "path": "highlights",
+      "message": "Expected exactly 3 highlights ranked 1, 2, 3; found 2"
+    }
+  ]
+}

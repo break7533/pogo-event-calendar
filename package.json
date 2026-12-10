@@ -16,7 +16,8 @@
     "test:watch": "vitest",
     "lint": "eslint .",
     "typecheck": "react-router typegen && tsc",
-    "schema": "node scripts/export-schema.ts"
+    "schema": "node scripts/export-schema.ts",
+    "validate": "node scripts/validate-content.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

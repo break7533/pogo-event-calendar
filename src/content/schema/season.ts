@@ -1,6 +1,14 @@
 /** Season registry entry: `content/seasons/<id>.json` (spec §8, §9). */
 import { z } from "zod";
-import { ArtworkSchema, attestation, HexColorSchema, IdSchema, TextSchema, TimePointSchema } from "./common.ts";
+import {
+  ArtworkSchema,
+  attestation,
+  HexColorSchema,
+  IdSchema,
+  SourceSchema,
+  TextSchema,
+  TimePointSchema,
+} from "./common.ts";
 
 export const SEASON_TOKEN_ROLES = ["primary", "secondary", "accent", "background", "surface", "text", "border"] as const;
 
@@ -28,6 +36,8 @@ export const SeasonSchema = z
     features: z.array(TextSchema).optional(),
     hemisphereNotes: z.strictObject({ northern: TextSchema.optional(), southern: TextSchema.optional() }).optional(),
     artwork: ArtworkSchema.optional(),
+    /** Sources cited by `sourceIds` (spec §9: the season file carries its own sources). */
+    sources: z.array(SourceSchema),
     theme: z
       .strictObject({
         version: z.int().min(1),

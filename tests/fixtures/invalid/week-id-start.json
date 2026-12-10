@@ -1,0 +1,23 @@
+{
+  "description": "The week id differs from startsOn.",
+  "weeks": {
+    "2026-12-13.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/id",
+          "value": "2026-12-13"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "id-start",
+      "path": "id",
+      "message": "id \"2026-12-13\" must equal startsOn \"2026-12-06\""
+    }
+  ]
+}

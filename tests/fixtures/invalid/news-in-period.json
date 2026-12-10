@@ -1,0 +1,26 @@
+{
+  "description": "A news item starts during the period (it should be an event).",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/news/0/occurs/start",
+          "value": {
+            "kind": "local",
+            "at": "2026-12-10T10:00"
+          }
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "news-in-period",
+      "path": "news[0].occurs.start",
+      "message": "choose-your-path-2026-12-15 starts Thu 10 Dec · 10:00, before the period ends (2026-12-13)"
+    }
+  ]
+}

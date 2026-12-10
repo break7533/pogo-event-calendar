@@ -1,0 +1,23 @@
+{
+  "description": "Season text color is too light on its background.",
+  "seasons": {
+    "example-season.json": {
+      "from": "seasons/example-season.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/theme/light/text",
+          "value": "#AAAAAA"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "theme-contrast",
+      "path": "theme.light.text",
+      "message": "light text #AAAAAA on background"
+    }
+  ]
+}

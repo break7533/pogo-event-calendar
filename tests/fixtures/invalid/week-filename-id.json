@@ -1,0 +1,16 @@
+{
+  "description": "The file name does not match the week id.",
+  "weeks": {
+    "2026-12-13.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": []
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "filename-id",
+      "message": "File name \"2026-12-13.json\" does not match id \"2026-12-06\""
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "description": "A highlight points at an item that does not exist.",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/highlights/0/refId",
+          "value": "missing-event"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "ref-unresolved",
+      "path": "highlights[0].refId",
+      "message": "\"missing-event\" does not match any event or rotation"
+    }
+  ]
+}

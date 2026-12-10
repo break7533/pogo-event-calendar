@@ -1,0 +1,23 @@
+{
+  "description": "A published week spans 8 days instead of Sunday to Sunday.",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/endsOn",
+          "value": "2026-12-14"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "period-length",
+      "path": "endsOn",
+      "message": "endsOn is 2026-12-14; it must be 2026-12-13"
+    }
+  ]
+}

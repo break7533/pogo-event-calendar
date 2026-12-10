@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "example-season",
+  "name": "Example Season",
+  "startsAt": { "kind": "local", "at": "2026-12-01T10:00" },
+  "endsAt": { "kind": "local", "at": "2027-03-01T10:00" },
+  "verification": "official",
+  "sourceIds": ["s1"],
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Example season announcement (test fixture)",
+      "url": "https://example.com/news/example-season",
+      "type": "official",
+      "checkedAt": "2026-12-10"
+    }
+  ],
+  "bonuses": ["Test fixture only. Not a real season."],
+  "theme": {
+    "version": 1,
+    "light": {
+      "primary": "#3E4C6B",
+      "secondary": "#C9D1E3",
+      "accent": "#E8ECF5",
+      "background": "#F5F7FB",
+      "surface": "#FFFFFF",
+      "text": "#1D2433",
+      "border": "#D5DBE8"
+    },
+    "contrastNotes": "Spec §7 neutral fallback palette."
+  }
+}

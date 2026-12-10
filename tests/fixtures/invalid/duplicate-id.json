@@ -1,0 +1,23 @@
+{
+  "description": "Two deadlines share an id.",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/deadlines/1/id",
+          "value": "deadline-tropical-paradise-ends"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "duplicate-id",
+      "path": "deadlines[1]",
+      "message": "Id \"deadline-tropical-paradise-ends\" is used 2 times"
+    }
+  ]
+}

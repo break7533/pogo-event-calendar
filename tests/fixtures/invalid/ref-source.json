@@ -1,0 +1,23 @@
+{
+  "description": "An event cites a source id that is not in sources[].",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/events/3/sourceIds/-",
+          "value": "s99"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "ref-unresolved",
+      "path": "events[3].sourceIds[1]",
+      "message": "\"s99\" does not match any source"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "description": "Two seasons overlap in time.",
+  "seasons": {
+    "example-season.json": {
+      "from": "seasons/example-season.json",
+      "patch": []
+    },
+    "example-season-two.json": {
+      "from": "seasons/example-season.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/id",
+          "value": "example-season-two"
+        },
+        {
+          "op": "replace",
+          "path": "/startsAt",
+          "value": {
+            "kind": "local",
+            "at": "2027-02-01T10:00"
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/endsAt",
+          "value": {
+            "kind": "local",
+            "at": "2027-06-01T10:00"
+          }
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "season-overlap",
+      "message": "example-season-two (Mon 1 Feb · 10:00 – Tue 1 Jun 2027 · 10:00) overlaps example-season"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "description": "An unknown category fails the schema before any other rule runs.",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/events/3/category",
+          "value": "festival"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "schema",
+      "path": "events[3].category",
+      "message": "Invalid option"
+    }
+  ]
+}
