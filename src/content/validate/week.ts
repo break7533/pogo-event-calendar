@@ -19,6 +19,17 @@ const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 const EXTREME_ZONES = ["Etc/GMT+12", "Etc/GMT-14"] as const;
 // A rotation whose first entry starts more than this after the period starts has a gap.
 const ROTATION_GAP_MS = 12 * 3_600_000;
+// Times in text: "5:00 p.m.", "2 pm", or a single-digit hour like "2:00" (24-hour times are "02:00").
+const TWELVE_HOUR_RE = /\b\d{1,2}(?::\d{2})?\s?(?:a\.m\.|p\.m\.|am\b|pm\b)/i;
+const SINGLE_DIGIT_HOUR_RE = /(?<![\d:])\d:\d{2}(?!\d)/;
+// Keys whose string values are data, not text for readers.
+const NON_PROSE_KEYS = new Set([
+  "id", "refId", "refIds", "eventId", "windowId", "featuredEventIds", "sourceIds", "species", "form",
+  "kind", "at", "on", "month", "from", "to", "zone", "url", "src", "sourceUrl", "artworkUrl",
+  "generatedAt", "publishedAt", "checkedAt", "lastVerifiedAt", "announcedOn", "promptVersion",
+  // Internal notes for editors, never shown on the site.
+  "validationSummary",
+]);
 // Last URL path segments that mark an index or listing page, not an item's own page.
 const LISTING_SEGMENTS = new Set(["events", "news", "calendar", "blog", "posts", "latest", "schedule", "articles"]);
 
@@ -378,4 +389,23 @@ export function validateWeek(week: Week, context: WeekContext): void {
   };
   week.events.forEach((item, i) => checkName(item, item.window.start, `events[${i}]`));
   week.news.forEach((item, i) => checkName(item, item.occurs.start, `news[${i}]`));
+
+  // --- Times written in text (warnings) ----------------------------------------------------------
+  // The site shows 24-hour times with two-digit hours; prose should match ("14:00–17:00").
+  const visit = (value: unknown, path: string) => {
+    if (typeof value === "string") {
+      const found = value.match(TWELVE_HOUR_RE) ?? value.match(SINGLE_DIGIT_HOUR_RE);
+      if (found) {
+        report("warning", "prose-time", path, `"${found[0].trim()}" in text: write times as 24-hour with two-digit hours ("14:00–17:00", "09:00").`);
+      }
+      return;
+    }
+    if (Array.isArray(value)) value.forEach((item, i) => visit(item, `${path}[${i}]`));
+    else if (value && typeof value === "object") {
+      for (const [key, item] of Object.entries(value)) {
+        if (!NON_PROSE_KEYS.has(key)) visit(item, path ? `${path}.${key}` : key);
+      }
+    }
+  };
+  visit(week, "");
 }

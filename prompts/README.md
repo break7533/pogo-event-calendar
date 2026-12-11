@@ -3,7 +3,7 @@
 | File | Task | Purpose |
 |---|---|---|
 | `weekly-task.md` | **Weekly research** (scheduled, Sundays) | Research → JSON → one pull request adding `content/weeks/<PERIOD_START>.json`. |
-| `weekly-fix.md` | **Weekly fix** (scheduled a few minutes later) | Reads the CI report on that PR; if validation failed, fixes the file on the same branch. |
+| `weekly-fix.md` | **Weekly fix and review** (scheduled about an hour later) | Reads the CI report on that PR, fixes what failed, then always reviews: fact check, official sources, rotation gaps, editorial consistency. One commit with a review line. |
 | `VERSION` | — | Prompt version for both tasks. The week JSON's `promptVersion` must match it; CI warns when it does not. |
 
 ## Changing the prompts
@@ -27,16 +27,24 @@ GitHub → Settings → Developer settings → Personal access tokens → **Fine
 
 A custom connector (developer mode) for GitHub's MCP server, `https://api.githubcopilot.com/mcp/`, authenticated with the token. The research task needs `create_branch`, `create_or_update_file` and `create_pull_request`; the fix task also reads pull requests, their comments and files.
 
-Verified in C3 (2026-12-10): a **scheduled** task with this connector opened the PR by itself, with **no approval pauses**, and the full prompt (about 18,000 characters) fit; prompt 2 (about 20,000) fit too. Prompt 3 is about 22,000 characters; check it still fits.
+Verified in C3 (2026-12-10): a **scheduled** task with this connector opened the PR by itself, with **no approval pauses**. Prompts up to about 24,000 characters (prompt 4) fit.
 
 ### 3. The two scheduled tasks
 
 | Task | Schedule (Europe/Lisbon) | Text | Tools |
 |---|---|---|---|
-| Weekly research | Sundays 10:00 (S4) | `weekly-task.md` | web search + GitHub connector |
-| Weekly fix | the same day, **5 minutes later** | `weekly-fix.md` | GitHub connector (web search only for replacing a listing URL) |
+| Weekly research | Sundays 10:00 (S4) | `weekly-task.md` | web search + GitHub connector; strongest model, highest effort |
+| Weekly fix and review | the same day, **about 60 minutes later** | `weekly-fix.md` | web search + GitHub connector |
 
-The 5 minutes have to cover the research task's own run time plus about 2.5 minutes of CI. If the fix task runs too early, it replies "CI not finished" and changes nothing; the PR then waits for a human. If that keeps happening, move the fix task later.
+The gap has to cover the research run (10–20 minutes when it actually researches) plus about 2.5 minutes of CI. If the fix task runs too early, it replies "CI not finished" and changes nothing; the PR then waits for a human.
+
+### What made the scheduled runs good (C4, 2026-12-11)
+
+Scored with `npm run score` against the 22 items known for week 2026-12-06 (`tests/fixtures/probe/`):
+
+- Scheduled runs of prompts 1–3 took under a minute and found 15–19 of 22, with guessed URLs (404s) in one run. The same prompt in a normal chat took about 15 minutes and found 22 of 22.
+- The **Working method** section (no time limit, open pages instead of snippets, never guess URLs, research log in the PR body) brought the scheduled run to 22 of 22 with 49 of 49 links resolving.
+- The review stage then filled a rotation gap, upgraded sources and added caveats, but half-converted 12 prose times; prompt 4 spells the conversion out, and CI's `prose-time` warning now catches it.
 
 ### Fallback (connector unavailable)
 

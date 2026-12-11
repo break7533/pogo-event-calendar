@@ -52,6 +52,7 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 - Shape and field formats live in the schema; cross-field and cross-file rules live in the validator (`src/content/validate/`, CLI `npm run validate [-- --dir <root>] [-- --base <ref>]`).
 - A new validator rule gets a fixture in `tests/fixtures/invalid/` (a JSON patch on a valid base plus the expected message) and a row in `docs/content-model.md`.
 - Fixtures: `tests/fixtures/probe/` (cleaned probe runs), `tests/fixtures/seasons/` (fictional example season), `tests/fixtures/invalid/`, `tests/fixtures/weeks/2026-12-07.json` (dev fixture from the preview briefing, next to its `.preview.md` copy). Test helpers in `tests/support/`.
+- Prompt runs are compared with `npm run score -- --known tests/fixtures/probe/known-items-2026-12-06.json <files…>`; `tests/fixtures/probe/baseline-2026-12-06.json` is the best known week file.
 - Changing the dev fixture means updating `docs/fixture-coverage.md` too; `tests/fixture-coverage.test.ts` fails on any unmapped line or broken path.
 
 ## CI and PRs (`docs/publishing.md`)
