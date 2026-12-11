@@ -1,16 +1,23 @@
+import type { ReactNode } from "react";
 import { CONFIRMATION_LABELS, SCOPE_LABELS } from "../../content/labels.ts";
+import { windowLiveStatus } from "../../content/live.ts";
 import type { NewsItem } from "../../content/schema/index.ts";
 import { CategoryLabel } from "../common/CategoryLabel.tsx";
 import { PokemonList } from "../common/PokemonName.tsx";
 import { TimeRange, TimeText } from "../common/TimeText.tsx";
 import { Caveats, SourceLinks, VerificationLabel } from "../events/Attestation.tsx";
 import { itemAnchor } from "../events/EventCards.tsx";
-import { NewLabel } from "../events/Live.tsx";
+import { useLiveClock } from "../events/context.ts";
+import { LiveLabel, NewLabel } from "../events/Live.tsx";
 import blocks from "../events/blocks.module.css";
 
-/** One announced item that starts after the period (spec §6 News): when, what, parts, Pokémon. */
-export function NewsItemBlock({ item }: { item: NewsItem }) {
+/**
+ * One announced item (spec §6 News): "Happens …" kept apart from "Announced …", parts, points,
+ * Pokémon, sources. `children` go at the end (e.g. a link to the briefing it came from).
+ */
+export function NewsItemBlock({ item, children }: { item: NewsItem; children?: ReactNode }) {
   const titleId = `${itemAnchor(item.id)}-title`;
+  const clock = useLiveClock();
   return (
     <article id={itemAnchor(item.id)} className={blocks.summaryBlock} aria-labelledby={titleId}>
       <p className={blocks.meta}>
@@ -18,12 +25,13 @@ export function NewsItemBlock({ item }: { item: NewsItem }) {
         <span>{CONFIRMATION_LABELS[item.confirmation]}</span>
         <VerificationLabel verification={item.verification} />
         <NewLabel id={item.id} />
+        <LiveLabel status={clock ? windowLiveStatus(item.occurs, clock.zone, clock.now) : null} />
       </p>
       <h3 id={titleId} className={blocks.summaryTitle}>
         {item.title}
       </h3>
       <p className={blocks.when}>
-        <TimeRange window={item.occurs} />
+        Happens <TimeRange window={item.occurs} />
       </p>
       {item.summary ? <p>{item.summary}</p> : null}
       {item.parts?.length ? (
@@ -54,6 +62,7 @@ export function NewsItemBlock({ item }: { item: NewsItem }) {
       <div className={blocks.disclosures}>
         <SourceLinks ids={item.sourceIds} />
       </div>
+      {children}
     </article>
   );
 }
