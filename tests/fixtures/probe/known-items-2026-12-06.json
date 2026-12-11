@@ -1,0 +1,27 @@
+{
+  "description": "Items known to exist for the week 2026-12-06 → 2026-12-13 (from the preview briefing and every probe and test run). Each pattern is a case-insensitive regex matched against the whole week file, so a hit means the item is mentioned somewhere, not that it is modelled correctly.",
+  "items": [
+    { "label": "Tropical Paradise end", "pattern": "Tropical Paradise" },
+    { "label": "Max Monday: Dynamax Deino", "pattern": "Deino" },
+    { "label": "Pokémon Champions Celebration", "pattern": "Champions Celebration" },
+    { "label": "Raid Hour (Wed 9 Dec)", "pattern": "Raid Hour" },
+    { "label": "Starly Spotlight Hour", "pattern": "Starly" },
+    { "label": "Minior Showers: Geminids", "pattern": "Minior" },
+    { "label": "December Community Day", "pattern": "December Community Day" },
+    { "label": "GO Pass: December", "pattern": "GO Pass[: ]+December|go-pass-december" },
+    { "label": "Summer Splash (regional)", "pattern": "Summer Splash" },
+    { "label": "Regidrago (until Tue 8 Dec)", "pattern": "Regidrago" },
+    { "label": "Eight Legendaries (from 9 Dec)", "pattern": "Terrakion" },
+    { "label": "Mega Slowbro", "pattern": "Slowbro" },
+    { "label": "Mega Gengar", "pattern": "Mega Gengar" },
+    { "label": "Shadow Dialga", "pattern": "Shadow Dialga" },
+    { "label": "GBL Mountain Cup", "pattern": "Mountain Cup" },
+    { "label": "News: Clone Special Raid Day", "pattern": "Clone Special Raid Day" },
+    { "label": "News: Winter Holiday", "pattern": "Winter Holiday" },
+    { "label": "News: Chingling Hatch Day", "pattern": "Chingling" },
+    { "label": "News: Choose Your Path", "pattern": "Choose Your Path" },
+    { "label": "News: New Year's", "pattern": "New Year" },
+    { "label": "News: Community Day Classic (Jan)", "pattern": "Community Day Classic" },
+    { "label": "News: GO Tour Alola", "pattern": "Alola" }
+  ]
+}

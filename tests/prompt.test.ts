@@ -101,3 +101,24 @@ describe("prompts/weekly-fix.md", () => {
     expect(fixPrompt).toContain("never merge, close or comment");
   });
 });
+
+describe("research method and review stage (C4)", () => {
+  it("the research task asks for real browsing, real URLs, a research log and 2-space JSON", () => {
+    expect(prompt).toContain("## Working method (read first)");
+    expect(prompt).toContain("never build or guess a URL from a pattern");
+    expect(prompt).toContain('"Research log": one line per page you opened in this run');
+    expect(prompt).toContain("indented with 2 spaces");
+    expect(prompt).toContain('two-digit hours, like the site: "14:00–17:00", "09:00"');
+  });
+
+  it("the fix task fixes, then always reviews, and marks the review exactly once", () => {
+    expect(fixPrompt).toContain("## Stage 1 — fix what CI found");
+    expect(fixPrompt).toContain("## Stage 2 — review and improve (always, also when CI passed)");
+    // The stop check and the line it writes use the same prefix, so a PR is reviewed only once.
+    const prefix = "Reviewed by the weekly fix task";
+    expect(fixPrompt).toContain(`line starting \`${prefix}\``);
+    expect(fixPrompt).toContain(`\`${prefix}: fixed`);
+    expect(fixPrompt).toContain('Never write a range like "2:00–17:00".');
+    expect(fixPrompt).toContain("Always commit: the review");
+  });
+});

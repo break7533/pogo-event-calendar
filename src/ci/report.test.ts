@@ -36,7 +36,7 @@ describe("renderReport", () => {
   });
 
   it("summarizes validation and links, listing only the problems", () => {
-    expect(report).toContain("**Validation:** failed (5 errors, 12 warnings) · **Links:** 2 checked: 1 ok, 1 broken, 0 warnings");
+    expect(report).toContain("**Validation:** failed (5 errors, 14 warnings) · **Links:** 2 checked: 1 ok, 1 broken, 0 warnings");
     expect(report).toContain('- **error** `ref-unresolved` at `deadlines[7].eventId`: "go-pass-december-2026-12-01" does not match any event in this week.');
     expect(report).toContain("| **broken**: HTTP 404 (page not found) |");
     expect(report).not.toContain("| **ok**");

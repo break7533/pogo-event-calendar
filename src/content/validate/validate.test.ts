@@ -8,16 +8,21 @@ const v2 = await readFixture("probe/probe-v2-2026-12-06.json");
 const v3 = await readFixture("probe/probe-v3-2026-12-06.json");
 const c3Run = await readFixture("probe/run-c3-2026-12-06.json");
 const c4Run = await readFixture("probe/run-c4-2026-12-06.json");
+const reviewedRun = await readFixture("probe/run-c4-reviewed-2026-12-06.json");
+const baseline = await readFixture("probe/baseline-2026-12-06.json");
 const exampleSeason = await readFixture("seasons/example-season.json");
 
 const week = (data: unknown, name: string): ContentFile => ({ file: `content/weeks/${name}`, data });
 const summary = (issues: Issue[]) => issues.map((issue) => `${issue.level} ${issue.rule} ${issue.path ?? "-"}`);
 // v3's own warnings (two schedule/overview pages, the Sunday Max Battle pool); tests about other rules ignore them.
-const withoutListingWarnings = (issues: Issue[]) => issues.filter((issue) => issue.rule !== "listing-url" && issue.rule !== "rotation-gap");
+const withoutListingWarnings = (issues: Issue[]) =>
+  issues.filter((issue) => issue.rule !== "listing-url" && issue.rule !== "rotation-gap" && issue.rule !== "prose-time");
+// Older runs wrote 12-hour times in prose (prose-time warnings); the regression tests below ignore them.
+const withoutProseTimes = (issues: Issue[]) => issues.filter((issue) => issue.rule !== "prose-time");
 
 describe("probe runs (real model output)", () => {
   it("v3 has no errors, only two schedule/overview pages and a missing Sunday Max Battle pool", () => {
-    expect(summary(validateContent({ weeks: [week(v3, "2026-12-06.json")], seasons: [] }))).toEqual([
+    expect(summary(withoutProseTimes(validateContent({ weeks: [week(v3, "2026-12-06.json")], seasons: [] })))).toEqual([
       "warning rotation-gap rotations[1].entries",
       "warning listing-url sources[14].url",
       "warning listing-url sources[15].url",
@@ -25,7 +30,7 @@ describe("probe runs (real model output)", () => {
   });
 
   it("the fixed prompt-2 run (C4, PR #10) passes but misses the pools before mid-week changes", () => {
-    expect(summary(validateContent({ weeks: [week(c4Run, "2026-12-06.json")], seasons: [] }))).toEqual([
+    expect(summary(withoutProseTimes(validateContent({ weeks: [week(c4Run, "2026-12-06.json")], seasons: [] })))).toEqual([
       "warning rotation-gap rotations[0].entries",
       "warning rotation-gap rotations[1].entries",
       "warning rotation-gap rotations[2].entries",
@@ -34,7 +39,7 @@ describe("probe runs (real model output)", () => {
   });
 
   it("the first scheduled run (C3, PR #7) shows every mistake found in its review", () => {
-    expect(summary(validateContent({ weeks: [week(c3Run, "2026-12-06.json")], seasons: [] }))).toEqual([
+    expect(summary(withoutProseTimes(validateContent({ weeks: [week(c3Run, "2026-12-06.json")], seasons: [] })))).toEqual([
       "error event-outside-period events[6].window",
       "error event-outside-period events[7].window",
       "error event-outside-period events[8].window",
@@ -52,7 +57,7 @@ describe("probe runs (real model output)", () => {
   });
 
   it("v2 cites a listing page (spec §16) and misses the pools before mid-week changes", () => {
-    expect(summary(validateContent({ weeks: [week(v2, "2026-12-06.json")], seasons: [] }))).toEqual([
+    expect(summary(withoutProseTimes(validateContent({ weeks: [week(v2, "2026-12-06.json")], seasons: [] })))).toEqual([
       "warning rotation-gap rotations[0].entries",
       "warning rotation-gap rotations[1].entries",
       "warning listing-url sources[5].url",
@@ -71,6 +76,40 @@ describe("probe runs (real model output)", () => {
     expect(issues).toEqual(
       expect.arrayContaining(["warning slug-title news[1].id", "warning listing-url sources[15].url"]),
     );
+  });
+});
+
+describe("baseline and the review run (PR #16)", () => {
+  it("the baseline has no issues at all", () => {
+    expect(validateContent({ weeks: [week(baseline, "2026-12-06.json")], seasons: [] })).toEqual([]);
+  });
+
+  it("flags every prose time the review half-converted (2:00–17:00)", () => {
+    const issues = validateContent({ weeks: [week(reviewedRun, "2026-12-06.json")], seasons: [] });
+    expect(summary(issues)).toEqual([
+      "warning prose-time events[8].notes[0]",
+      "warning prose-time highlights[1].text",
+      "warning prose-time news[2].points[0]",
+      "warning prose-time news[6].points[0]",
+      "warning prose-time news[7].points[0]",
+      "warning prose-time news[8].points[0]",
+      "warning prose-time news[9].points[0]",
+      "warning prose-time news[10].points[0]",
+      "warning prose-time news[11].points[0]",
+      "warning prose-time news[12].points[0]",
+      "warning prose-time news[16].points[0]",
+      "warning prose-time news[17].points[0]",
+      "warning prose-time priorities[2].reason",
+    ]);
+  });
+
+  it("flags 12-hour times and single-digit hours in text, not 24-hour times or data fields", () => {
+    const prose = (text: string) =>
+      summary(validateContent({ weeks: [week(applyPatch(baseline, [{ op: "replace", path: "/intro", value: text }]), "2026-12-06.json")], seasons: [] }));
+    expect(prose("Community Day runs 2:00–5:00 p.m. local time.")).toEqual(["warning prose-time intro"]);
+    expect(prose("Raid Hour at 6 pm.")).toEqual(["warning prose-time intro"]);
+    expect(prose("Featured hours 2:00–17:00.")).toEqual(["warning prose-time intro"]);
+    expect(prose("Featured hours 14:00–17:00, extended 09:00–21:00.")).toEqual([]);
   });
 });
 

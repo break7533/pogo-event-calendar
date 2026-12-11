@@ -49,6 +49,7 @@ The data model is spec §8. The source of truth is the Zod code in `src/content/
 | `priorities` | warning | Priority ranks run 1…n. |
 | `prompt-version` | warning | `promptVersion` matches `prompts/VERSION` (when that file exists). |
 | `category-changed` | warning | A reused id keeps its category across weeks. |
+| `prose-time` | warning | Times in text (not data fields, not `validationSummary`) are 24-hour with two-digit hours: no "p.m.", no "2:00". |
 | `coverage-mismatch` | warning | A coverage answer matches the items: "included" has a matching item active in the period; "none-announced" has none. |
 
 Every rule has a fixture in `tests/fixtures/invalid/` (a patch on a valid base plus the expected message), except a few covered by unit tests (`validate.test.ts`).
