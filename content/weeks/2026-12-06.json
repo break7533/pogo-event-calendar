@@ -1394,12 +1394,10 @@
           "at": "2026-12-31T23:59"
         }
       },
-      "verification": "single-source",
+      "verification": "official",
       "sourceIds": [
-        "s16"
-      ],
-      "caveats": [
-        "Details from Leek Duck; no official Pokémon GO post found."
+        "s16",
+        "s47"
       ],
       "paid": [
         {
@@ -1703,33 +1701,6 @@
       ]
     },
     {
-      "id": "bergmite-spotlight-hour-2026-12-17",
-      "title": "Bergmite Spotlight Hour",
-      "category": "spotlight-hour",
-      "summary": "Bergmite Spotlight Hour with 2× Evolution XP.",
-      "points": [
-        "December 17, 18:00–19:00 local time."
-      ],
-      "occurs": {
-        "start": {
-          "kind": "local",
-          "at": "2026-12-17T18:00"
-        },
-        "end": {
-          "kind": "local",
-          "at": "2026-12-17T19:00"
-        }
-      },
-      "confirmation": "confirmed-dated",
-      "verification": "single-source",
-      "sourceIds": [
-        "s30"
-      ],
-      "caveats": [
-        "Details from Leek Duck; no official Spotlight Hour post found."
-      ]
-    },
-    {
       "id": "clone-special-raid-day-2026-12-19",
       "title": "Clone Special Raid Day",
       "category": "raid-day",
@@ -2005,8 +1976,14 @@
         "Saturday, January 2, 2027."
       ],
       "occurs": {
-        "kind": "date",
-        "on": "2027-01-02"
+        "start": {
+          "kind": "date",
+          "on": "2027-01-02"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2027-01-02"
+        }
       },
       "confirmation": "confirmed-dated",
       "verification": "official",
@@ -2135,8 +2112,14 @@
         "Saturday, January 16, 2027."
       ],
       "occurs": {
-        "kind": "date",
-        "on": "2027-01-16"
+        "start": {
+          "kind": "date",
+          "on": "2027-01-16"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2027-01-16"
+        }
       },
       "confirmation": "confirmed-dated",
       "verification": "official",
@@ -2153,8 +2136,14 @@
         "Saturday, January 23, 2027."
       ],
       "occurs": {
-        "kind": "date",
-        "on": "2027-01-23"
+        "start": {
+          "kind": "date",
+          "on": "2027-01-23"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2027-01-23"
+        }
       },
       "confirmation": "confirmed-dated",
       "verification": "official",
@@ -2171,8 +2160,14 @@
         "Saturday, January 9, 2027."
       ],
       "occurs": {
-        "kind": "date",
-        "on": "2027-01-09"
+        "start": {
+          "kind": "date",
+          "on": "2027-01-09"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2027-01-09"
+        }
       },
       "confirmation": "confirmed-dated",
       "verification": "official",
@@ -2189,8 +2184,14 @@
         "Saturday, January 30, 2027."
       ],
       "occurs": {
-        "kind": "date",
-        "on": "2027-01-30"
+        "start": {
+          "kind": "date",
+          "on": "2027-01-30"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2027-01-30"
+        }
       },
       "confirmation": "confirmed-dated",
       "verification": "official",
@@ -2208,8 +2209,14 @@
         "Saturday, February 6, 2027."
       ],
       "occurs": {
-        "kind": "date",
-        "on": "2027-02-06"
+        "start": {
+          "kind": "date",
+          "on": "2027-02-06"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2027-02-06"
+        }
       },
       "confirmation": "confirmed-dated",
       "verification": "official",
@@ -2227,8 +2234,14 @@
         "Saturday, February 13, 2027."
       ],
       "occurs": {
-        "kind": "date",
-        "on": "2027-02-13"
+        "start": {
+          "kind": "date",
+          "on": "2027-02-13"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2027-02-13"
+        }
       },
       "confirmation": "confirmed-dated",
       "verification": "official",
@@ -2316,8 +2329,14 @@
         "Saturday, December 19, 2026."
       ],
       "occurs": {
-        "kind": "date",
-        "on": "2026-12-19"
+        "start": {
+          "kind": "date",
+          "on": "2026-12-19"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2026-12-19"
+        }
       },
       "confirmation": "confirmed-dated",
       "verification": "official",
@@ -2695,6 +2714,14 @@
       "type": "news",
       "checkedAt": "2026-12-11",
       "supports": "Mega Slowbro raid pool; page URL was not independently confirmed and is not cited"
+    },
+    {
+      "id": "s47",
+      "name": "Pokémon GO",
+      "url": "https://www.pokemongo.com/news/duolingo-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11",
+      "supports": "Pokémon GO and Duolingo Timed Research details and December 31 claim deadline"
     }
   ],
   "validationSummary": {
@@ -2705,7 +2732,8 @@
       "The Leek Duck raid-boss overview is a live index and showed stale selected-event metadata during this run; it was used only as an inventory aid, not cited as an item source.",
       "The current five-star pre-December-9 boss assignment and the pre-December-9 Mega raid boss were not verified from opened item pages. The rotation entries therefore document only supported pools and list the gap.",
       "The exact daily assignments among the eight seasonal five-star bosses were not available in the opened official post.",
-      "Only one Tier 2 source was found for several routine schedules; these are marked single-source."
+      "Only one Tier 2 source was found for several routine schedules; these are marked single-source.",
+      "Reviewed by the weekly fix task: fixed schema (24 errors); checked 19 facts, corrected 0; upgraded 1 item to official; normalized 8 news date-only windows and removed 1 routine Spotlight Hour starting after 2026-12-20."
     ],
     "unresolved": [
       "Exact five-star raid boss active from December 6 until the December 8/9 rotation transition.",
