@@ -1,10 +1,10 @@
 {
-  "description": "Items known to exist for the week 2026-12-06 → 2026-12-13 (from the preview briefing and every probe and test run). Each pattern is a case-insensitive regex matched against the whole week file, so a hit means the item is mentioned somewhere, not that it is modelled correctly.",
+  "description": "Items known to exist for the week 2026-12-06 → 2026-12-13 (from the preview briefing and every probe and test run). Each pattern is a case-insensitive regex matched against the whole week file (compact JSON), so a hit means the item is mentioned somewhere, not that it is modelled correctly. Items that are easy to mention without modelling (an event named in the intro, a Pokémon name inside another word) match an item id instead.",
   "items": [
     { "label": "Tropical Paradise end", "pattern": "Tropical Paradise" },
     { "label": "Max Monday: Dynamax Deino", "pattern": "Deino" },
-    { "label": "Pokémon Champions Celebration", "pattern": "Champions Celebration" },
-    { "label": "Raid Hour (Wed 9 Dec)", "pattern": "Raid Hour" },
+    { "label": "Pokémon Champions Celebration", "pattern": "\"id\":\"(?!deadline-)[a-z0-9-]*champions-celebration" },
+    { "label": "Raid Hour (Wed 9 Dec)", "pattern": "\"id\":\"[a-z0-9-]*raid-hour-2026-12-09\"" },
     { "label": "Starly Spotlight Hour", "pattern": "Starly" },
     { "label": "Minior Showers: Geminids", "pattern": "Minior" },
     { "label": "December Community Day", "pattern": "December Community Day" },
@@ -22,6 +22,6 @@
     { "label": "News: Choose Your Path", "pattern": "Choose Your Path" },
     { "label": "News: New Year's", "pattern": "New Year" },
     { "label": "News: Community Day Classic (Jan)", "pattern": "Community Day Classic" },
-    { "label": "News: GO Tour Alola", "pattern": "Alola" }
+    { "label": "News: GO Tour Alola", "pattern": "\"id\":\"(?!deadline-)[a-z0-9-]*tour-alola" }
   ]
 }

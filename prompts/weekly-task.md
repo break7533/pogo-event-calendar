@@ -75,7 +75,8 @@ Categories (`category`), one per item, the same in every briefing:
   `special-research`: research-only items (story research, paid research, Choose Your Path).
 - `seasonal-event`: only events built around a holiday or calendar celebration (Halloween,
   Winter Holiday, New Year's, Lunar New Year, Valentine's).
-- `event`: every other limited-time event (debuts, meteor showers, celebrations, collaborations).
+- `event`: every other limited-time event (debuts, meteor showers, celebrations, collaborations),
+  including themed events that are not holidays (Tropical Paradise, Summer Splash).
 - `other`: only when nothing above fits.
 
 Completeness (critical):
@@ -206,7 +207,9 @@ known; the slug alone if the start is unknown). The slug is the words of the ite
 `raid-hour-2026-12-09`. Leave years out of the slug; the date suffix carries them: title
 "December Community Day 2026" → `december-community-day-2026-12-12`. When the start date is
 known, use the full date even for multi-day items: `pokemon-go-tour-alola-2027-02-19`.
-Seasons: kebab of the name, no date (`<season-name>`). Rotations: `<kind-slug>-<PERIOD_START>`.
+Seasons: kebab of the name, no date (`<season-name>`). Rotations: one per pool, with only these
+ids: `five-star-raids-<PERIOD_START>`, `mega-raids-…`, `shadow-raids-…`, `max-battles-…`,
+`go-battle-league-…`.
 Sources: `s1`, `s2`, … Windows: short ids unique within their event ("featured-hours").
 Deadlines: `deadline-<slug>`; a deadline's `eventId` is an event id (not a rotation). All ids
 unique in the file. Every id you reference must exist as an item in this file — if a deadline or
@@ -331,7 +334,7 @@ every failure before delivering.
     7 days after PERIOD_END is in news; each rotation starts by PERIOD_START (or lists the pool
     active then) and has its own verification and sourceIds.
 13. Pages: every item page you opened is cited in `sources` or excluded in the research log with
-    a reason.
+    a reason, and every id you name in the research log exists in the file.
 14. The output is one valid JSON object: no Markdown fences, comments or trailing commas.
 
 ## Delivery

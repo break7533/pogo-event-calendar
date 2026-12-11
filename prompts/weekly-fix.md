@@ -63,6 +63,10 @@ opened in this run and that loaded; never build or guess a URL from a pattern.
   - `schema`: correct the field so it matches `schema/week.schema.json` (e.g. a rotation missing
     its own `verification`/`sourceIds`: use those of its entries).
   - `rotation-gap`: handled in Stage 2, step 3.
+  - `research-log`: the research log names an item the file lacks. Open that page and add the
+    item, unless the rules leave it out (e.g. routine and more than 7 days after PERIOD_END);
+    then leave the warning.
+  - `rotation-id`: rename the rotation to the id the message gives and update every reference.
 - If you changed anything in Stage 1, make **commit 1** now (see Deliver) and note its SHA. CI
   checks it while you work on Stage 2; you read the result in step 7.
 
@@ -83,7 +87,9 @@ supports the change.
 4. Completeness. Open https://leekduck.com/events/ and https://pokemongo.com/news and compare
    them with the file. Every entry that is active in the period or starts before PERIOD_END +
    7 days must be in the file; so must every official post from the PR body's research log that
-   is not marked "excluded". For each missing item, open its own page and add it following
+   is not marked "excluded", and every dated item that is not routine (Community Days, Raid Days,
+   Max Battle Days, GO Tour/GO Fest, raid boss changes) announced for the next ~3 months on the
+   season page or in official posts. For each missing item, open its own page and add it following
    `prompts/weekly-task.md`: active in the period → `events` or a rotation entry, otherwise
    `news`; with its sources, verification and a coverage answer that matches. Never add rumors.
 5. Editorial consistency (mechanical, no research needed):

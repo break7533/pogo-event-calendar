@@ -7,6 +7,7 @@
 //   --comment <file>                   written only when the PR touches content/ (sticky comment)
 //   --label <file>                     guard verdict: weekly-auto | manual
 //   --skip-links                       do not fetch source URLs
+// Env PR_BODY: the PR description, for the research log check (data only, never run).
 // Exit code 1 when a source link is broken (404/410). Validation failures are reported by the
 // Checks job and do not change this exit code.
 import { execFileSync } from "node:child_process";
@@ -17,6 +18,7 @@ import { parseArgs } from "node:util";
 import { guardVerdict, parseNameStatus } from "../src/ci/guard.ts";
 import { checkLinks, type LinkResult } from "../src/ci/links.ts";
 import { renderReport, type WeekSection } from "../src/ci/report.ts";
+import { researchLogIssues } from "../src/ci/research-log.ts";
 import { SeasonSchema, WeekSchema, type Week } from "../src/content/schema/index.ts";
 import { compareWithBase, validateContent, type ContentFile, type Issue } from "../src/content/validate/index.ts";
 
@@ -91,7 +93,7 @@ for (const change of changedContent) {
     weeks.push({
       file: change.path,
       week,
-      issues: issues.filter((issue) => issue.file === change.path),
+      issues: [...issues.filter((issue) => issue.file === change.path), ...researchLogIssues(process.env.PR_BODY ?? "", data, change.path)],
       links: week ? await links(week.sources.map((source) => source.url)) : null,
       ...(previous ? { previous } : {}),
     });

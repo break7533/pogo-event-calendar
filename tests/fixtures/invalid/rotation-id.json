@@ -1,0 +1,23 @@
+{
+  "description": "A rotation id outside the fixed set (one rotation per pool).",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/baseline-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/rotations/2/id",
+          "value": "shadow-2026-12-06"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "warning",
+      "rule": "rotation-id",
+      "path": "rotations[2].id",
+      "message": "Rotation id \"shadow-2026-12-06\" should be \"five-star-raids-2026-12-06\" or \"mega-raids-2026-12-06\" or \"shadow-raids-2026-12-06\""
+    }
+  ]
+}
