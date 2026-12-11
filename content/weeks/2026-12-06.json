@@ -594,6 +594,119 @@
       ]
     },
     {
+      "verification": "single-source",
+      "sourceIds": [
+        "s48"
+      ],
+      "id": "raid-hour-2026-12-09",
+      "title": "Raid Hour",
+      "category": "raid-hour",
+      "summary": "An increased number of five-star raids featuring the eight Pokémon in the Champions Celebration rotation.",
+      "status": "scheduled",
+      "scope": "global",
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-09T18:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-09T19:00"
+        }
+      },
+      "encounters": [
+        {
+          "label": "Featured five-star raids",
+          "kind": "raid",
+          "raidTier": "5",
+          "simultaneous": false,
+          "pokemon": [
+            {
+              "name": "Latias",
+              "species": "latias"
+            },
+            {
+              "name": "Latios",
+              "species": "latios"
+            },
+            {
+              "name": "Heatran",
+              "species": "heatran"
+            },
+            {
+              "name": "Cobalion",
+              "species": "cobalion"
+            },
+            {
+              "name": "Terrakion",
+              "species": "terrakion"
+            },
+            {
+              "name": "Virizion",
+              "species": "virizion"
+            },
+            {
+              "name": "Regieleki",
+              "species": "regieleki"
+            },
+            {
+              "name": "Regidrago",
+              "species": "regidrago"
+            }
+          ]
+        }
+      ],
+      "caveats": [
+        "Details from Leek Duck; no official post found."
+      ]
+    },
+    {
+      "verification": "single-source",
+      "sourceIds": [
+        "s49"
+      ],
+      "id": "starly-spotlight-hour-2026-12-10",
+      "title": "Starly Spotlight Hour",
+      "category": "spotlight-hour",
+      "summary": "Starly appears more frequently, with 2× Catch Stardust.",
+      "status": "scheduled",
+      "scope": "global",
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-10T18:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-10T19:00"
+        }
+      },
+      "encounters": [
+        {
+          "label": "Featured Pokémon",
+          "kind": "featured",
+          "pokemon": [
+            {
+              "name": "Starly",
+              "species": "starly",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            }
+          ]
+        }
+      ],
+      "bonuses": [
+        {
+          "text": "2× Stardust for catching Pokémon."
+        }
+      ],
+      "caveats": [
+        "Details from Leek Duck; no official post found."
+      ]
+    },
+    {
       "id": "pikachus-indonesia-journey-2026-12-10",
       "title": "Pikachu’s Indonesia Journey 2026",
       "category": "event",
@@ -2182,6 +2295,20 @@
       "url": "https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-26/",
       "type": "news",
       "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s48",
+      "name": "Leek Duck — December 9 Raid Hour",
+      "url": "https://leekduck.com/events/raidhour20261209/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s49",
+      "name": "Leek Duck — Starly Spotlight Hour",
+      "url": "https://leekduck.com/events/pokemonspotlighthour2026-12-10/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
     }
   ],
   "validationSummary": {
@@ -2192,7 +2319,8 @@
       "The official news index exposed a recent-post list, but not every post from the full six-week period could be independently item-checked; older items that had already ended before December 6 were excluded.",
       "The current season page lists seasonal GO Pass milestone bonuses; no separate season-wide gameplay bonus list was stated there.",
       "Reviewed by the weekly fix task: fixed slug-title (3), coverage-mismatch (1); checked 17 facts, corrected 0; upgraded 2 items to official; added 3 missing items; added four research deadlines and aligned research-log raid IDs.",
-      "Fixed after review by the weekly fix task: schema (2 missing confirmation values), research-log IDs (3 raid entries)."
+      "Fixed after review by the weekly fix task: schema (2 missing confirmation values), research-log IDs (3 raid entries).",
+      "Added by hand before merge: raid-hour-2026-12-09 and starly-spotlight-hour-2026-12-10, copied from the checked baseline of the same week (the research ran on 11 Dec, after both, when Leek Duck no longer listed them); raid-hour and spotlight-hour coverage set to included."
     ],
     "unresolved": [
       "The daily order of the eight Pokémon Champions five-star raid bosses is not announced.",
@@ -2200,8 +2328,8 @@
     ],
     "coverage": {
       "community-day": "included",
-      "spotlight-hour": "none-announced",
-      "raid-hour": "none-announced",
+      "spotlight-hour": "included",
+      "raid-hour": "included",
       "raid-day": "none-announced",
       "hatch-day": "none-announced",
       "max-monday": "included",
