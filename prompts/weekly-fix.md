@@ -21,7 +21,13 @@ opened in this run and that loaded; never build or guess a URL from a pattern.
 - If that comment is missing, or its line "Checked commit `<sha>`." does not show the PR's latest
   commit, CI has not finished: reply `CI not finished for <PR link>; no changes made.` and stop.
 - If the file already has a line starting `Reviewed by the weekly fix task` in
-  `validationSummary.warnings`, the review is done: reply `<PR link>: already reviewed.` and stop.
+  `validationSummary.warnings`, the review is done (the task was run again by hand). Then:
+  - report shows `**Validation:** passed` and `0 broken` → reply `<PR link>: already reviewed.`
+    and stop;
+  - otherwise, if the file also has a line starting `Fixed after review by the weekly fix task`,
+    reply `<PR link>: still failing after review; needs a human.` and stop;
+  - otherwise do a **fix-only pass**: Stage 1 only (no Stage 2), then add the line
+    `Fixed after review by the weekly fix task: <rules fixed>.` instead of a review line.
 - Read the file from the PR's branch. The schema and the content rules are in the repository:
   `schema/week.schema.json` and `prompts/weekly-task.md` on `main`. Read them.
 
@@ -36,7 +42,13 @@ opened in this run and that loaded; never build or guess a URL from a pattern.
     facts: title, points, category, `occurs` = its window, confirmation, sourceIds). Never just
     delete a real announced item. Update or remove references to its old id (highlights,
     priorities, featuredEventIds, deadlines), and fix the coverage answer if it changes.
-  - `news-in-period`: move the item to `events`.
+  - `news-in-period`: if the same item already exists as an event or a rotation entry, delete the
+    news copy and any references to it; otherwise move it to `events` (or to a rotation entry if
+    it is a raid boss).
+  - `schema` errors: the `schema-partial` warning lists the items CI's content rules skipped (or
+    says they did not run). After fixing the schema errors, check those items yourself against
+    the content rules of `prompts/weekly-task.md` (period boundary, one place per item, ids,
+    references, rotations covering the period).
   - `ref-unresolved`: add the missing item (or window) if it is real; otherwise remove the
     reference.
   - `slug-title`, `id-date`: rename the id to `<title slug>-<start date>` and update every
@@ -51,6 +63,8 @@ opened in this run and that loaded; never build or guess a URL from a pattern.
   - `schema`: correct the field so it matches `schema/week.schema.json` (e.g. a rotation missing
     its own `verification`/`sourceIds`: use those of its entries).
   - `rotation-gap`: handled in Stage 2, step 3.
+- If you changed anything in Stage 1, make **commit 1** now (see Deliver) and note its SHA. CI
+  checks it while you work on Stage 2; you read the result in step 6.
 
 ## Stage 2 — review and improve (always, also when CI passed)
 Work through these steps in order. Change something only when a page you opened in this run
@@ -77,9 +91,23 @@ supports the change.
    - News: remove routine Raid Hours, Spotlight Hours and Max Mondays that start more than 7 days
      after PERIOD_END, together with any references to them. Nothing else is routine: keep raid
      boss changes (five-star, Mega, Shadow, Max Battle), Community Days, Raid Days, Hatch Days,
-     events, GO Tour/GO Fest dates and anything unusual.
+     events, GO Tour/GO Fest dates and anything unusual. Before removing a news item, check its
+     start date: anything up to PERIOD_END + 7 days stays.
 5. Do not add other new items, do not remove real items except under step 4, and do not rewrite
    text that is already correct.
+6. CI again (only if you made commit 1). Re-read the PR comment that contains
+   `<!-- go-field-guide-pr-report -->`. If its "Checked commit `<sha>`." line shows commit 1, fix
+   every error it lists, and the mechanical warnings, as in Stage 1. If it still shows an older
+   commit, CI has not finished: do not wait, rely on step 7.
+7. Final check of the whole file (every run):
+   - every event and rotation entry overlaps the period; every news item starts after
+     PERIOD_END 23:59;
+   - each item appears once: as an event, a rotation entry or a news item, never in two;
+   - every `window` and `occurs` is a Window with `start` and `end`;
+   - ids are unique, and every reference (highlights, priorities, deadlines, featuredEventIds,
+     sourceIds, windowId) points at an item in the file;
+   - every rotation has an entry active at PERIOD_START;
+   - prose times use the 24-hour clock with two-digit hours.
 
 ## Rules for both stages
 - Change only `content/weeks/<PERIOD_START>.json`, on the PR's own branch. Never create other
@@ -87,13 +115,23 @@ supports the change.
 - Never invent sources. Keep `promptVersion` unchanged. Keep the order of items and 2-space JSON.
 - The result must still be one valid JSON object that matches the schema and the rules in
   `prompts/weekly-task.md`; CI checks it again.
-- Always add exactly one line to `validationSummary.warnings`, even when nothing else changed:
+- On a normal run, always add exactly one line to `validationSummary.warnings`, even when nothing
+  else changed:
   `Reviewed by the weekly fix task: fixed <CI rules fixed, or "none">; checked <n> facts, corrected <n>; upgraded <n> items to official; <other changes, or "no other changes">.`
+  On a fix-only pass, add the `Fixed after review by the weekly fix task: …` line instead.
 
 ## Deliver
-1. Update `content/weeks/<PERIOD_START>.json` on the PR's branch in one commit, with the message
-   `content: review week <PERIOD_START> (<n> fixes, <n> improvements)`. Always commit: the review
-   line is how the pipeline knows the review ran. CI checks the PR again on its own.
+1. Commits, on the PR's branch:
+   - **Commit 1**, only when Stage 1 changed something: the Stage 1 fixes, message
+     `content: fix CI findings for week <PERIOD_START> (<n> issues)`.
+   - **Commit 2**, always: the Stage 2 changes, the fixes from step 6 and the review line, message
+     `content: review week <PERIOD_START> (<n> fixes, <n> improvements)`. Read the file from the
+     branch again first: the connector needs the file's current SHA.
+   - A fix-only pass makes one commit: `content: fix week <PERIOD_START> after review (<n> issues)`.
+
+   No other commits. Never undo a change from commit 1 unless a page you opened shows it was
+   wrong. Always commit: the review line is how the pipeline knows the review ran. CI checks the
+   PR again on its own.
 2. Reply with the PR link and a short list of the changes, each with the page that supports it.
 3. If the update fails, reply with the error and stop. Never report a change the connector did
    not confirm.

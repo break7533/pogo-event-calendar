@@ -1,0 +1,49 @@
+{
+  "description": "A news item fails the schema (occurs is a bare TimePoint), so the content rules skip it but still check the other items: a second news item starts in the period, and a reference to the skipped item is not reported. Paths point at the file's own indexes.",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/news/0/occurs",
+          "value": {
+            "kind": "local",
+            "at": "2026-12-15T10:00"
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/news/1/occurs/start",
+          "value": {
+            "kind": "local",
+            "at": "2026-12-10T10:00"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/priorities/0/refIds/-",
+          "value": "choose-your-path-2026-12-15"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "schema",
+      "message": ""
+    },
+    {
+      "level": "warning",
+      "rule": "schema-partial",
+      "message": "The content rules skipped 1 item(s) that fail the schema (news[0])."
+    },
+    {
+      "level": "error",
+      "rule": "news-in-period",
+      "path": "news[1].occurs.start",
+      "message": "winter-holiday-2026-12-22 starts Thu 10 Dec · 10:00, before the period ends (2026-12-13)"
+    }
+  ]
+}

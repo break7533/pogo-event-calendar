@@ -1,4 +1,4 @@
-/** Rules for one week file (spec §8 "Validator"). Runs on schema-valid data only. */
+/** Rules for one week file (spec §8 "Validator"). Runs on schema-valid data: the whole file, or the items that pass the schema (salvage.ts). */
 import {
   addDays,
   dayOfWeek,
@@ -40,6 +40,13 @@ export type WeekContext = {
   /** Contents of prompts/VERSION, when it exists. */
   promptVersion?: string;
   report: Report;
+  /** Set when the file failed the schema and only its schema-valid items are checked (salvage.ts). */
+  partial?: {
+    /** Top-level lists that lost items. */
+    sections: ReadonlySet<string>;
+    /** Ids of the dropped items: references to them are not reported. */
+    ids: ReadonlySet<string>;
+  };
 };
 
 type Attested = { id: string; verification: string; sourceIds: string[] };
@@ -161,7 +168,7 @@ export function validateWeek(week: Week, context: WeekContext): void {
   const newsIds = new Set(week.news.map((item) => item.id));
   const sourcesById = new Map(week.sources.map((source) => [source.id, source]));
   const expectRef = (id: string, targets: ReadonlySet<string>[], what: string, path: string) => {
-    if (!targets.some((target) => target.has(id))) {
+    if (!targets.some((target) => target.has(id)) && !context.partial?.ids.has(id)) {
       report("error", "ref-unresolved", path, `"${id}" does not match any ${what} in this week.`);
     }
   };
@@ -328,12 +335,13 @@ export function validateWeek(week: Week, context: WeekContext): void {
   });
 
   // --- Editorial ---------------------------------------------------------------------------------
+  const dropped = (...sections: string[]) => sections.some((section) => context.partial?.sections.has(section));
   const ranks = week.highlights.map((item) => item.rank).sort();
-  if (ranks.join(",") !== "1,2,3") {
+  if (ranks.join(",") !== "1,2,3" && !dropped("highlights")) {
     report("error", "highlights", "highlights", `Expected exactly 3 highlights ranked 1, 2, 3; found ${week.highlights.length} (ranks ${ranks.join(", ") || "none"}).`);
   }
   const priorityRanks = week.priorities.map((item) => item.rank).sort((a, b) => a - b);
-  if (priorityRanks.some((rank, index) => rank !== index + 1)) {
+  if (priorityRanks.some((rank, index) => rank !== index + 1) && !dropped("priorities")) {
     report("warning", "priorities", "priorities", `Priority ranks should run 1…${priorityRanks.length} without gaps or repeats; found ${priorityRanks.join(", ")}.`);
   }
 
@@ -366,7 +374,7 @@ export function validateWeek(week: Week, context: WeekContext): void {
   for (const [area, found] of Object.entries(evidence) as [CoverageArea, boolean][]) {
     const answer = week.validationSummary.coverage[area];
     const path = `validationSummary.coverage.${area}`;
-    if (answer === "included" && !found) {
+    if (answer === "included" && !found && !dropped("events", "rotations", "news", "deadlines")) {
       report("warning", "coverage-mismatch", path, `Coverage says "${area}" is included, but no matching item is active in the period. Add the item or change the answer.`);
     } else if (answer === "none-announced" && found) {
       report("warning", "coverage-mismatch", path, `Coverage says "${area}" has none announced, but the week has a matching item. Change the answer to "included".`);

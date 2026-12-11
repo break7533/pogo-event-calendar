@@ -1,0 +1,35 @@
+{
+  "description": "A schema error outside the item lists (intro missing): nothing can be salvaged, so the content rules do not run and a warning says so.",
+  "weeks": {
+    "2026-12-06.json": {
+      "from": "probe/probe-v3-2026-12-06.json",
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/intro"
+        },
+        {
+          "op": "replace",
+          "path": "/news/0/occurs/start",
+          "value": {
+            "kind": "local",
+            "at": "2026-12-10T10:00"
+          }
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "schema",
+      "path": "intro",
+      "message": ""
+    },
+    {
+      "level": "warning",
+      "rule": "schema-partial",
+      "message": "did not run because of the schema errors"
+    }
+  ]
+}
