@@ -1238,12 +1238,10 @@
       "notes": [
         "The research must be obtained at a participating store; completion and reward-claim deadline is February 13, 2027."
       ],
-      "verification": "single-source",
+      "verification": "official",
       "sourceIds": [
-        "s27"
-      ],
-      "caveats": [
-        "Details from Leek Duck; no official item page found in this run."
+        "s27",
+        "s60"
       ],
       "regions": [
         "Countries with participating adidas or retail stores; exact participating locations are listed by the retailer."
@@ -1258,17 +1256,17 @@
       "scope": "global",
       "window": {
         "start": {
-          "kind": "local",
-          "at": "2026-12-19T14:00"
+          "kind": "date",
+          "on": "2026-12-19"
         },
         "end": {
-          "kind": "local",
-          "at": "2026-12-19T17:00"
+          "kind": "date",
+          "on": "2026-12-19"
         }
       },
       "encounters": [
         {
-          "label": "One-star raids",
+          "label": "One-star raids (before 14:00)",
           "kind": "raid",
           "raidTier": "1",
           "pokemon": [
@@ -1277,10 +1275,11 @@
               "species": "pikachu",
               "form": "clone"
             }
-          ]
+          ],
+          "windowId": "clone-raids-before"
         },
         {
-          "label": "Three-star raids",
+          "label": "Three-star raids (before 14:00)",
           "kind": "raid",
           "raidTier": "3",
           "pokemon": [
@@ -1299,7 +1298,44 @@
               "species": "blastoise",
               "form": "clone"
             }
-          ]
+          ],
+          "windowId": "clone-raids-before"
+        },
+        {
+          "label": "One-star raids (after 17:00)",
+          "kind": "raid",
+          "raidTier": "1",
+          "pokemon": [
+            {
+              "name": "Clone Pikachu",
+              "species": "pikachu",
+              "form": "clone"
+            }
+          ],
+          "windowId": "clone-raids-after"
+        },
+        {
+          "label": "Three-star raids (after 17:00)",
+          "kind": "raid",
+          "raidTier": "3",
+          "pokemon": [
+            {
+              "name": "Clone Venusaur",
+              "species": "venusaur",
+              "form": "clone"
+            },
+            {
+              "name": "Clone Charizard",
+              "species": "charizard",
+              "form": "clone"
+            },
+            {
+              "name": "Clone Blastoise",
+              "species": "blastoise",
+              "form": "clone"
+            }
+          ],
+          "windowId": "clone-raids-after"
         },
         {
           "label": "Five-star raids",
@@ -1311,7 +1347,8 @@
               "species": "mewtwo",
               "form": "armored"
             }
-          ]
+          ],
+          "windowId": "armored-mewtwo"
         }
       ],
       "moves": [
@@ -1327,7 +1364,45 @@
         "s29"
       ],
       "caveats": [
-        "Leek Duck supplies the raid tiers and detailed lineups; the official post confirms the raid-day date and Armored Mewtwo feature window."
+        "The official announcement describes the event as all day and regular Clone Pokémon raids as approximately 06:00–21:00, excluding the 14:00–17:00 Armored Mewtwo window; Leek Duck supplies the detailed raid tiers and lineups."
+      ],
+      "windows": [
+        {
+          "id": "clone-raids-before",
+          "label": "Clone Pokémon raids before the Armored Mewtwo window",
+          "start": {
+            "kind": "local",
+            "at": "2026-12-19T06:00"
+          },
+          "end": {
+            "kind": "local",
+            "at": "2026-12-19T14:00"
+          }
+        },
+        {
+          "id": "armored-mewtwo",
+          "label": "Armored Mewtwo five-star raids",
+          "start": {
+            "kind": "local",
+            "at": "2026-12-19T14:00"
+          },
+          "end": {
+            "kind": "local",
+            "at": "2026-12-19T17:00"
+          }
+        },
+        {
+          "id": "clone-raids-after",
+          "label": "Clone Pokémon raids after the Armored Mewtwo window",
+          "start": {
+            "kind": "local",
+            "at": "2026-12-19T17:00"
+          },
+          "end": {
+            "kind": "local",
+            "at": "2026-12-19T21:00"
+          }
+        }
       ]
     }
   ],
@@ -1715,12 +1790,10 @@
         }
       },
       "confirmation": "confirmed-dated",
-      "verification": "single-source",
+      "verification": "official",
       "sourceIds": [
-        "s51"
-      ],
-      "caveats": [
-        "Details from Leek Duck; season schedule page was opened, but an official dated schedule detail was not separately located."
+        "s51",
+        "s13"
       ]
     },
     {
@@ -1826,6 +1899,9 @@
       "verification": "single-source",
       "sourceIds": [
         "s46"
+      ],
+      "caveats": [
+        "Details from Leek Duck; no official Spotlight Hour item page found in this run."
       ]
     },
     {
@@ -1909,12 +1985,10 @@
         }
       },
       "confirmation": "confirmed-dated",
-      "verification": "single-source",
+      "verification": "official",
       "sourceIds": [
-        "s54"
-      ],
-      "caveats": [
-        "Details from Leek Duck; no separate official item page found for this individual rotation."
+        "s54",
+        "s13"
       ]
     },
     {
@@ -2017,12 +2091,10 @@
         }
       },
       "confirmation": "confirmed-dated",
-      "verification": "single-source",
+      "verification": "official",
       "sourceIds": [
-        "s55"
-      ],
-      "caveats": [
-        "Details from Leek Duck; no separate official item page found for this individual rotation."
+        "s55",
+        "s13"
       ]
     },
     {
@@ -2096,12 +2168,10 @@
         }
       },
       "confirmation": "confirmed-dated",
-      "verification": "single-source",
+      "verification": "official",
       "sourceIds": [
-        "s56"
-      ],
-      "caveats": [
-        "Details from Leek Duck; no separate official item page found for this individual rotation."
+        "s56",
+        "s13"
       ]
     },
     {
@@ -2150,12 +2220,10 @@
         }
       },
       "confirmation": "confirmed-dated",
-      "verification": "single-source",
+      "verification": "official",
       "sourceIds": [
-        "s57"
-      ],
-      "caveats": [
-        "Details from Leek Duck; no separate official item page found for this individual rotation."
+        "s57",
+        "s13"
       ]
     },
     {
@@ -2740,6 +2808,14 @@
       "url": "https://leekduck.com/events/max-mondays-2026-12-07/",
       "type": "news",
       "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "s60",
+      "name": "Avatar items from the adidas | Pokémon collection",
+      "url": "https://pokemongo.com/en/news/pokemon-x-adidas-2026",
+      "type": "official",
+      "checkedAt": "2026-12-13",
+      "supports": "Confirms participating-store Timed Research through January 15, 2027, and the February 13, 2027 completion and reward-claim deadline."
     }
   ],
   "validationSummary": {
@@ -2749,7 +2825,8 @@
       "Research pass was broad but not fully exhaustive: not every official news post in the six-week archive or every Leek Duck calendar entry and individual page could be inventoried in this run.",
       "Some event details and exact windows are tracker-only; these items are marked single-source with named tracker caveats.",
       "Official season page provided GO Pass milestone bonuses; the current season has no separate textual list of all season-long gameplay bonuses.",
-      "The Max Battle pool on December 13 is based on the Leek Duck Deino Max Monday listing; the precise pool transition timestamp is not stated."
+      "The Max Battle pool on December 13 is based on the Leek Duck Deino Max Monday listing; the precise pool transition timestamp is not stated.",
+      "Reviewed by the weekly fix task: fixed slug-title (2), coverage-mismatch (1); checked 15 facts, corrected 1; upgraded 6 items to official; added 0 missing items; corrected Clone Special Raid Day's all-day window and raid sessions; clarified Delibird's tracker-only details."
     ],
     "unresolved": [
       "Finish the complete official news archive and Leek Duck events-list page-by-page inventory, including all entries through January 24.",
