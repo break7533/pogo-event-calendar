@@ -12,7 +12,7 @@ describe("pages", () => {
     ["WeekPage", () => <WeekPage week={null} />, "No briefing yet"],
     ["EventsPage", () => <EventsPage entries={[]} latestId={null} />, "Event calendar"],
     ["NewsPage", () => <NewsPage items={[]} latestId={null} />, "Coming soon"],
-    ["SeasonPage", SeasonPage, "Current season"],
+    ["SeasonPage", () => <SeasonPage seasons={[]} seasonId={null} byDate />, "Season not yet recorded"],
   ])("%s has one h1", (_name, Page, title) => {
     render(
       <MemoryRouter>

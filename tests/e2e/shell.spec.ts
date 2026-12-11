@@ -1,13 +1,13 @@
 // W1 acceptance: the shell works at 360/768/1280, by keyboard, with no serious axe violations.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { HOME_TITLE } from "./content.ts";
+import { HOME_TITLE, SEASON_TITLE } from "./content.ts";
 
 const PAGES = [
   { path: "", nav: "This week", title: HOME_TITLE },
   { path: "events", nav: "Events", title: "Event calendar" },
   { path: "news", nav: "News", title: "Coming soon" },
-  { path: "season", nav: "Season", title: "Current season" },
+  { path: "season", nav: "Season", title: SEASON_TITLE },
 ];
 const VIEWPORTS = [
   { name: "mobile", width: 360, height: 780 },

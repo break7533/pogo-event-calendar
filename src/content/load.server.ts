@@ -5,11 +5,13 @@
  */
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { WeekSchema, type Week } from "./schema/index.ts";
+import type { z } from "zod";
+import { SeasonSchema, WeekSchema, type Season, type Week } from "./schema/index.ts";
 
 export const WEEKS_DIR = path.resolve("content/weeks");
+export const SEASONS_DIR = path.resolve("content/seasons");
 
-export async function readWeeks(dir: string = WEEKS_DIR): Promise<Week[]> {
+async function readAll<T>(dir: string, schema: z.ZodType<T>, what: string): Promise<T[]> {
   const names = await readdir(dir).then(
     (entries) => entries.filter((name) => name.endsWith(".json")).sort(),
     (error: NodeJS.ErrnoException) => {
@@ -20,9 +22,12 @@ export async function readWeeks(dir: string = WEEKS_DIR): Promise<Week[]> {
   return Promise.all(
     names.map(async (name) => {
       const file = path.join(dir, name);
-      const result = WeekSchema.safeParse(JSON.parse(await readFile(file, "utf8")));
-      if (!result.success) throw new Error(`${file} does not match the week schema. Run npm run validate.`);
+      const result = schema.safeParse(JSON.parse(await readFile(file, "utf8")));
+      if (!result.success) throw new Error(`${file} does not match the ${what} schema. Run npm run validate.`);
       return result.data;
     }),
   );
 }
+
+export const readWeeks = (dir: string = WEEKS_DIR): Promise<Week[]> => readAll(dir, WeekSchema, "week");
+export const readSeasons = (dir: string = SEASONS_DIR): Promise<Season[]> => readAll(dir, SeasonSchema, "season");

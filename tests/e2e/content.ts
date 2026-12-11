@@ -29,3 +29,15 @@ export const HOME_TITLE = latestWeek?.title ?? "No briefing yet";
 export const PERIOD_DAYS = latestWeek
   ? Math.round((Date.parse(latestWeek.endsOn) - Date.parse(latestWeek.startsOn)) / 86_400_000) + 1
   : 0;
+
+const seasonsDir = path.resolve("content/seasons");
+/** Season files in content/seasons/ (none until the first season is reviewed and added). */
+export const SEASON_COUNT = (() => {
+  try {
+    return readdirSync(seasonsDir).filter((name) => name.endsWith(".json")).length;
+  } catch {
+    return 0;
+  }
+})();
+/** The h1 of /season: the "not recorded" state while no season file exists. */
+export const SEASON_TITLE: string | RegExp = SEASON_COUNT === 0 ? "Season not yet recorded" : /.+/;
