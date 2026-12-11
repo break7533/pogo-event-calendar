@@ -12,6 +12,8 @@ skipped the research. Work in three phases, in this order:
 1. Inventory. Open these pages and read them in full (never rely on search-result snippets):
    - https://pokemongo.com/news — every post from the last 6 weeks;
    - https://leekduck.com/events/ — the whole list, including ongoing and upcoming;
+   - https://leekduck.com/raid-bosses/ — the current five-star, Mega and Shadow raid bosses
+     (check every tier against your rotations, Shadow raids included);
    - the current season page on pokemongo.com.
    List every item active at any moment from PERIOD_START to PERIOD_END, or starting within
    ~3 months after it. A typical week has 8–15 events, 3–6 rotations and 10–20 news items.
@@ -55,6 +57,10 @@ Classification: Raid Hours, Spotlight Hours, Max Mondays, Community/Raid/Hatch D
 are `events`. `rotations` are only ongoing pools: five-star, Mega, Shadow and Max Battle bosses,
 and GO Battle League leagues. Special days inside a rotation (e.g. a GO Battle League bonus day)
 are events too. Regional events: scope "regional" and `regions` listing the eligible countries.
+
+One place per item: each item appears exactly once — as an event, a rotation entry or a news item,
+never in two of them. A raid boss active in the period (five-star, Mega, Shadow, Max Battle) is a
+rotation entry only; do not also list it in news.
 
 Period boundary (critical): every event and every rotation entry must be active at some moment
 between PERIOD_START 00:00 and PERIOD_END 23:59. Anything that starts after PERIOD_END — even on
@@ -136,6 +142,9 @@ Completeness (critical):
   Unknown → {"kind":"unknown"}. Never invent a time to complete a range.
 - Item started before the period and its start isn't stated → start {"kind":"unknown"}. Never use
   the period start as a substitute.
+- `window` (events, rotation entries) and `occurs` (news, news parts) are always a Window object
+  with `start` and `end`, never a bare TimePoint. A news item known only by its date:
+  "occurs": {"start": {"kind":"date","on":"2026-12-19"}, "end": {"kind":"date","on":"2026-12-19"}}.
 - `window` = the item's full original span, even outside the period. `windows[]` = every distinct
   session (each Community Day day, bonus hours, extended encounter hours), including sessions
   outside the period. Daily recurring hours go in `daily` ({"from":"17:00","to":"21:00"}).
@@ -290,7 +299,9 @@ go through the finished JSON item by item, check each point against the actual v
 every failure before delivering.
 1. Period: for every event and every rotation entry, the window ends after PERIOD_START 00:00
    and starts before PERIOD_END 23:59. Move anything that starts after PERIOD_END to news.
-2. News: every news item starts after PERIOD_END 23:59; nothing active in the period is in news.
+2. News: every news item starts after PERIOD_END 23:59; nothing active in the period is in news;
+   no item appears twice (as an event or rotation entry and also as news); every `occurs` is a
+   Window with `start` and `end`.
 3. References: all ids unique; every refId, refIds, eventId, featuredEventIds, sourceIds and
    windowId points at an item in this file.
 4. Ids: each slug is the words of its own title; each event/news id ends with its start date.

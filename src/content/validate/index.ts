@@ -2,6 +2,7 @@
 import type { z } from "zod";
 import { SeasonSchema, WeekSchema, type Season, type Week } from "../schema/index.ts";
 import { formatPath, reporter, sortIssues, type ContentFile, type Issue, type Report } from "./issues.ts";
+import { salvageWeek } from "./salvage.ts";
 import { validateSeason, validateSeasonRegistry } from "./season.ts";
 import { validateWeek } from "./week.ts";
 
@@ -41,15 +42,30 @@ export function validateContent(input: ContentInput): Issue[] {
   const weeks: { file: string; week: Week; report: Report }[] = [];
   for (const file of input.weeks) {
     const report = reporter(file.file, issues);
+    const version = input.promptVersion === undefined ? {} : { promptVersion: input.promptVersion };
     const week = parse(WeekSchema, file, report);
-    if (!week) continue;
-    validateWeek(week, {
+    if (week) {
+      validateWeek(week, { file: file.file, seasonIds, report, ...version });
+      weeks.push({ file: file.file, week, report });
+      continue;
+    }
+    // Schema errors: run the content rules on the items that pass, so one CI pass shows more.
+    const salvage = salvageWeek(file.data);
+    if (!salvage) {
+      report("warning", "schema-partial", undefined, "The content rules (period, ids, references, sources, times) did not run because of the schema errors. Fix those first; CI runs the content rules on the next commit.");
+      continue;
+    }
+    const shown = salvage.paths.slice(0, 5).join(", ") + (salvage.paths.length > 5 ? ` and ${salvage.paths.length - 5} more` : "");
+    report("warning", "schema-partial", undefined, `The content rules skipped ${salvage.paths.length} item(s) that fail the schema (${shown}). Fix them; CI checks them on the next commit.`);
+    const remapped: Report = (level, rule, path, message) =>
+      report(level, rule, path === undefined ? undefined : salvage.remap(path), salvage.remap(message));
+    validateWeek(salvage.week, {
       file: file.file,
       seasonIds,
-      report,
-      ...(input.promptVersion === undefined ? {} : { promptVersion: input.promptVersion }),
+      report: remapped,
+      partial: { sections: salvage.sections, ids: salvage.ids },
+      ...version,
     });
-    weeks.push({ file: file.file, week, report });
   }
 
   // Ids are reused across weeks for the same item (spec D4): its category should not change.

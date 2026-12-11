@@ -20,11 +20,12 @@ The data model is spec §8. The source of truth is the Zod code in `src/content/
 
 ## What the validator checks
 
-`npm run validate` (`scripts/validate-content.ts`, logic in `src/content/validate/`). Runs the schema first; the rules below run only on schema-valid files. Errors fail (exit code 1); warnings never do.
+`npm run validate` (`scripts/validate-content.ts`, logic in `src/content/validate/`). Runs the schema first. When a week file fails it, the rules below still run on the list items that pass their own schema (`src/content/validate/salvage.ts`), so one CI pass shows most problems; paths keep the file's own indexes. Errors fail (exit code 1); warnings never do.
 
 | Rule | Level | Checks |
 |---|---|---|
 | `json`, `schema` | error | File is JSON and matches the schema. |
+| `schema-partial` | warning | The week failed the schema: lists the items the rules below skipped, or says they did not run (an error outside the item lists). References to skipped items, and highlight, priority and "included" coverage checks for lists that lost items, wait for the next run. |
 | `filename-id` | error | File name is `<id>.json` (weeks and seasons). |
 | `id-start` | error | Week `id` = `startsOn`. |
 | `period-sunday`, `period-length` | error | Published weeks start on a Sunday and end 7 days later. Fixtures are exempt. |
