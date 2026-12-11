@@ -82,6 +82,8 @@ jobs:
       PR: ${{ github.event.pull_request.number }}
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      # Read by scripts/pr-report.ts as data (research log check); never expanded into a command.
+      PR_BODY: ${{ github.event.pull_request.body }}
     steps:
       - name: Check out base (trusted code)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

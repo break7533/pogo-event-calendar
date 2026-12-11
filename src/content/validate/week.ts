@@ -11,7 +11,7 @@ import {
   type TimePoint,
   type TimeWindow,
 } from "../../lib/time/index.ts";
-import type { CoverageArea, Week } from "../schema/index.ts";
+import type { CoverageArea, Rotation, Week } from "../schema/index.ts";
 import { baseName, DATE_SUFFIX_RE, type Report } from "./issues.ts";
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
@@ -19,6 +19,12 @@ const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 const EXTREME_ZONES = ["Etc/GMT+12", "Etc/GMT-14"] as const;
 // A rotation whose first entry starts more than this after the period starts has a gap.
 const ROTATION_GAP_MS = 12 * 3_600_000;
+/** Rotation id slugs per kind; the id is `<slug>-<startsOn>`. */
+const ROTATION_IDS = {
+  raid: ["five-star-raids", "mega-raids", "shadow-raids"],
+  "max-battle": ["max-battles"],
+  "battle-league": ["go-battle-league"],
+} as const satisfies Record<Rotation["kind"], readonly string[]>;
 // Times in text: "5:00 p.m.", "2 pm", or a single-digit hour like "2:00" (24-hour times are "02:00").
 const TWELVE_HOUR_RE = /\b\d{1,2}(?::\d{2})?\s?(?:a\.m\.|p\.m\.|am\b|pm\b)/i;
 const SINGLE_DIGIT_HOUR_RE = /(?<![\d:])\d:\d{2}(?!\d)/;
@@ -228,6 +234,13 @@ export function validateWeek(week: Week, context: WeekContext): void {
       }
     }),
   );
+  // One rotation per pool, with a fixed id, so the same pool has the same id every week.
+  week.rotations.forEach((rotation, i) => {
+    const allowed = ROTATION_IDS[rotation.kind].map((slug) => `${slug}-${week.startsOn}`);
+    if (!allowed.includes(rotation.id)) {
+      report("warning", "rotation-id", `rotations[${i}].id`, `Rotation id "${rotation.id}" should be ${allowed.map((id) => `"${id}"`).join(" or ")} (one rotation per pool). Rename it and update every reference.`);
+    }
+  });
   // A pool that only starts well after the period starts leaves its first days uncovered:
   // usually the previous pool (e.g. bosses "until Tuesday") is missing.
   week.rotations.forEach((rotation, i) => {

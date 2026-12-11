@@ -35,7 +35,7 @@ Every source URL of each changed week (and season) file gets a `HEAD` request, t
 
 One sticky comment per PR (marker `<!-- go-field-guide-pr-report -->`), updated on every push. It is posted only when the PR touches `content/`; every PR still gets the report in the job summary. Per changed week:
 
-- validation result and issues, link check result and the links needing attention;
+- validation result and issues, including `research-log` warnings (dated ids named in the PR body's research log that the file lacks; the body is read as data), link check result and the links needing attention;
 - overview: intro, item counts, verification counts, season status, highlights;
 - **compared with the previous published week**: new, continuing (and which ones matched by identity rather than id), and items not carried over, flagged when they are still running ("omitted?");
 - coverage table (all 17 areas), and the events, rotations, news and deadlines in the site's date format;

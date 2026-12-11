@@ -16,9 +16,9 @@ const week = (data: unknown, name: string): ContentFile => ({ file: `content/wee
 const summary = (issues: Issue[]) => issues.map((issue) => `${issue.level} ${issue.rule} ${issue.path ?? "-"}`);
 // v3's own warnings (two schedule/overview pages, the Sunday Max Battle pool); tests about other rules ignore them.
 const withoutListingWarnings = (issues: Issue[]) =>
-  issues.filter((issue) => issue.rule !== "listing-url" && issue.rule !== "rotation-gap" && issue.rule !== "prose-time");
-// Older runs wrote 12-hour times in prose (prose-time warnings); the regression tests below ignore them.
-const withoutProseTimes = (issues: Issue[]) => issues.filter((issue) => issue.rule !== "prose-time");
+  issues.filter((issue) => !["listing-url", "rotation-gap", "prose-time", "rotation-id"].includes(issue.rule));
+// Older runs predate the prose-time and rotation-id rules; the regression tests below ignore them.
+const withoutProseTimes = (issues: Issue[]) => issues.filter((issue) => issue.rule !== "prose-time" && issue.rule !== "rotation-id");
 
 describe("probe runs (real model output)", () => {
   it("v3 has no errors, only two schedule/overview pages and a missing Sunday Max Battle pool", () => {
