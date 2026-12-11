@@ -57,7 +57,11 @@ opened in this run and that loaded; never build or guess a URL from a pattern.
   - Broken source links (marked **broken** under "Links needing attention"): search for the item's
     real page, open it to confirm it loads, and replace the URL. If you cannot find one, remove that
     source, drop its id from every `sourceIds`, and set `verification` to match the sources left.
-  - `coverage-mismatch`: correct the coverage answer, or add the missing item if it exists.
+  - `coverage-mismatch`, answer "included" but no matching item: the item is usually missing, not
+    the answer wrong. Look for it on https://leekduck.com/events/ and https://pokemongo.com/news
+    and add it (Stage 2, step 4 rules). Change the answer to "none-announced" only after you
+    checked that nothing of that kind is active in the period. Answer "none-announced" but an
+    item matches: change the answer to "included".
   - `missing-source`, `official-source`, `verification`: cite the right source, or correct the
     verification level to match the cited sources.
   - `schema`: correct the field so it matches `schema/week.schema.json` (e.g. a rotation missing
@@ -116,6 +120,10 @@ supports the change.
      PERIOD_END 23:59;
    - each item appears once: as an event, a rotation entry or a news item, never in two;
    - every `window` and `occurs` is a Window with `start` and `end`;
+   - every item you added or changed has all the required fields of its type: compare it with an
+     existing item of the same type (an event needs `summary`, `status`, `scope`, `window`,
+     `verification` and `sourceIds`; a news item needs `points`, `occurs`, `confirmation`,
+     `verification` and `sourceIds`), and every enum value is one the schema allows;
    - ids are unique, and every reference (highlights, priorities, deadlines, featuredEventIds,
      sourceIds, windowId) points at an item in the file;
    - every rotation has an entry active at PERIOD_START;

@@ -58,3 +58,20 @@ describe("researchLogIssues", () => {
     expect(researchLogIssues(body, { events: "not a list", news: [{ id: 3 }] }, "f.json")).toHaveLength(4);
   });
 });
+
+describe("researchLogIssues with the research commit's version (fix-task renames and trims)", () => {
+  const research = { ...week, events: [...week.events, { id: "pokemon-champions-celebration-event-2026-12-08" }] };
+  it("does not warn for an id the research commit had, even if the fix task renamed or removed it", () => {
+    expect(researchLogIssues(body, week, "f.json", research)).toEqual([]);
+  });
+
+  it("does not warn when the fix task added the dropped item back", () => {
+    const fixed = { ...week, events: [...week.events, { id: "pokemon-champions-celebration-event-2026-12-08" }] };
+    expect(researchLogIssues(body, fixed, "f.json", week)).toEqual([]);
+  });
+
+  it("still warns when neither version has it", () => {
+    expect(researchLogIssues(body, week, "f.json", week)).toHaveLength(1);
+  });
+});
+
