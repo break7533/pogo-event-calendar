@@ -21,6 +21,8 @@ export type WeekSection = {
   /** Null when links were not checked. */
   links: LinkResult[] | null;
   previous?: { file: string; week: Week };
+  /** Season ids with a file in content/seasons/ on the base branch (S3: known vs new). */
+  knownSeasonIds?: readonly string[];
 };
 
 export type ReportInput = {
@@ -55,6 +57,12 @@ function linksLine(links: LinkResult[] | null): string {
   const broken = links.filter((link) => link.outcome === "broken").length;
   const warnings = links.filter((link) => link.outcome === "warning").length;
   return `**Links:** ${links.length} checked: ${links.length - broken - warnings} ok, ${broken} broken, ${count(warnings, "warning")}`;
+}
+
+/** " · known" / " · new: proposed in a season-proposal PR when this week is merged" (S3). */
+function seasonState(id: string, known: readonly string[] | undefined): string {
+  if (!known) return "";
+  return known.includes(id) ? " · known" : " · new: proposed in a season-proposal PR when this week is merged";
 }
 
 function linkProblems(links: LinkResult[] | null, labels: Map<string, string>): string[] {
@@ -129,7 +137,7 @@ function weekLines(section: WeekSection): string[] {
     "",
     `- ${count(week.events.length, "event")} · ${count(week.rotations.length, "rotation")} · ${week.news.length} news · ${count(week.deadlines.length, "deadline")} · ${count(week.sources.length, "source")}`,
     `- Verification: ${[...verification].map(([level, n]) => `${level} ${n}`).join(" · ") || "none"}`,
-    `- Season: \`${week.season.status}\`${week.season.detected?.length ? `, detected ${week.season.detected.map((season) => `${season.name} (\`${season.id}\`${season.startsAt && season.endsAt ? `, ${when({ start: season.startsAt, end: season.endsAt })}` : ""})`).join(", ")}` : ""}`,
+    `- Season: \`${week.season.status}\`${week.season.detected?.length ? `, detected ${week.season.detected.map((season) => `${season.name} (\`${season.id}\`${season.startsAt && season.endsAt ? `, ${when({ start: season.startsAt, end: season.endsAt })}` : ""})${seasonState(season.id, section.knownSeasonIds)}`).join(", ")}` : ""}`,
     `- Highlights: ${week.highlights.map((item) => `${item.rank}. ${item.title}`).join(" · ")}`,
   );
   if (section.previous) lines.push("", ...comparisonLines(week, section.previous));

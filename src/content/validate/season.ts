@@ -5,7 +5,7 @@ import type { Season, SeasonTokens } from "../schema/index.ts";
 import { baseName, DATE_SUFFIX_RE, type Report } from "./issues.ts";
 
 // Token pairs used as text: [foreground, background].
-const TEXT_PAIRS: [keyof SeasonTokens, keyof SeasonTokens][] = [
+export const TEXT_PAIRS: [keyof SeasonTokens, keyof SeasonTokens][] = [
   ["text", "background"],
   ["text", "surface"],
   ["primary", "surface"],
