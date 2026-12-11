@@ -9,7 +9,7 @@ import { WeekPage } from "./WeekPage.tsx";
 
 describe("pages", () => {
   it.each([
-    ["WeekPage", WeekPage, "Weekly briefing"],
+    ["WeekPage", () => <WeekPage week={null} />, "No briefing yet"],
     ["EventsPage", EventsPage, "Event calendar"],
     ["NewsPage", NewsPage, "Coming soon"],
     ["SeasonPage", SeasonPage, "Current season"],

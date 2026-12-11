@@ -1,0 +1,46 @@
+/*
+ * One DOM order for every width: header, highlights, aside, timeline. Narrow screens show it
+ * as is (deadlines inline after the highlights); from 960px the aside moves to a sticky column.
+ */
+.page {
+  display: grid;
+  grid-template-areas: "header" "highlights" "aside" "timeline";
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-6);
+}
+
+.header {
+  grid-area: header;
+}
+
+.highlights {
+  grid-area: highlights;
+}
+
+.aside {
+  grid-area: aside;
+}
+
+.timeline {
+  grid-area: timeline;
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 960px) {
+  .page {
+    grid-template-areas:
+      "header aside"
+      "highlights aside"
+      "timeline aside";
+    grid-template-columns: minmax(0, var(--main)) var(--aside);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--gutter);
+    justify-content: space-between;
+  }
+
+  .aside {
+    position: sticky;
+    top: var(--space-6);
+    align-self: start;
+  }
+}

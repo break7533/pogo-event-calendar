@@ -1,0 +1,69 @@
+import { render, screen, within } from "@testing-library/react";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { readFixture } from "../../tests/support/fixtures.ts";
+import { WeekSchema } from "../content/schema/index.ts";
+import { WeekPage } from "./WeekPage.tsx";
+
+const real = WeekSchema.parse(JSON.parse(await readFile(path.resolve(import.meta.dirname, "../../content/weeks/2026-12-06.json"), "utf8")));
+const fixture = WeekSchema.parse(await readFixture("weeks/2026-12-07.json"));
+
+describe("WeekPage", () => {
+  it.each([
+    ["the first published week", real],
+    ["the dev fixture", fixture],
+  ])("renders %s from its JSON", (_name, week) => {
+    render(<WeekPage week={week} />);
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1, name: week.title })).toBeInTheDocument();
+    expect(screen.getByText(week.intro)).toBeInTheDocument();
+
+    const highlights = within(screen.getByRole("region", { name: "Highlights" })).getAllByRole("listitem");
+    expect(highlights.map((item) => within(item).getByRole("heading", { level: 3 }).textContent)).toEqual(
+      [...week.highlights].sort((a, b) => a.rank - b.rank).map((item) => item.title),
+    );
+
+    const expiring = within(screen.getByRole("region", { name: "Expiring" })).getAllByRole("listitem");
+    expect(expiring).toHaveLength(week.deadlines.length);
+    const worthDoing = within(screen.getByRole("region", { name: "Worth doing" })).getAllByRole("listitem");
+    expect(worthDoing.map((item) => item.textContent)).toEqual([...week.priorities].sort((a, b) => a.rank - b.rank).map((item) => item.title));
+  });
+
+  it("shows one day group per day of the period, with the week's sessions", () => {
+    render(<WeekPage week={real} />);
+    const glance = screen.getByRole("region", { name: "At a glance" });
+    const days = within(glance).getAllByRole("heading", { level: 3 });
+    expect(days.map((day) => day.textContent)).toEqual([
+      "Sun 6 Dec",
+      "Mon 7 Dec",
+      "Tue 8 Dec",
+      "Wed 9 Dec",
+      "Thu 10 Dec",
+      "Fri 11 Dec",
+      "Sat 12 Dec",
+      "Sun 13 Dec",
+    ]);
+    expect(within(glance).getByText("Nothing scheduled.")).toBeInTheDocument();
+    expect(within(glance).getAllByText("14:00–17:00")).toHaveLength(2);
+  });
+
+  it("names the detected season and lists deadlines in time order", () => {
+    render(<WeekPage week={real} />);
+    expect(screen.getByText("Daydream Destinations")).toBeInTheDocument();
+    const times = within(screen.getByRole("region", { name: "Expiring" }))
+      .getAllByRole("listitem")
+      .map((item) => item.querySelector("time")?.getAttribute("datetime") ?? "");
+    expect(times).toEqual([...times].sort());
+  });
+
+  it("has no collapsed sections hiding times", () => {
+    const { container } = render(<WeekPage week={real} />);
+    expect(container.querySelectorAll("details:not([open]) time")).toHaveLength(0);
+  });
+
+  it("says when no week is published yet", () => {
+    render(<WeekPage week={null} />);
+    expect(screen.getByRole("heading", { level: 1, name: "No briefing yet" })).toBeInTheDocument();
+  });
+});

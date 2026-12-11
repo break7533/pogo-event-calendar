@@ -1,0 +1,73 @@
+// W2 acceptance: "/" renders the latest week from JSON: header, highlights, deadlines aside
+// (side column on desktop, inline on mobile) and one "At a glance" group per day.
+import { expect, test, type Page } from "@playwright/test";
+import { HOME_TITLE, latestWeek, PERIOD_DAYS } from "./content.ts";
+
+test.skip(!latestWeek, "no published week in content/weeks/");
+
+const box = async (page: Page, name: string) => {
+  const found = await page.getByRole("region", { name }).boundingBox();
+  if (!found) throw new Error(`No box for region "${name}"`);
+  return found;
+};
+
+test.describe("this week", () => {
+  for (const viewport of [
+    { name: "mobile", width: 360, height: 780 },
+    { name: "tablet", width: 768, height: 1024 },
+  ]) {
+    test(`${viewport.name}: deadlines follow the highlights, before the timeline`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto("");
+      await expect(page.getByRole("heading", { level: 1, name: HOME_TITLE })).toBeVisible();
+      const highlights = await box(page, "Highlights");
+      const expiring = await box(page, "Expiring");
+      const glance = await box(page, "At a glance");
+      expect(expiring.y).toBeGreaterThan(highlights.y + highlights.height - 1);
+      expect(glance.y).toBeGreaterThan(expiring.y + expiring.height - 1);
+    });
+  }
+
+  test("desktop: deadlines sit in a sticky side column", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("");
+    const highlights = await box(page, "Highlights");
+    const expiring = await box(page, "Expiring");
+    expect(expiring.x).toBeGreaterThan(highlights.x + highlights.width);
+    await page.mouse.wheel(0, 1200);
+    await expect.poll(async () => (await box(page, "Expiring")).y).toBeLessThan(200);
+  });
+
+  test("one group per day of the period, and no times hidden in closed sections", async ({ page }) => {
+    await page.goto("");
+    const glance = page.getByRole("region", { name: "At a glance" });
+    await expect(glance.getByRole("heading", { level: 3 })).toHaveCount(PERIOD_DAYS);
+    await expect(page.locator("details:not([open]) time")).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "Highlights" }).getByRole("listitem")).toHaveCount(3);
+  });
+
+  test("hydrates without errors in another time zone", async ({ browser }) => {
+    const context = await browser.newContext({ timezoneId: "Asia/Tokyo" });
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto("");
+    await expect(page.getByRole("heading", { level: 1, name: HOME_TITLE })).toBeVisible();
+    await expect(page.getByRole("main")).toHaveCount(1);
+    expect(errors).toEqual([]);
+    await context.close();
+  });
+
+  test("loads the week on client-side navigation (prerendered .data file)", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("events");
+    const data = page.waitForResponse((response) => response.url().endsWith("/_.data"));
+    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "This week" }).click();
+    expect((await data).status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1, name: HOME_TITLE })).toBeVisible();
+    await expect(page.getByRole("region", { name: "At a glance" })).toBeVisible();
+  });
+});

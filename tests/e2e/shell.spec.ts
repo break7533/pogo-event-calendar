@@ -1,9 +1,10 @@
 // W1 acceptance: the shell works at 360/768/1280, by keyboard, with no serious axe violations.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { HOME_TITLE } from "./content.ts";
 
 const PAGES = [
-  { path: "", nav: "This week", title: "Weekly briefing" },
+  { path: "", nav: "This week", title: HOME_TITLE },
   { path: "events", nav: "Events", title: "Event calendar" },
   { path: "news", nav: "News", title: "Coming soon" },
   { path: "season", nav: "Season", title: "Current season" },
@@ -77,7 +78,7 @@ test.describe("direct loads (GitHub Pages behavior, see scripts/pages-preview.ts
     await expect(page.getByRole("main")).toHaveCount(1);
     await expect(page).toHaveTitle("Page not found · GO Field Guide");
     await page.getByRole("link", { name: "Go to this week's briefing" }).click();
-    await expect(page.getByRole("heading", { level: 1, name: "Weekly briefing" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: HOME_TITLE })).toBeVisible();
     expect(await seriousViolations(page)).toEqual([]);
   });
 });
