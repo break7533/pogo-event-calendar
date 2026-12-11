@@ -1,6 +1,6 @@
-# Checks every pull request (spec §10). Report only: nothing here merges or deploys.
-# Jobs: "Checks" (typecheck, lint, test, validate, build, end-to-end) and "PR helpers"
-# (guard label, link check, preview comment).
+# Checks every pull request (spec §10). Jobs: "Checks" (typecheck, lint, test, validate, build,
+# end-to-end), "PR helpers" (guard label, link check, preview comment, auto-merge decision) and
+# "Auto-merge" (S2: merges a clean, reviewed weekly PR; never runs PR code).
 name: CI
 
 on:
@@ -76,12 +76,19 @@ jobs:
       contents: read
       issues: write # create the labels
       pull-requests: write # label the PR, post the comment
+    outputs:
+      merge: ${{ steps.decision.outputs.merge }}
+      dry-run: ${{ steps.decision.outputs.dry-run }}
+      week-id: ${{ steps.decision.outputs.week-id }}
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
       PR: ${{ github.event.pull_request.number }}
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      HEAD_REF: ${{ github.head_ref }}
+      HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+      DECISION_FILE: decision.json
       # Read by scripts/pr-report.ts as data (research log check); never expanded into a command.
       PR_BODY: ${{ github.event.pull_request.body }}
     steps:
@@ -133,6 +140,19 @@ jobs:
           echo "status=$?" >> "$GITHUB_OUTPUT"
           cat report.md >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Auto-merge decision
+        if: steps.helpers.outputs.ready == 'true'
+        id: decision
+        run: |
+          # Older base code writes no decision: then nothing merges.
+          if [ -f decision.json ] && [ "$HEAD_REPO" = "$REPO" ]; then
+            echo "merge=$(jq -r '.merge' decision.json)" >> "$GITHUB_OUTPUT"
+            echo "dry-run=$(jq -r '.dryRun' decision.json)" >> "$GITHUB_OUTPUT"
+            echo "week-id=$(jq -r '.weekId' decision.json)" >> "$GITHUB_OUTPUT"
+          else
+            echo "merge=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Label the PR
         if: steps.helpers.outputs.ready == 'true'
         run: |
@@ -165,3 +185,42 @@ jobs:
         run: |
           echo "At least one source link is broken (404/410). See the report above."
           exit 1
+
+  # S2: merges a weekly PR once Checks and PR helpers are green and the decision says so (labelled
+  # weekly-auto, from this repo, no errors, no broken links, no research-log warnings, and the fix
+  # task's review line). Runs no PR code: only gh commands. A merge made with this token starts no
+  # other workflow, so it starts the follow-up ones itself. Branches ending in -dryrun never merge.
+  automerge:
+    name: Auto-merge
+    needs: [checks, pr-helpers]
+    if: github.event_name == 'pull_request' && needs.pr-helpers.outputs.merge == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # merge the PR
+      pull-requests: write # merge the PR
+      actions: write # start follow-up workflows on main
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      WEEK_ID: ${{ needs.pr-helpers.outputs.week-id }}
+    steps:
+      - name: Dry run
+        if: needs.pr-helpers.outputs.dry-run == 'true'
+        run: |
+          echo "Dry run: PR #$PR (week $WEEK_ID) would be merged now; this branch is never merged." | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Merge
+        if: needs.pr-helpers.outputs.dry-run != 'true'
+        run: |
+          # Only the commit that was checked: a newer push gets its own run.
+          gh pr merge "$PR" --repo "$REPO" --merge --match-head-commit "$HEAD_SHA" \
+            --subject "content: week $WEEK_ID (#$PR)" --body "Merged automatically: Checks and PR helpers green, reviewed by the weekly fix task."
+          echo "Merged PR #$PR (week $WEEK_ID)." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Start follow-up workflows on main
+        if: needs.pr-helpers.outputs.dry-run != 'true'
+        run: gh workflow run season.yml --repo "$REPO" --ref main
+

@@ -9,7 +9,7 @@ How a weekly briefing gets from the ChatGPT task to the site (spec §10). Phases
    - **Checks**: typecheck, lint, test, `npm run validate` (with `--base origin/<base>`, so published weeks stay unchanged), build, browser tests.
    - **PR helpers**: guard label, link check, preview comment (below).
 3. **Fix and review task** (ChatGPT, `prompts/weekly-fix.md`, about an hour later; added in C4): finds the week's PR and reads the report comment. It goes on only if the report checked the PR's latest commit (otherwise CI is not done and it stops). Stage 1 fixes what CI listed; stage 2 always runs, even on a green PR: fact check of highlights, featured events and deadlines, official sources for single-source items, rotation gaps, and editorial consistency (24-hour times, news categories, no routine far-future items). It always makes one commit on the same branch, with a `Reviewed by the weekly fix task: …` line in `validationSummary.warnings`, and stops if that line is already there. It never merges, closes, comments, or touches other files, so the PR still adds exactly one file and stays `weekly-auto`; CI then runs again.
-   - **For S2:** a green research PR must not auto-merge before the review. Auto-merge should require the review line (or a later review commit).
+   - **Auto-merge (S2):** see "Auto-merge" below. A green research PR does not merge before the fix task's review line is in the file.
 4. **Auto-merge** (S2): only `weekly-auto` PRs with every check green. Everything else waits for a human.
 5. **Deploy** (S1): GitHub Pages from `main`.
 
@@ -56,4 +56,16 @@ One sticky comment per PR (marker `<!-- go-field-guide-pr-report -->`), updated 
 - Season PRs are never merged automatically. Review the dates, sources and palette, edit the branch if needed, and merge. The palette applies from the season's start date (W6).
 - The weekly PR report marks each detected season "known" or "new".
 - Repo setting needed (done): "Allow GitHub Actions to create and approve pull requests".
+
+## Auto-merge (S2)
+
+- The PR helpers job (base branch code, PR head as data) decides with `src/ci/automerge.ts`. A weekly PR merges only when all of these hold:
+  - it is labelled `weekly-auto` and comes from a `week/…` branch in this repo;
+  - it has 0 validation errors, 0 broken links and 0 `research-log` warnings;
+  - the week file has the fix task's review line (`Reviewed by the weekly fix task…` or `Fixed after review by the weekly fix task…`).
+- The decision is in the PR report ("**Auto-merge:** merges once Checks passes" or "no; waiting for or blocked by: …").
+- The `automerge` job in `ci.yml` runs after Checks and PR helpers pass. It runs no PR code, merges only the checked commit (`--match-head-commit`), and starts `season.yml` on `main`, since a merge made with the Actions token triggers no other workflow. S1 adds the deploy there.
+- Branches ending in `-dryrun` get the full decision but never merge (S2 test PRs).
+- Anything else (prompt edits, a red or unreviewed PR, season PRs) waits for a human.
+- **Bot PRs:** GitHub holds CI on PRs opened by GitHub Actions (season proposals) until a person clicks "Approve workflows to run" on the PR. `season.yml` also starts `ci.yml` on the branch, which validates the file but is not shown in the PR's checks.
 

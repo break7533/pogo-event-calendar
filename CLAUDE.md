@@ -62,6 +62,7 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 - PR helpers run the **base** branch's `scripts/pr-report.ts` and `src/ci/` against the PR head as data. Never change that job to run code from the PR head.
 - A change to `src/ci/` or `scripts/pr-report.ts` only takes effect on PRs opened after it is merged. To test one before merging, open a throwaway PR whose base is the phase branch.
 - Actions are pinned by commit SHA with the version in a comment.
+- `ci.yml` job **Auto-merge** (S2) merges a `weekly-auto` PR only when PR helpers' decision says so (`src/ci/automerge.ts`: no errors, no broken links, no `research-log` warnings, the fix task's review line); it runs no PR code. Branches ending in `-dryrun` never merge.
 - `.github/workflows/season.yml` (S3) proposes `content/seasons/<id>.json` for a new detected season as a `season-proposal` PR, on merges to `main` and manual runs; it never merges.
 
 ## Times (`docs/time-semantics.md`)
