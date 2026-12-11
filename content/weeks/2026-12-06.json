@@ -163,6 +163,46 @@
       },
       "eventId": "pikachus-indonesia-journey-2026-12-10",
       "kind": "expires"
+    },
+    {
+      "id": "deadline-duolingo-join-quest",
+      "label": "Join Duolingo’s Pokémon Party to qualify for the Pokémon GO Timed Research",
+      "at": {
+        "kind": "local",
+        "at": "2026-12-21T23:59"
+      },
+      "eventId": "catch-a-new-language-with-pokemon-go-and-duolingo-2026-11-17",
+      "kind": "last-chance"
+    },
+    {
+      "id": "deadline-duolingo-seven-lessons",
+      "label": "Complete seven Duolingo lessons on different days to earn the Timed Research code",
+      "at": {
+        "kind": "local",
+        "at": "2026-12-29T23:59"
+      },
+      "eventId": "catch-a-new-language-with-pokemon-go-and-duolingo-2026-11-17",
+      "kind": "last-chance"
+    },
+    {
+      "id": "deadline-adidas-research-obtain-by",
+      "label": "Last day to obtain adidas × Pokémon Timed Research at a participating store",
+      "at": {
+        "kind": "local",
+        "at": "2027-01-15T20:00"
+      },
+      "eventId": "adidas-pokemon-timed-research-2026-09-25",
+      "kind": "last-chance"
+    },
+    {
+      "id": "deadline-adidas-research-claim-by",
+      "label": "Complete adidas × Pokémon Timed Research and claim all rewards",
+      "at": {
+        "kind": "local",
+        "at": "2027-02-13T20:00"
+      },
+      "eventId": "adidas-pokemon-timed-research-2026-09-25",
+      "kind": "claim-by"
     }
   ],
   "featuredEventIds": [
@@ -636,13 +676,12 @@
           "at": "2026-12-16T23:59"
         }
       },
-      "verification": "single-source",
+      "verification": "official",
       "sourceIds": [
-        "s11"
+        "s11",
+        "s44"
       ],
-      "caveats": [
-        "Details from Leek Duck; no official post found."
-      ],
+      "caveats": [],
       "windows": [
         {
           "id": "starlight-hours",
@@ -862,6 +901,28 @@
       "notes": [
         "Unlocked GO Pass rewards expire January 7, 2027, at 10:00 local time."
       ]
+    },
+    {
+      "id": "adidas-pokemon-timed-research-2026-09-25",
+      "title": "adidas × Pokémon Timed Research",
+      "category": "special-research",
+      "summary": "Visit a participating adidas or retail store to obtain Timed Research awarding avatar items, XP, Stardust, Lucario, and Lucario Mega Energy.",
+      "status": "scheduled",
+      "scope": "in-person",
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-09-25T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2027-01-15T20:00"
+        }
+      },
+      "verification": "official",
+      "sourceIds": [
+        "s45"
+      ]
     }
   ],
   "rotations": [
@@ -869,13 +930,14 @@
       "id": "five-star-raids-2026-12-06",
       "kind": "raid",
       "title": "Five-Star Raid Rotation",
-      "verification": "single-source",
+      "verification": "official",
       "sourceIds": [
-        "s6",
-        "s4"
+        "s3",
+        "s4",
+        "s6"
       ],
       "caveats": [
-        "Details from Leek Duck; no official post found for the raid lineup or exact pool windows."
+        "The official announcement gives the scheduled appearance window but does not publish the daily order of the eight raid bosses."
       ],
       "entries": [
         {
@@ -898,7 +960,11 @@
               "kind": "local",
               "at": "2026-12-08T22:00"
             }
-          }
+          },
+          "verification": "single-source",
+          "sourceIds": [
+            "s6"
+          ]
         },
         {
           "label": "Pokémon Champions Celebration rotation",
@@ -947,7 +1013,12 @@
             }
           },
           "simultaneous": false,
-          "note": "Scheduled appearances; daily boss schedule not announced. Special Background availability ends with the Champions Celebration Event on December 14 at 20:00 local time."
+          "note": "Scheduled appearances; daily boss schedule not announced. Special Background availability ends with the Champions Celebration Event on December 14 at 20:00 local time.",
+          "verification": "official",
+          "sourceIds": [
+            "s3",
+            "s4"
+          ]
         }
       ]
     },
@@ -1182,7 +1253,7 @@
     },
     {
       "id": "ho-oh-in-5-star-raid-battles-2026-12-16",
-      "title": "Ho-Oh in 5-star Raid Battles",
+      "title": "Ho-Oh in Five-Star Raid Battles",
       "category": "other",
       "points": [
         "Ho-Oh enters five-star raids December 16 at 06:00 local time and remains through December 22 at 22:00."
@@ -1553,7 +1624,7 @@
     },
     {
       "id": "lugia-in-5-star-raid-battles-2026-12-23",
-      "title": "Lugia in 5-star Raid Battles",
+      "title": "Lugia in Five-Star Raid Battles",
       "category": "other",
       "points": [
         "Lugia enters five-star raids December 23 at 06:00 local time through December 29 at 22:00."
@@ -1605,7 +1676,7 @@
     },
     {
       "id": "tornadus-thundurus-and-landorus-therian-formes-in-5-star-raid-battles-2026-12-30",
-      "title": "Tornadus, Thundurus, and Landorus (Therian Formes) in 5-star Raid Battles",
+      "title": "Tornadus, Thundurus, and Landorus (Therian Formes) in Five-Star Raid Battles",
       "category": "other",
       "points": [
         "Therian Formes enter five-star raids December 30 at 06:00 local time through January 5 at 22:00."
@@ -1723,6 +1794,60 @@
         "s19",
         "s40",
         "s33"
+      ]
+    },
+    {
+      "id": "choose-your-path-daydream-destinations-2027-01-12",
+      "title": "Choose Your Path: Daydream Destinations",
+      "summary": "Choose the Explore, Catch, or Battle path for a week of Timed Research; specific bonuses and tasks are not yet announced.",
+      "points": [
+        "Starts January 12 at 10:00 and ends January 18 at 20:00 local time.",
+        "The selected path determines the research tasks and bonuses."
+      ],
+      "category": "special-research",
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2027-01-12T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2027-01-18T20:00"
+        }
+      },
+      "verification": "single-source",
+      "sourceIds": [
+        "s46"
+      ],
+      "caveats": [
+        "Details from Leek Duck; no official post found."
+      ]
+    },
+    {
+      "id": "choose-your-path-daydream-destinations-2027-01-26",
+      "title": "Choose Your Path: Daydream Destinations",
+      "summary": "Choose the Explore, Catch, or Battle path for a week of Timed Research; specific bonuses and tasks are not yet announced.",
+      "points": [
+        "Starts January 26 at 10:00 and ends February 1 at 20:00 local time.",
+        "The selected path determines the research tasks and bonuses."
+      ],
+      "category": "special-research",
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2027-01-26T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2027-02-01T20:00"
+        }
+      },
+      "verification": "single-source",
+      "sourceIds": [
+        "s47"
+      ],
+      "caveats": [
+        "Details from Leek Duck; no official post found."
       ]
     }
   ],
@@ -2027,20 +2152,48 @@
       "url": "https://pokemongo.com/news/latin-america-international-championships-2026",
       "type": "official",
       "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s44",
+      "name": "Pokémon GO — Minior Showers in Pokémon GO",
+      "url": "https://pokemongo.com/en/news/minior-meteor-showers-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s45",
+      "name": "Pokémon GO — adidas | Pokémon Timed Research",
+      "url": "https://pokemongo.com/en/news/pokemon-x-adidas-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s46",
+      "name": "Leek Duck — Choose Your Path: Daydream Destinations (January 12)",
+      "url": "https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-12/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s47",
+      "name": "Leek Duck — Choose Your Path: Daydream Destinations (January 26)",
+      "url": "https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-26/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
     }
   ],
   "validationSummary": {
-    "checkedAt": "2026-12-11T17:00:53Z",
+    "checkedAt": "2026-12-11T17:12:42Z",
     "checkedBy": "model",
     "warnings": [
       "The official Pokémon GO news index and current season page were opened. Several event-specific details and raid lineups are available only from Leek Duck and are marked single-source.",
       "The official news index exposed a recent-post list, but not every post from the full six-week period could be independently item-checked; older items that had already ended before December 6 were excluded.",
-      "The current season page lists seasonal GO Pass milestone bonuses; no separate season-wide gameplay bonus list was stated there."
+      "The current season page lists seasonal GO Pass milestone bonuses; no separate season-wide gameplay bonus list was stated there.",
+      "Reviewed by the weekly fix task: fixed slug-title (3), coverage-mismatch (1); checked 17 facts, corrected 0; upgraded 2 items to official; added 3 missing items; added four research deadlines and aligned research-log raid IDs."
     ],
     "unresolved": [
       "The daily order of the eight Pokémon Champions five-star raid bosses is not announced.",
-      "Some future Community Day, Raid Day and Max Battle Day featured Pokémon and bonuses remain unannounced.",
-      "Minior Showers has no official post located; details rely on Leek Duck."
+      "Some future Community Day, Raid Day and Max Battle Day featured Pokémon and bonuses remain unannounced."
     ],
     "coverage": {
       "community-day": "included",
