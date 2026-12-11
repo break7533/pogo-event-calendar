@@ -21,6 +21,8 @@ const weeks: WeekFile[] = readdirSync(dir, { withFileTypes: true })
   .sort((a, b) => a.id.localeCompare(b.id));
 
 export const latestWeek: WeekFile | undefined = weeks.at(-1);
+/** Ids of every published week, oldest first. */
+export const PUBLISHED_IDS = weeks.map((week) => week.id);
 /** The h1 of "/": the latest week's title, or the empty state. */
 export const HOME_TITLE = latestWeek?.title ?? "No briefing yet";
 /** Days from startsOn to endsOn, both included (8 for a Sunday-to-Sunday week). */

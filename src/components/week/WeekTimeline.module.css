@@ -40,6 +40,17 @@
   color: var(--ink);
 }
 
+.today {
+  display: block;
+  width: fit-content;
+  margin-top: var(--space-1);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--season-primary);
+  color: var(--season-on-primary);
+  letter-spacing: 0.04em;
+}
+
 .rows {
   display: grid;
   gap: var(--space-3);
