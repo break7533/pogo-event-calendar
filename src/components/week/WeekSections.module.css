@@ -41,3 +41,11 @@
   border-left: 3px solid var(--season-primary);
   background: var(--surface);
 }
+
+.headingRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}

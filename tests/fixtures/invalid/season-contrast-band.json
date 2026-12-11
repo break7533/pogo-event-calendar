@@ -1,0 +1,23 @@
+{
+  "description": "Season text color is too dark on its secondary band color (W8 section bands).",
+  "seasons": {
+    "example-season.json": {
+      "from": "seasons/example-season.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/theme/light/secondary",
+          "value": "#4A5470"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "theme-contrast",
+      "path": "theme.light.text",
+      "message": "light text #1D2433 on secondary"
+    }
+  ]
+}

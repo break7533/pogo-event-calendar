@@ -1,5 +1,6 @@
 // "/weeks/:id" behavior (W4): prev/next at both ends, notices, live labels only on the latest week.
-import { render, screen } from "@testing-library/react";
+// W8: the Right now panel and the folds for what is over.
+import { render, screen, within } from "@testing-library/react";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { MemoryRouter } from "react-router";
@@ -80,5 +81,45 @@ describe("new since last week", () => {
     renderAt(saturday(), { newIds: ["raid-hour-2026-12-09"], previous });
     expect(screen.getAllByText("New this week")).toHaveLength(1);
     expect(screen.getByRole("article", { name: "Raid Hour" })).toHaveTextContent("New this week");
+  });
+});
+
+describe("right now and what is over (W8)", () => {
+  const folds = (container: HTMLElement) =>
+    [...container.querySelectorAll("details[data-over] > summary")].map((summary) => summary.textContent);
+
+  it("shows what runs now and next on the latest week, and folds what is over", () => {
+    const { container } = renderAt(saturday());
+    const items = within(screen.getByRole("region", { name: "Right now" })).getAllByRole("listitem");
+    expect(items[0]).toHaveTextContent(/^Happening now · Sat 12 Dec · 14:00–17:00December Community Day 2026/);
+    expect(items.at(-1)).toHaveTextContent(/^Next · /);
+    // No deadline has passed yet on Saturday; the days before today fold.
+    expect(folds(container)).toEqual(["Earlier this week (6 days)"]);
+    const earlier = container.querySelector("details[data-over]:last-of-type");
+    expect([...(earlier?.querySelectorAll("h3 time") ?? [])].map((time) => time.textContent)).toEqual([
+      "Sun 6 Dec",
+      "Mon 7 Dec",
+      "Tue 8 Dec",
+      "Wed 9 Dec",
+      "Thu 10 Dec",
+      "Fri 11 Dec",
+    ]);
+    expect(container.querySelectorAll("details:not([open]):not([data-over]) time")).toHaveLength(0);
+  });
+
+  it("shows the featured events' dates and folds nothing on an older week", () => {
+    const { container } = renderAt(saturday(), { isLatest: false, next });
+    expect(screen.queryByRole("region", { name: "Right now" })).toBeNull();
+    const keyDates = within(screen.getByRole("region", { name: "Key dates" })).getAllByRole("link");
+    expect(keyDates.map((link) => link.getAttribute("href"))).toEqual(real.featuredEventIds.map((id) => `#item-${id}`));
+    expect(folds(container)).toEqual([]);
+  });
+
+  it("unfolds the days once the week is over, and folds its passed deadlines", () => {
+    const { container } = renderAt(afterTheWeek());
+    expect(screen.getByRole("region", { name: "Key dates" })).toBeInTheDocument();
+    expect(folds(container)).toEqual(["Passed (1)"]);
+    const expiring = screen.getByRole("region", { name: "Expiring" });
+    expect(expiring.querySelector("details[data-over]")).toHaveTextContent("Kingambit");
   });
 });

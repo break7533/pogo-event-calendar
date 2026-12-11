@@ -43,7 +43,7 @@ The data model is spec §8. The source of truth is the Zod code in `src/content/
 | `season-id` | error | Season ids carry no date suffix. |
 | `highlights` | error | Exactly 3 highlights, ranked 1, 2, 3. |
 | `season-overlap` | error | Season files do not overlap in time. |
-| `theme-contrast` | error | Season text pairs (text/background, text/surface, primary/surface) reach 4.5:1, light and dark. |
+| `theme-contrast` | error | Season text pairs (text/background, text/surface, text/secondary, text/accent, primary/surface) reach 4.5:1, light and dark; `primary` reaches 4.5:1 with white or dark text (the header band, W8). |
 | `published-changed`, `published-deleted` | error | With `--base <ref>`: published weeks in `<ref>` are unchanged except appended `corrections[]`. |
 | `verification` | warning | `corroborated` cites two independent sites; an item citing an official source is marked `official`. |
 | `listing-url` | warning | Sources are an item's own page, not a home, index, listing or schedule page (`/events`, `…-schedule`). |

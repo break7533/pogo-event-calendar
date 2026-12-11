@@ -70,9 +70,9 @@ describe("WeekPage", () => {
     }
   });
 
-  it("has no collapsed sections hiding times", () => {
+  it("has no collapsed sections hiding times, except the folds for what is over", () => {
     const { container } = render(<WeekPage week={real} />);
-    expect(container.querySelectorAll("details:not([open]) time")).toHaveLength(0);
+    expect(container.querySelectorAll("details:not([open]):not([data-over]) time")).toHaveLength(0);
   });
 
   it("says when no week is published yet", () => {

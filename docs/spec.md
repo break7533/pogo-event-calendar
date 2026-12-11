@@ -76,7 +76,8 @@ Brief `go-field-guide-codex-brief.md` defines an editorial Pokémon GO weekly br
 | `/season`, `/seasons/:id` | Date-active / specific; "season not recorded" state | v1 |
 | `/archive`, `/events/:eventId` | Archive list, event detail | Later |
 
-Homepage order: header (period, ‹ ›, season) → intro → 3 highlights → deadlines → at a glance (8 day groups) → featured → other events → rotations → passes → priorities → coming soon → sources/notes. Desktop: deadlines + short priorities in sticky aside (*replace* inline). Mobile: inline after highlights.
+Homepage order (W8, full-width bands): hero band in the season primary (‹ ›, period, season, headline, notices, intro) → "Right now" panel overlapping the hero (latest week after mount: sessions running now, running events that are featured or end this week, what starts next, at most 4; otherwise, and before mount, the featured events' dates as "Key dates") → 3 numbered highlight cards → featured band in the season secondary (feature cards; deadlines + short priorities beside them) → at a glance (one card per day) → other events → rotations → passes → priorities → coming soon → sources/notes. Desktop: deadlines + short priorities in a sticky aside in the featured band. Mobile: first in the featured band, right after the highlights.
+What is over folds away on the latest week, after mount: the days before today under "Earlier this week (n days)" and passed deadlines under "Passed (n)". These folds are the only closed sections that may hold times (`data-over`); every other closed section names windows, never times.
 
 ## 6. Wireframes
 **This week — desktop**
@@ -110,6 +111,7 @@ Homepage order: header (period, ‹ ›, season) → intro → 3 highlights → 
 └───────────────────────────────────────────────────────────────────────────┘
 ```
 **Mobile (360px)**: menu sheet; compact period bar (‹ 13–20 Dec ›); intro; highlights as stacked list; EXPIRING; WORTH DOING; timeline rows put time above title; feature card full-bleed; touch targets ≥44px.
+The sketch above is the W2 layout; W8 keeps its content and order and changes the frame (see "Homepage order"): bands instead of one column, the aside beside the featured cards, feature cards with a season header band, Pokémon as chips (star = Shiny available, dashed outline + "Rarer"), bonuses as an open grid and moves as chips.
 
 **Events**
 ```
@@ -132,8 +134,8 @@ FEBRUARY 2027 ──────────────────────
 - **Shape**: radius 6 / 10 / 16. 1px `--rule`. One shadow token (feature cards).
 - **Hierarchy**: L1 feature card (`featuredEventIds`, max 3) · L2 compact block · L3 row.
 - **Neutral tokens** (contrast-checked in W1): `--paper #FAF8F4`, `--surface #FFFFFF`, `--surface-sunken #F3F0EA`, `--ink #1D1C1A`, `--ink-muted #57544E`, `--rule #E4E0D8`.
-- **Season tokens**: `--season-primary/secondary/accent/background/surface/text/border` + `--season-on-primary`. Neutral fallback `#3E4C6B / #C9D1E3 / #E8ECF5 / #F5F7FB / #FFFFFF / #1D2433 / #D5DBE8`.
-- **Season usage**: kickers, active nav, feature-card edge, hero/band, chips. No body text on season fills unless contrast passes. No full-page wash.
+- **Season tokens**: `--season-primary/secondary/accent/background/surface/text/border` + `--season-on-primary`. Neutral fallback `#3E4C6B / #C9D1E3 / #DDE3EF / #F5F7FB / #FFFFFF / #1D2433 / #D5DBE8`.
+- **Season usage** (W8): the hero band and feature-card headers in `primary` (text in `on-primary`), section bands in `secondary` (tint) and `accent` (sand) with `text` on them, kickers, day headings, active nav. Cards on bands stay `--surface`. The page background stays neutral (`--paper`): bands, not a full-page wash. Contrast: the validator checks `text` on `secondary` and `accent`, and `primary` against white or ink (header band).
 - **Semantic**: official `#1F7A4D`, caution `#8A5A00`, disputed/cancelled `#B3261E`, info `#1F5FA8`. Icon + text always.
 - **Categories**: text + Lucide glyph, one ink colour. **Focus**: 2px `#1A5FB4` + 2px offset. **Motion**: disclosures only; reduced-motion off.
 - **Confidence**: shared status → one page notice; exceptions per item; "Sources (n)" disclosure.

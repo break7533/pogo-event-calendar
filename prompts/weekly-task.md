@@ -191,8 +191,9 @@ Completeness (critical):
   artwork, not official colors:
   - `light`: seven #RRGGBB colors — `primary`, `secondary`, `accent`, `background`, `surface`,
     `text`, `border`. `secondary` and `accent` are light tints for bands and chips.
-  - Contrast: `text` on `background` and on `surface` at least 4.5:1; `primary` used as text on
-    `surface` at least 4.5:1.
+  - Contrast: `text` on `background`, `surface`, `secondary` and `accent` at least 4.5:1;
+    `primary` used as text on `surface` at least 4.5:1. `primary` is also the page's header band
+    (white text on it), so choose a strong, saturated hue from the artwork, not a grey.
   - `rationale`: one or two sentences on which artwork hues became which roles.
   - `artworkUrl`: the official season page or image; omit it if there is none.
 

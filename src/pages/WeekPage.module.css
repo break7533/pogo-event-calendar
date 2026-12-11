@@ -1,49 +1,50 @@
 /*
- * One DOM order for every width: header, highlights, aside, timeline. Narrow screens show it
- * as is (deadlines inline after the highlights); from 960px the aside moves to a sticky column.
+ * Full-width bands (W8): hero, Right now panel, highlights, featured band (season tint) with
+ * the deadlines aside, At a glance, the rest. One DOM order for every width: in the featured
+ * band the aside comes first (deadlines right after the highlights on narrow screens); from
+ * 960px it moves to a sticky side column.
  */
-.page {
-  display: grid;
-  grid-template-areas: "header" "highlights" "aside" "timeline" "rest";
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: var(--space-6);
-}
-
-.header {
-  grid-area: header;
-}
-
 .highlights {
-  grid-area: highlights;
+  padding-block-start: var(--space-6);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.featuredBand {
+  display: grid;
+  grid-template-areas: "aside" "featured";
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
 }
 
 .aside {
   grid-area: aside;
 }
 
-.timeline {
-  grid-area: timeline;
-  margin-top: var(--space-4);
+.featured {
+  grid-area: featured;
+  min-width: 0;
+}
+
+.restBand {
+  padding-block-start: 0;
 }
 
 .rest {
-  grid-area: rest;
   display: grid;
   gap: var(--section-gap);
+  max-width: var(--main);
   min-width: 0;
 }
 
 @media (min-width: 960px) {
-  .page {
-    grid-template-areas:
-      "header aside"
-      "highlights aside"
-      "timeline aside"
-      "rest aside";
-    grid-template-columns: minmax(0, var(--main)) var(--aside);
-    grid-template-rows: auto auto auto 1fr;
-    column-gap: var(--gutter);
-    justify-content: space-between;
+  .featuredBand {
+    grid-template-areas: "featured aside";
+    grid-template-columns: minmax(0, 1fr) var(--aside);
+    column-gap: var(--space-6);
   }
 
   .aside {

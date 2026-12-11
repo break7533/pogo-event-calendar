@@ -4,7 +4,7 @@ import { entryName, simultaneousLabel, VERIFICATION_NOTICES } from "../../conten
 import { windowLiveStatus } from "../../content/live.ts";
 import type { Event, Rotation, Verification, Week } from "../../content/schema/index.ts";
 import { formatDate, startEdge } from "../../lib/time/index.ts";
-import { PokemonList } from "../common/PokemonName.tsx";
+import { PokemonList, ShinyLegend } from "../common/PokemonName.tsx";
 import { TimeRange, TimeText } from "../common/TimeText.tsx";
 import { Caveats, SourceLinks, VerificationLabel } from "../events/Attestation.tsx";
 import { useLiveClock } from "../events/context.ts";
@@ -44,38 +44,49 @@ export function VerificationNotice({ level }: { level: Verification }) {
 
 const startKey = (event: Event) => startEdge(event.window.start, "Etc/UTC") ?? Number.NEGATIVE_INFINITY;
 
-/** Featured cards (featuredEventIds, in order) and the other events, by start. GO Passes go to Passes. */
-export function WeekEvents({ week }: { week: Week }) {
+/** The featured events (featuredEventIds, in order). */
+export function featuredEvents(week: Week): Event[] {
   const byId = new Map(week.events.map((event) => [event.id, event]));
-  const featured = week.featuredEventIds.flatMap((id) => {
-    const event = byId.get(id);
-    return event ? [event] : [];
-  });
-  const featuredIds = new Set(featured.map((event) => event.id));
+  return week.featuredEventIds.flatMap((id) => byId.get(id) ?? []);
+}
+
+/** Feature cards, in featured order, with the chip legend. */
+export function WeekFeatured({ week }: { week: Week }) {
+  const featured = featuredEvents(week);
+  if (featured.length === 0) return null;
+  const hasShiny = featured.some((event) => event.encounters?.some((group) => group.pokemon.some((pokemon) => pokemon.shiny?.availability === "available")));
+  return (
+    <section className={styles.section} aria-labelledby="featured-heading">
+      <div className={styles.headingRow}>
+        <h2 id="featured-heading" className={styles.heading}>
+          Featured
+        </h2>
+        {hasShiny ? <ShinyLegend /> : null}
+      </div>
+      <div className={styles.features}>
+        {featured.map((event) => (
+          <EventFeature key={event.id} event={event} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** The events that are not featured, by start. GO Passes go to Passes. */
+export function WeekOtherEvents({ week }: { week: Week }) {
+  const featuredIds = new Set(week.featuredEventIds);
   const others = week.events
     .filter((event) => !featuredIds.has(event.id) && !(event.category === "go-pass" && event.pass))
     .sort((a, b) => startKey(a) - startKey(b));
+  if (others.length === 0) return null;
   return (
-    <>
-      {featured.length > 0 ? (
-        <Section id="featured" title="Featured">
-          <div className={styles.features}>
-            {featured.map((event) => (
-              <EventFeature key={event.id} event={event} />
-            ))}
-          </div>
-        </Section>
-      ) : null}
-      {others.length > 0 ? (
-        <Section id="other-events" title="Other events">
-          <div>
-            {others.map((event) => (
-              <EventSummary key={event.id} event={event} />
-            ))}
-          </div>
-        </Section>
-      ) : null}
-    </>
+    <Section id="other-events" title="Other events">
+      <div>
+        {others.map((event) => (
+          <EventSummary key={event.id} event={event} />
+        ))}
+      </div>
+    </Section>
   );
 }
 

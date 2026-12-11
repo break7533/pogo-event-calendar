@@ -28,19 +28,20 @@ describe("featured and other events", () => {
     for (const event of passEvents) expect(h3s("Passes")).toContain(event.title);
   });
 
-  it("keeps every time outside closed sections", () => {
+  it("keeps every time outside closed sections (the folds for what is over excepted)", () => {
     const { container } = render(<WeekPage week={fixture} />);
     expect(container.querySelectorAll("details").length).toBeGreaterThan(0);
-    expect(container.querySelectorAll("details:not([open]) time")).toHaveLength(0);
+    expect(container.querySelectorAll("details:not([open]):not([data-over]) time")).toHaveLength(0);
   });
 
-  it("groups Community Day bonuses by window and shows the day columns", () => {
+  it("groups Community Day bonuses by window, open, and shows the day columns", () => {
     render(<WeekPage week={fixture} />);
     const card = screen.getByRole("article", { name: "December Community Day" });
     expect(within(card).getAllByRole("heading", { level: 4 }).map((heading) => heading.textContent)).toEqual(
       expect.arrayContaining(["Saturday 12 December", "Sunday 13 December"]),
     );
-    expect(within(card).getByText("Bonuses (9)")).toBeInTheDocument();
+    expect(within(card).getByRole("heading", { level: 4, name: "Bonuses" })).toBeInTheDocument();
+    expect(within(card).getByRole("heading", { level: 4, name: "Bonuses" }).closest("details")).toBeNull();
     expect(within(card).getAllByText(/^During /, { selector: "p" }).length).toBeGreaterThanOrEqual(2);
     expect(within(card).getAllByText("Rarer")).toHaveLength(3);
   });

@@ -3,6 +3,7 @@ import { isDated, type NewsEntry } from "../content/aggregate.ts";
 import { itemHref } from "../content/links.ts";
 import { formatDate } from "../lib/time/index.ts";
 import { PageHeader } from "../components/common/PageHeader.tsx";
+import { Container } from "../components/layout/Container.tsx";
 import { ItemContext } from "../components/events/context.ts";
 import { NewsItemBlock } from "../components/news/NewsItemBlock.tsx";
 import styles from "./NewsPage.module.css";
@@ -39,11 +40,13 @@ export function NewsPage({ items, latestId }: Props) {
   const dated = items.filter(isDated);
   const pending = items.filter((item) => !isDated(item));
   return (
+    <Container spaced>
     <div className={styles.page}>
       <PageHeader kicker="News" title="Coming soon" lead="Announced events from the weekly briefings: dated ones first, then those with dates or details still pending." />
       <Group id="dated" title="Dated" items={dated} latestId={latestId} />
       <Group id="pending" title="Dates or details pending" items={pending} latestId={latestId} />
       {items.length === 0 ? <p className={styles.empty}>No announcements yet.</p> : null}
     </div>
+    </Container>
   );
 }

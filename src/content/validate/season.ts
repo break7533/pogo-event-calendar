@@ -9,6 +9,9 @@ export const TEXT_PAIRS: [keyof SeasonTokens, keyof SeasonTokens][] = [
   ["text", "background"],
   ["text", "surface"],
   ["primary", "surface"],
+  // W8: the site sets text on the light tints (section bands, chips).
+  ["text", "secondary"],
+  ["text", "accent"],
 ];
 
 const span = (season: Season): TimeWindow => ({ start: season.startsAt, end: season.endsAt });
@@ -48,6 +51,11 @@ export function validateSeason(season: Season, file: string, report: Report): vo
         if (ratio < TEXT_CONTRAST) {
           report("error", "theme-contrast", `theme.${name}.${foreground}`, `${name} ${foreground} ${tokens[foreground]} on ${background} ${tokens[background]} has contrast ${ratio.toFixed(2)}:1; text needs at least ${TEXT_CONTRAST}:1.`);
         }
+      }
+      // The header band is the primary color with white or ink text (whichever reads better).
+      const onPrimary = Math.max(contrastRatio("#FFFFFF", tokens.primary), contrastRatio("#1D1C1A", tokens.primary));
+      if (onPrimary < TEXT_CONTRAST) {
+        report("error", "theme-contrast", `theme.${name}.primary`, `${name} primary ${tokens.primary} has contrast ${onPrimary.toFixed(2)}:1 with both white and dark text; the header band needs at least ${TEXT_CONTRAST}:1.`);
       }
     }
   }

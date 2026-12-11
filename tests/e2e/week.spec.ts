@@ -1,5 +1,6 @@
 // W2 acceptance: "/" renders the latest week from JSON: header, highlights, deadlines aside
 // (side column on desktop, inline on mobile) and one "At a glance" group per day.
+// W8: the aside sits beside the featured cards; days before today may fold (data-over).
 import { expect, test, type Page } from "@playwright/test";
 import { HOME_TITLE, latestWeek, PERIOD_DAYS } from "./content.ts";
 
@@ -28,21 +29,21 @@ test.describe("this week", () => {
     });
   }
 
-  test("desktop: deadlines sit in a sticky side column", async ({ page }) => {
+  test("desktop: deadlines sit in a sticky side column beside the featured cards", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("");
-    const highlights = await box(page, "Highlights");
+    const featured = await box(page, "Featured");
     const expiring = await box(page, "Expiring");
-    expect(expiring.x).toBeGreaterThan(highlights.x + highlights.width);
+    expect(expiring.x).toBeGreaterThan(featured.x + featured.width);
     await page.mouse.wheel(0, 1200);
     await expect.poll(async () => (await box(page, "Expiring")).y).toBeLessThan(200);
   });
 
-  test("one group per day of the period, and no times hidden in closed sections", async ({ page }) => {
+  test("one group per day of the period, and no times hidden in closed sections but the folds for what is over", async ({ page }) => {
     await page.goto("");
     const glance = page.getByRole("region", { name: "At a glance" });
-    await expect(glance.getByRole("heading", { level: 3 })).toHaveCount(PERIOD_DAYS);
-    await expect(page.locator("details:not([open]) time")).toHaveCount(0);
+    await expect(glance.getByRole("heading", { level: 3, includeHidden: true })).toHaveCount(PERIOD_DAYS);
+    await expect(page.locator("details:not([open]):not([data-over]) time")).toHaveCount(0);
     await expect(page.getByRole("region", { name: "Highlights" }).getByRole("listitem")).toHaveCount(3);
   });
 
@@ -65,6 +66,8 @@ test.describe("this week", () => {
 
   test("the rest of the briefing follows: priorities, coming soon, sources and notes", async ({ page }) => {
     await page.goto("");
+    // Right now (latest week, after mount) or Key dates.
+    await expect(page.getByRole("region", { name: /^(Right now|Key dates)$/ })).toBeVisible();
     for (const name of ["What is worth doing", "Coming soon", "Sources and notes"]) {
       await expect(page.getByRole("region", { name })).toBeVisible();
     }
