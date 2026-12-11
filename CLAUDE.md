@@ -29,6 +29,7 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 - Stay on TypeScript 6.0 until typescript-eslint supports TS 7 (its peer range is `<6.1`).
 - `npm run dev | build | preview | test | test:watch | test:e2e | lint | typecheck | schema | validate`. `typecheck` runs `react-router typegen` first. `test:e2e` needs `npm run build` first. Scripts in `scripts/` run with plain `node scripts/<name>.ts`.
 - Base path `/pogo-event-calendar/`, set once as `basename` in `react-router.config.ts`; `vite.config.ts` reads it.
+- `src/app/routes.ts` adds `/weeks/:id` and `/seasons/:id` only when their content exists: with `ssr: false` every route with a loader needs at least one prerendered page. Those two route modules declare their types by hand (no `+types`).
 - Prerendered pages are written under `build/client/pogo-event-calendar/`. A `buildEnd` hook (`scripts/hoist-prerendered.ts`) moves them to `build/client/`, and the SPA fallback becomes `404.html`. `build/client` is the Pages artifact.
 - `vite preview` behaves like GitHub Pages (`scripts/pages-preview.ts`): `/dir` → 301 `/dir/`, unknown paths → `404.html` with status 404. Without it the preview serves the home HTML for `/dir` and the page hydrates twice.
 
@@ -88,5 +89,6 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 - `git push` needs the sandbox off (SSH keys are not readable inside it). `git config` writes to `.git/config` also need it.
 - Harmless sandbox noise: Node prints `failed to copy trust settings of system certificate`; the dev server logs `EMFILE` watcher errors (none outside the sandbox).
 - The sandbox can't list or kill processes from earlier commands. Stop dev/preview servers in the same command that started them (`... & PID=$!; ...; kill $PID`).
-- Playwright's Chromium crashes inside the sandbox (SIGTRAP): run `npm run test:e2e` unsandboxed. Bind servers to `127.0.0.1`; `vite preview` on `localhost` may listen on IPv6 only.
+- Playwright's Chromium crashes inside the sandbox (SIGTRAP): run `npm run test:e2e` unsandboxed.
+- Vite 8 allows one `vite preview` per project: `npm run test:e2e` fails with "Found another Vite preview process" while the user's preview runs. Ask; never stop it unasked. Bind servers to `127.0.0.1`; `vite preview` on `localhost` may listen on IPv6 only.
 - `origin` uses SSH: `git@github.com:break7533/pogo-event-calendar.git`. Repo-local `user.email` is the GitHub noreply address.
