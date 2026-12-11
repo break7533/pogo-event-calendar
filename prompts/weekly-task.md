@@ -15,8 +15,8 @@ skipped the research. Work in three phases, in this order:
    - https://leekduck.com/raid-bosses/ — the current five-star, Mega and Shadow raid bosses
      (check every tier against your rotations, Shadow raids included);
    - the current season page on pokemongo.com.
-   List every item active at any moment from PERIOD_START to PERIOD_END, or starting within
-   ~3 months after it. A typical week has 8–15 events, 3–6 rotations and 10–20 news items.
+   List every item active at any moment from PERIOD_START to PERIOD_END, or starting after it up
+   to NEWS_END (GO Tour, GO Fest and next-season dates at any distance). A typical week has 8–15 events, 3–6 rotations and 10–20 news items.
 2. Verify. For every item on the list, open its own page (the official post if one exists,
    otherwise its Leek Duck page) and take dates, times, Pokémon and bonuses from that page.
 3. Write the JSON, then do the completeness pass and the self-check.
@@ -29,6 +29,9 @@ and blocks the file.
 - RUN_DATE: the actual date of this run (Europe/Lisbon).
 - PERIOD_START: RUN_DATE if it is a Sunday, otherwise the most recent Sunday before it.
   PERIOD_END: PERIOD_START + 7 days (the following Sunday).
+- NEWS_END: PERIOD_END + 35 days. News lists items starting up to NEWS_END; GO Tour, GO Fest and
+  next-season dates are listed however far out. Leave out everything else after NEWS_END: later
+  briefings pick it up.
 - Coverage: PERIOD_START 00:00 → PERIOD_END 23:59, player local time. The shared Sunday is
   intentional (it also opens the next briefing).
 - Write down PERIOD_START and PERIOD_END as dates before researching and use them in every check.
@@ -49,7 +52,8 @@ Everything active at any moment in the period, including items that started earl
    Special Research, ticketed research (paid, optional).
 5. Deadlines: anything ending, expiring, claim-by or evolve-by within the period or 14 days after.
 6. Season: the current season; the next season only if officially announced.
-7. News & Coming Soon: officially announced items that start after the period (up to ~3 months),
+7. News & Coming Soon: officially announced items that start after the period (up to NEWS_END;
+   GO Tour, GO Fest and next-season dates at any distance),
    new features or game changes. Anything active during the period is an event, even if newly
    announced.
 
@@ -88,9 +92,10 @@ Completeness (critical):
   check Timed, Special and paid research before answering.
 - Omitting an item is worse than including it with a clear label. Include Tier 2–only items as
   "single-source". Omit only rumors and speculation.
-- News: every officially announced event in the next ~3 months, not just the next two weeks.
-  Check official "save the date" and season announcements for Community Days, Raid Days,
-  GO Tour and GO Fest dates, and list each dated item. Every news item has a `category`. Leave out
+- News: every officially announced event starting up to NEWS_END, not just the next two weeks.
+  Check official "save the date" and season announcements for Community Days, Raid Days, Max
+  Battle Days and raid boss changes up to NEWS_END, and for GO Tour, GO Fest and next-season
+  dates at any distance; list each dated item. Every news item has a `category`. Leave out
   routine Raid Hours, Spotlight Hours and Max Mondays that start more than 7 days after PERIOD_END,
   unless something about them is unusual. Raid boss changes (five-star, Mega, Shadow, Max Battle)
   are not routine: keep them.
@@ -288,7 +293,8 @@ fields above.
 ## Completeness pass (before the self-check)
 Use the official news list (pokemongo.com/news) and Leek Duck's events list
 (leekduck.com/events) to find items, never as sources. Go through every entry that is active at
-any moment of the period or starts within ~3 months after it, and place each one: active in the
+any moment of the period or starts after it up to NEWS_END (GO Tour, GO Fest and next-season
+dates at any distance), and place each one: active in the
 period → `events` or a rotation entry; starts after the period → `news`; rumor → leave out. Then
 cite each item's own page. Check especially:
 - events that end early in the period (one that ends on PERIOD_START + 1 still counts);
@@ -303,7 +309,8 @@ them is routine. Example: PERIOD_END Sun 13 Dec → every item starting Mon 14 t
 
 Account for every page: each item page you opened ends up either cited by an item in this file
 or excluded in the research log with a reason (see Delivery). Never drop an item silently: an
-official post you opened is in the file unless it is outside the ~3-month range or already over.
+official post you opened is in the file unless it starts after NEWS_END (and is not a GO Tour,
+GO Fest or season date) or is already over.
 
 ## Self-check before delivering
 CI runs these same checks and blocks the file if any fails. Do not just agree with this list:
@@ -348,7 +355,7 @@ Use the GitHub connector. Repository `break7533/pogo-event-calendar`, base branc
    "Research log": one line per page you opened in this run, in the order you opened them:
    `<URL> — <id of the item it supports>`, `<URL> — list` (an index or list page such as
    leekduck.com/events/), or `<URL> — excluded: <reason>` (e.g. rumor, ended before
-   PERIOD_START, more than ~3 months away, not an item page).
+   PERIOD_START, starts after NEWS_END, not an item page).
 4. Do nothing else: no other files, no edits to existing files, no merges, no comments, and do
    not read repository files.
 5. Reply with the pull request link only.
