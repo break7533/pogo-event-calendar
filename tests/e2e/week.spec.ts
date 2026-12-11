@@ -54,6 +54,22 @@ test.describe("this week", () => {
     await expect(rotations.getByRole("heading", { level: 3 })).toHaveText(latestWeek?.rotations.map((rotation) => rotation.title) ?? []);
   });
 
+  test("a highlight link jumps to its item", async ({ page }) => {
+    await page.goto("");
+    const link = page.getByRole("region", { name: "Highlights" }).getByRole("link").first();
+    const target = (await link.getAttribute("href")) ?? "";
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`${target}$`));
+    await expect(page.locator(target)).toBeInViewport();
+  });
+
+  test("the rest of the briefing follows: priorities, coming soon, sources and notes", async ({ page }) => {
+    await page.goto("");
+    for (const name of ["What is worth doing", "Coming soon", "Sources and notes"]) {
+      await expect(page.getByRole("region", { name })).toBeVisible();
+    }
+  });
+
   test("a closed section opens with the keyboard", async ({ page }) => {
     await page.goto("");
     const summary = page.getByRole("region", { name: "Featured" }).locator("summary").first();

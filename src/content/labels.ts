@@ -2,7 +2,7 @@
  * Display words for enum values and small derived facts (spec §7). One place, so every page
  * says "Single source" or "Five-star raids" the same way.
  */
-import type { EncounterGroup, Event, PokemonRef, RotationEntry, Scope, Shiny, Verification } from "./schema/index.ts";
+import type { EncounterGroup, Event, NewsItem, PokemonRef, RotationEntry, Scope, Shiny, Verification } from "./schema/index.ts";
 import type { TimeWindow } from "../lib/time/index.ts";
 
 export const SCOPE_LABELS: Record<Scope, string> = { global: "Global", "in-person": "In person", regional: "Regional" };
@@ -13,6 +13,11 @@ export const STATUS_LABELS: Record<Event["status"], string | null> = {
   announced: "Announced",
   cancelled: "Cancelled",
   postponed: "Postponed",
+};
+
+export const CONFIRMATION_LABELS: Record<NewsItem["confirmation"], string> = {
+  "confirmed-dated": "Date confirmed",
+  "confirmed-details-pending": "Details pending",
 };
 
 export const VERIFICATION_LABELS: Record<Verification, string> = {

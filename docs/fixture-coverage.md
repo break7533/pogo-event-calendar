@@ -5,6 +5,7 @@ Line-by-line map from the preview briefing to the dev fixture:
 - Preview: `tests/fixtures/weeks/2026-12-07.preview.md` (identical copy of `tests/fixtures/source/pokemon_go_weekly_briefing_2026-12-07_to_13.md`).
 - Fixture: `tests/fixtures/weeks/2026-12-07.json` (`contentStatus: "fixture"`).
 - Enforced by `tests/fixture-coverage.test.ts`: every non-blank preview line has exactly one row, each excerpt matches its line, and every path resolves in the fixture. **Unmapped lines: 0.**
+- Rendered (W3): `src/components/week/WeekSections.test.tsx` renders the fixture's week page and checks that the text behind every data and derived row is on it (`tests/support/coverage.ts` maps windows, points and flags to their displayed text). Editor notes (`validationSummary`) are never shown, so those paths are skipped.
 
 **Kinds** (179 lines: 131 data, 22 derived, 26 layout)
 

@@ -4,12 +4,21 @@ import { ItemContext } from "../components/events/context.ts";
 import { Highlights } from "../components/week/Highlights.tsx";
 import { WeekAside } from "../components/week/WeekAside.tsx";
 import { WeekHeader } from "../components/week/WeekHeader.tsx";
-import { sharedVerification, VerificationNotice, WeekEvents, WeekPasses, WeekRotations } from "../components/week/WeekSections.tsx";
+import {
+  sharedVerification,
+  VerificationNotice,
+  WeekComingSoon,
+  WeekEvents,
+  WeekPasses,
+  WeekPriorities,
+  WeekRotations,
+  WeekSourcesNotes,
+} from "../components/week/WeekSections.tsx";
 import { WeekTimeline } from "../components/week/WeekTimeline.tsx";
 import type { Week } from "../content/schema/index.ts";
 import styles from "./WeekPage.module.css";
 
-/** "/" (latest week) and later "/weeks/:id". Top half (W2) and events (W3a); the rest in W3b. */
+/** "/" (latest week) and later "/weeks/:id": the whole briefing (W2, W3). */
 export function WeekPage({ week }: { week: Week | null }) {
   if (!week) {
     return (
@@ -49,6 +58,9 @@ function WeekContent({ week }: { week: Week }) {
           <WeekEvents week={week} />
           <WeekRotations week={week} />
           <WeekPasses week={week} />
+          <WeekPriorities week={week} />
+          <WeekComingSoon week={week} />
+          <WeekSourcesNotes week={week} />
         </div>
       </div>
     </ItemContext>

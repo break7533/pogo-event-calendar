@@ -2,13 +2,15 @@ import { Info } from "lucide-react";
 import type { ReactNode } from "react";
 import { entryName, simultaneousLabel, VERIFICATION_NOTICES } from "../../content/labels.ts";
 import type { Event, Rotation, Verification, Week } from "../../content/schema/index.ts";
-import { startEdge } from "../../lib/time/index.ts";
+import { formatDate, startEdge } from "../../lib/time/index.ts";
 import { PokemonList } from "../common/PokemonName.tsx";
 import { TimeRange, TimeText } from "../common/TimeText.tsx";
 import { Caveats, SourceLinks, VerificationLabel } from "../events/Attestation.tsx";
 import { EventFeature, EventSummary, itemAnchor, passAnchor } from "../events/EventCards.tsx";
 import { NoteList, PaidList } from "../events/EventParts.tsx";
 import blocks from "../events/blocks.module.css";
+import { NewsItemBlock } from "../news/NewsItemBlock.tsx";
+import { Disclosure } from "../common/Disclosure.tsx";
 import styles from "./WeekSections.module.css";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -215,6 +217,103 @@ function PassBlock({ event }: { event: Event }) {
         </div>
       ) : null}
     </article>
+  );
+}
+
+/** Full priorities (with reasons), then the recommendation and the bottom line. */
+export function WeekPriorities({ week }: { week: Week }) {
+  const priorities = [...week.priorities].sort((a, b) => a.rank - b.rank);
+  if (priorities.length === 0 && !week.recommendation && !week.bottomLine) return null;
+  return (
+    <Section id="priorities" title="What is worth doing">
+      {priorities.length > 0 ? (
+        <ol className={styles.priorities}>
+          {priorities.map((priority) => (
+            <li key={priority.rank}>
+              <strong>{priority.title}</strong>
+              <span className={blocks.muted}> {priority.reason}</span>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      {week.recommendation ? (
+        <p>
+          <strong>Recommendation:</strong> {week.recommendation}
+        </p>
+      ) : null}
+      {week.bottomLine ? (
+        <p className={styles.bottomLine}>
+          <strong>Bottom line:</strong> {week.bottomLine}
+        </p>
+      ) : null}
+    </Section>
+  );
+}
+
+const newsKey = (item: Week["news"][number]) => startEdge(item.occurs.start, "Etc/UTC") ?? Number.POSITIVE_INFINITY;
+
+/** News that starts after the period, soonest first; undated items last. */
+export function WeekComingSoon({ week }: { week: Week }) {
+  if (week.news.length === 0) return null;
+  const news = [...week.news].sort((a, b) => newsKey(a) - newsKey(b));
+  return (
+    <Section id="coming-soon" title="Coming soon">
+      <div>
+        {news.map((item) => (
+          <NewsItemBlock key={item.id} item={item} />
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+const SOURCE_TYPES: Record<Week["sources"][number]["type"], string> = { official: "official", news: "tracker", reference: "reference", image: "image" };
+
+/**
+ * Briefing date, time basis, corrections and every source. Editor notes (validationSummary)
+ * are never shown. checkedAt is plain text: no <time> inside a closed section.
+ */
+export function WeekSourcesNotes({ week }: { week: Week }) {
+  const corrections = week.corrections ?? [];
+  return (
+    <Section id="sources-notes" title="Sources and notes">
+      <ul className={blocks.bullets}>
+        <li>Briefing generated {formatDate(week.generatedAt.slice(0, 10), { weekday: "none", month: "long", year: true })}.</li>
+        {week.timeContext.sourceZone ? <li>Times are as stated for {week.timeContext.sourceZone}.</li> : null}
+        {!week.timeContext.semanticsVerified ? <li>Whether each time is local or fixed to one zone was not confirmed.</li> : null}
+      </ul>
+      {corrections.length > 0 ? (
+        <div>
+          <h3 className={blocks.subhead}>Corrections</h3>
+          <ul className={blocks.bullets}>
+            {corrections.map((correction) => (
+              <li key={`${correction.on}-${correction.text}`}>
+                <TimeText point={{ kind: "date", on: correction.on }} className={blocks.when} />: {correction.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {week.sources.length > 0 ? (
+        <div className={blocks.disclosures}>
+          <Disclosure summary={`All sources (${week.sources.length})`}>
+            <ul className={blocks.sources}>
+              {week.sources.map((source) => (
+                <li key={source.id}>
+                  <a href={source.url} rel="noopener noreferrer">
+                    {source.name}
+                  </a>
+                  <span className={blocks.sourceType}>
+                    {" "}
+                    · {SOURCE_TYPES[source.type]} · checked {formatDate(source.checkedAt, { weekday: "none" })}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Disclosure>
+        </div>
+      ) : null}
+    </Section>
   );
 }
 

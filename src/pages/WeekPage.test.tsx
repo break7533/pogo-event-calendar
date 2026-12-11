@@ -57,6 +57,19 @@ describe("WeekPage", () => {
     expect(times).toEqual([...times].sort());
   });
 
+  it.each([
+    ["the first published week", real],
+    ["the dev fixture", fixture],
+  ])("links each highlight to its item on the page (%s)", (_name, week) => {
+    const { container } = render(<WeekPage week={week} />);
+    const links = within(screen.getByRole("region", { name: "Highlights" })).getAllByRole("link");
+    expect(links).toHaveLength(3);
+    for (const link of links) {
+      const target = link.getAttribute("href")?.slice(1) ?? "";
+      expect(container.querySelector(`[id="${target}"]`), target).not.toBeNull();
+    }
+  });
+
   it("has no collapsed sections hiding times", () => {
     const { container } = render(<WeekPage week={real} />);
     expect(container.querySelectorAll("details:not([open]) time")).toHaveLength(0);

@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { expectedTexts, normalize, readCoverageRows, resolvePath } from "../../../tests/support/coverage.ts";
+import { expectedTextsAt, normalize, readCoverageRows } from "../../../tests/support/coverage.ts";
 import { readFixture } from "../../../tests/support/fixtures.ts";
 import { VERIFICATION_NOTICES } from "../../content/labels.ts";
 import { WeekSchema, type Week } from "../../content/schema/index.ts";
@@ -84,20 +84,21 @@ describe("verification", () => {
   });
 });
 
-/** "events[x].bonuses[0].windowId" → "windowId", so machine fields are skipped at the top level too. */
-const lastKey = (pointer: string) => /\.([A-Za-z]+)$/.exec(pointer)?.[1];
-
-describe("fixture coverage so far (W3a: events, rotations, passes, deadlines, header)", () => {
-  const W3A = /^(events|rotations|deadlines|highlights|title|intro)\b/;
-
-  it("shows every text the covered rows point at", async () => {
+describe("fixture coverage (W3 done when: every line of docs/fixture-coverage.md is visible)", () => {
+  it("shows every text each row points at (editor notes excepted)", async () => {
     const { container } = render(<WeekPage week={fixture} />);
     const page = normalize(container.textContent ?? "");
-    const rows = (await readCoverageRows()).filter((row) => row.kind !== "layout" && row.paths.every((p) => W3A.test(p)));
-    expect(rows.length).toBeGreaterThan(100);
+    const rows = (await readCoverageRows()).filter((row) => row.kind !== "layout");
+    expect(rows.length).toBeGreaterThan(150);
     const missing = rows.flatMap((row) =>
-      row.paths.flatMap((p) => expectedTexts(resolvePath(fixture, p), lastKey(p)).filter((text) => !page.includes(normalize(text))).map((text) => `${row.line} ${p}: ${text}`)),
+      row.paths.flatMap((p) => expectedTextsAt(fixture, p).filter((text) => !page.includes(normalize(text))).map((text) => `${row.line} ${p}: ${text}`)),
     );
     expect(missing).toEqual([]);
+  });
+
+  it("never shows editor notes (validationSummary)", () => {
+    const { container } = render(<WeekPage week={real} />);
+    const page = normalize(container.textContent ?? "");
+    for (const note of [...real.validationSummary.warnings, ...real.validationSummary.unresolved]) expect(page).not.toContain(normalize(note));
   });
 });
