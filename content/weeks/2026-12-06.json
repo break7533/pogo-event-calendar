@@ -1701,6 +1701,33 @@
       ]
     },
     {
+      "id": "bergmite-spotlight-hour-2026-12-17",
+      "title": "Bergmite Spotlight Hour",
+      "category": "spotlight-hour",
+      "summary": "Bergmite Spotlight Hour with 2× Evolution XP.",
+      "points": [
+        "December 17, 18:00–19:00 local time."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-17T18:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-17T19:00"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "single-source",
+      "sourceIds": [
+        "s30"
+      ],
+      "caveats": [
+        "Details from Leek Duck; no official Spotlight Hour post found."
+      ]
+    },
+    {
       "id": "clone-special-raid-day-2026-12-19",
       "title": "Clone Special Raid Day",
       "category": "raid-day",
@@ -2733,7 +2760,7 @@
       "The current five-star pre-December-9 boss assignment and the pre-December-9 Mega raid boss were not verified from opened item pages. The rotation entries therefore document only supported pools and list the gap.",
       "The exact daily assignments among the eight seasonal five-star bosses were not available in the opened official post.",
       "Only one Tier 2 source was found for several routine schedules; these are marked single-source.",
-      "Reviewed by the weekly fix task: fixed schema (24 errors); checked 19 facts, corrected 0; upgraded 1 item to official; normalized 8 news date-only windows and removed 1 routine Spotlight Hour starting after 2026-12-20."
+      "Reviewed by the weekly fix task: fixed schema (24 errors); checked 19 facts, corrected 0; upgraded 1 item to official; normalized 8 news date-only windows and retained the December 17 Spotlight Hour within the 7-day grace period."
     ],
     "unresolved": [
       "Exact five-star raid boss active from December 6 until the December 8/9 rotation transition.",
