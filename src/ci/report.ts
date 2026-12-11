@@ -7,6 +7,7 @@ import { compareWeeks, type WeekComparison } from "../content/identity.ts";
 import { COVERAGE_AREAS, type Week } from "../content/schema/index.ts";
 import type { Issue } from "../content/validate/index.ts";
 import { endEdge, formatPeriod, formatTimePoint, formatWindow, startEdge, type TimeWindow } from "../lib/time/index.ts";
+import { mergeLine, type MergeDecision } from "./automerge.ts";
 import type { FileChange, Verdict } from "./guard.ts";
 import type { LinkResult } from "./links.ts";
 
@@ -34,6 +35,8 @@ export type ReportInput = {
   otherLinks: { file: string; links: LinkResult[] }[];
   /** PR head commit this report checked; the fixer task compares it with the PR's latest commit. */
   headSha?: string;
+  /** S2: whether the automerge job will merge this PR, and what blocks it. */
+  merge?: MergeDecision;
 };
 
 const cell = (text: string) => text.replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
@@ -199,6 +202,7 @@ export function renderReport(input: ReportInput): string {
       ? `**Guard:** \`weekly-auto\` · ${verdict.reasons.join(" ")}`
       : `**Guard:** \`manual\` (needs a human review and merge)`,
     ...(verdict.label === "manual" ? verdict.reasons.map((reason) => `- ${reason}`) : []),
+    ...(input.merge && verdict.label === "weekly-auto" ? ["", mergeLine(input.merge)] : []),
     "",
     `<details><summary>Changed files (${input.changes.length})</summary>`,
     "",

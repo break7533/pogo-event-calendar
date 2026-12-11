@@ -8,6 +8,7 @@
 //   --label <file>                     guard verdict: weekly-auto | manual
 //   --skip-links                       do not fetch source URLs
 // Env PR_BODY: the PR description, for the research log check (data only, never run).
+// Env HEAD_REF: the PR's head branch; DECISION_FILE: where to write the auto-merge decision (S2).
 // Exit code 1 when a source link is broken (404/410). Validation failures are reported by the
 // Checks job and do not change this exit code.
 import { execFileSync } from "node:child_process";
@@ -17,6 +18,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { guardVerdict, parseNameStatus } from "../src/ci/guard.ts";
 import { checkLinks, type LinkResult } from "../src/ci/links.ts";
+import { decideMerge, hasReviewLine } from "../src/ci/automerge.ts";
 import { renderReport, type WeekSection } from "../src/ci/report.ts";
 import { researchLogIssues } from "../src/ci/research-log.ts";
 import { SeasonSchema, WeekSchema, type Week } from "../src/content/schema/index.ts";
@@ -114,7 +116,22 @@ for (const change of changedContent) {
 }
 const otherIssues = issues.filter((issue) => otherFiles.includes(issue.file));
 
-const report = renderReport({ verdict, changes, weeks, otherIssues, otherLinks, headSha: values["head-sha"] as string });
+// S2: merge only a single, clean, reviewed week (src/ci/automerge.ts).
+const onlyWeek = weeks.length === 1 ? weeks[0] : undefined;
+const merge = decideMerge({
+  verdict,
+  branch: process.env.HEAD_REF ?? "",
+  errors: onlyWeek ? onlyWeek.issues.filter((issue) => issue.level === "error").length : 1,
+  researchLogWarnings: onlyWeek ? onlyWeek.issues.filter((issue) => issue.rule === "research-log").length : 0,
+  brokenLinks: onlyWeek?.links ? onlyWeek.links.filter((link) => link.outcome === "broken").length : null,
+  reviewed: onlyWeek ? hasReviewLine(headWeeks.find((file) => file.file === onlyWeek.file)?.data) : false,
+});
+if (process.env.DECISION_FILE) {
+  const weekId = onlyWeek ? path.basename(onlyWeek.file, ".json") : "";
+  await writeFile(process.env.DECISION_FILE, `${JSON.stringify({ ...merge, weekId })}\n`);
+}
+
+const report = renderReport({ verdict, changes, weeks, otherIssues, otherLinks, headSha: values["head-sha"] as string, merge });
 await writeFile(values.out as string, report);
 await writeFile(values.label as string, `${verdict.label}\n`);
 if (values.comment && changedContent.length > 0) await writeFile(values.comment, report);

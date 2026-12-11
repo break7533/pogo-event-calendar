@@ -90,3 +90,15 @@ describe("season state (S3)", () => {
   });
 });
 
+describe("auto-merge line (S2)", () => {
+  it("shows the decision under the guard for weekly-auto PRs only", async () => {
+    const { decideMerge } = await import("./automerge.ts");
+    const verdict = { label: "weekly-auto" as const, reasons: ["Adds one new week file."] };
+    const merge = decideMerge({ verdict, branch: "week/2026-12-13-1000", errors: 0, researchLogWarnings: 0, brokenLinks: 0, reviewed: false });
+    const text = renderReport({ verdict, changes: [], weeks: [], otherIssues: [], otherLinks: [], merge });
+    expect(text).toContain("**Auto-merge:** no; waiting for or blocked by: review line from the weekly fix task.");
+    const manual = renderReport({ verdict: { label: "manual", reasons: ["x"] }, changes: [], weeks: [], otherIssues: [], otherLinks: [], merge });
+    expect(manual).not.toContain("Auto-merge");
+  });
+});
+
