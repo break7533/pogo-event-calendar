@@ -37,7 +37,7 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 
 - Design tokens are CSS custom properties in `src/theme/tokens.css` (neutral, season fallback, status, type, space, layout, shape); `src/theme/tokens.test.ts` checks every text pair reaches 4.5:1. Components use CSS Modules and tokens only, no raw colors.
 - Every route renders inside `SiteLayout` (skip link, header + primary nav, main, footer disclaimer), including the error boundary.
-- Browser tests in `tests/e2e/*.spec.ts` run at 360/768/1280: one shell per page, no horizontal scroll, axe 0 serious/critical, keyboard order and focus ring. New pages get added to them.
+- Browser tests in `tests/e2e/*.spec.ts` run at 360/768/1280: one shell per page, no horizontal scroll, axe 0 serious/critical, keyboard order and focus ring. New pages get added to them. `routes.spec.ts` lists the content routes itself (`tests/e2e/content.ts`): a new static route goes into `ROUTES` there and into `tests/prerender.test.ts`.
 
 ## Code layout
 
