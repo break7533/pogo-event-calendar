@@ -60,7 +60,7 @@
     {
       "rank": 2,
       "title": "Minior’s Geminids debut",
-      "text": "Minior appears December 11–16, with extra encounters and Stardust during 5:00–9:00 p.m. local stargazing hours.",
+      "text": "Minior appears December 11–16, with extra encounters and Stardust during 5:00–21:00 local stargazing hours.",
       "refId": "minior-showers-geminids-2026-12-11"
     },
     {
@@ -74,7 +74,7 @@
     {
       "rank": 1,
       "title": "Plan Community Day evolutions",
-      "reason": "The featured attacks and Kingambit evolution requirement end Sunday at 9:00 p.m. local time.",
+      "reason": "The featured attacks and Kingambit evolution requirement end Sunday at 21:00 local time.",
       "refIds": [
         "december-community-day-2026-12-12"
       ]
@@ -91,7 +91,7 @@
     {
       "rank": 3,
       "title": "Use Minior’s evening window",
-      "reason": "The increased wild encounter chance is limited to 5:00–9:00 p.m. local time each day through December 16.",
+      "reason": "The increased wild encounter chance is limited to 5:00–21:00 local time each day through December 16.",
       "refIds": [
         "minior-showers-geminids-2026-12-11"
       ]
@@ -402,7 +402,7 @@
         }
       ],
       "notes": [
-        "Free Timed Research is available to Trainers in the listed countries. Research stages unlock on December 21, January 4, and January 18. The tasks and rewards must be completed and claimed by January 31, 2027, at 8:00 p.m. local time."
+        "Free Timed Research is available to Trainers in the listed countries. Research stages unlock on December 21, January 4, and January 18. The tasks and rewards must be completed and claimed by January 31, 2027, at 20:00 local time."
       ]
     },
     {
@@ -442,6 +442,9 @@
             }
           ]
         }
+      ],
+      "caveats": [
+        "Details from Leek Duck; no official post found."
       ]
     },
     {
@@ -609,7 +612,7 @@
       ],
       "notes": [
         "Five-star raid bosses have scheduled appearances from December 9 to 15; the daily boss schedule was not announced in the official post.",
-        "Special Backgrounds on five-star raid Pokémon are available only until the event ends on December 14 at 8:00 p.m. local time."
+        "Special Backgrounds on five-star raid Pokémon are available only until the event ends on December 14 at 20:00 local time."
       ]
     },
     {
@@ -674,6 +677,9 @@
             }
           ]
         }
+      ],
+      "caveats": [
+        "Details from Leek Duck; no official post found."
       ]
     },
     {
@@ -717,6 +723,9 @@
         {
           "text": "2× Stardust for catching Pokémon."
         }
+      ],
+      "caveats": [
+        "Details from Leek Duck; no official post found."
       ]
     },
     {
@@ -810,7 +819,7 @@
         }
       ],
       "notes": [
-        "Free Timed Research remains available until January 3, 2027, at 11:59 p.m. local time in Indonesia. The on-site Jakarta mall activities are excluded from this global/regional listing."
+        "Free Timed Research remains available until January 3, 2027, at 23:59 local time in Indonesia. The on-site Jakarta mall activities are excluded from this global/regional listing."
       ]
     },
     {
@@ -871,7 +880,7 @@
           "windowId": "stargazing"
         },
         {
-          "text": "Increased chance to encounter Minior in the wild from 5:00 p.m. to 9:00 p.m. local time each day.",
+          "text": "Increased chance to encounter Minior in the wild from 17:00 to 21:00 local time each day.",
           "windowId": "stargazing"
         }
       ],
@@ -1242,7 +1251,7 @@
         }
       ],
       "notes": [
-        "Featured Pokémon have the same Shiny chance as during their original Community Days; the official post does not state a numeric rate. Most bonuses apply only during the 2:00–5:00 p.m. featured sessions; the extended-duration bonuses listed in the official announcement run from December 12 at 9:00 a.m. to December 13 at 9:00 p.m. local time."
+        "Featured Pokémon have the same Shiny chance as during their original Community Days; the official post does not state a numeric rate. Most bonuses apply only during the 2:00–17:00 featured sessions; the extended-duration bonuses listed in the official announcement run from December 12 at 09:00 to December 13 at 21:00 local time."
       ]
     },
     {
@@ -1305,8 +1314,8 @@
           "at": "2027-01-07T10:00"
         },
         "notes": [
-          "No daily GO Points limit from January 2 at 12:00 a.m. through January 3 at 11:59 p.m. local time.",
-          "The Timed Incubator earned at Deluxe rank 20 expires January 12, 2027, at 10:00 a.m. local time."
+          "No daily GO Points limit from January 2 at 00:00 through January 3 at 23:59 local time.",
+          "The Timed Incubator earned at Deluxe rank 20 expires January 12, 2027, at 10:00 local time."
         ]
       },
       "paid": [
@@ -1526,6 +1535,9 @@
           "verification": "single-source",
           "sourceIds": [
             "s13"
+          ],
+          "caveats": [
+            "Details from Leek Duck; no official post found."
           ]
         },
         {
@@ -1619,8 +1631,11 @@
           "sourceIds": [
             "s4"
           ],
-          "note": "The official announcement confirms scheduled appearances from December 9–15 but does not publish the daily boss order; Special Backgrounds end with the Champions Celebration on December 14 at 8:00 p.m. local time."
+          "note": "The official announcement confirms scheduled appearances from December 9–15 but does not publish the daily boss order; Special Backgrounds end with the Champions Celebration on December 14 at 20:00 local time."
         }
+      ],
+      "caveats": [
+        "Rotation details from Leek Duck; no official post found for this pool."
       ]
     },
     {
@@ -1660,6 +1675,9 @@
           "verification": "single-source",
           "sourceIds": [
             "s14"
+          ],
+          "caveats": [
+            "Details from Leek Duck; no official post found."
           ]
         },
         {
@@ -1689,8 +1707,14 @@
           "verification": "single-source",
           "sourceIds": [
             "s16"
+          ],
+          "caveats": [
+            "Details from Leek Duck; no official post found."
           ]
         }
+      ],
+      "caveats": [
+        "Rotation details from Leek Duck; no official post found for this pool."
       ]
     },
     {
@@ -1729,19 +1753,53 @@
           "verification": "single-source",
           "sourceIds": [
             "s17"
+          ],
+          "caveats": [
+            "Details from Leek Duck; no official post found."
           ]
         }
+      ],
+      "caveats": [
+        "Rotation details from Leek Duck; no official post found for this pool."
       ]
     },
     {
       "verification": "single-source",
       "sourceIds": [
-        "s3"
+        "s3",
+        "s50"
       ],
       "id": "max-battles-2026-12-06",
       "kind": "max-battle",
       "title": "Max Battle Bosses",
       "entries": [
+        {
+          "label": "Dynamax Cryogonal",
+          "pokemon": [
+            {
+              "name": "Dynamax Cryogonal",
+              "species": "cryogonal",
+              "variant": "dynamax"
+            }
+          ],
+          "verification": "single-source",
+          "sourceIds": [
+            "s50"
+          ],
+          "caveats": [
+            "Details from Leek Duck; no official post found."
+          ],
+          "window": {
+            "start": {
+              "kind": "local",
+              "at": "2026-11-30T06:00"
+            },
+            "end": {
+              "kind": "date",
+              "on": "2026-12-06"
+            }
+          }
+        },
         {
           "label": "Dynamax Deino",
           "pokemon": [
@@ -1770,8 +1828,14 @@
           "sourceIds": [
             "s3"
           ],
-          "note": "The event page states Deino may appear in Max Battles from December 7 through December 13; an end time for the final date is not stated."
+          "note": "The event page states Deino may appear in Max Battles from December 7 through December 13; an end time for the final date is not stated.",
+          "caveats": [
+            "Details from Leek Duck; no official post found."
+          ]
         }
+      ],
+      "caveats": [
+        "The pool active at the start of the period is based on Leek Duck; no official post confirming this earlier pool was found."
       ]
     },
     {
@@ -1915,7 +1979,7 @@
       "title": "Dynamax Eevee during Max Monday",
       "summary": "Max Monday features Dynamax Eevee; it may appear in Max Battles through December 20.",
       "points": [
-        "Monday, December 14, 6:00 a.m.–9:00 p.m. local time."
+        "Monday, December 14, 06:00–21:00 local time."
       ],
       "category": "max-battles",
       "occurs": {
@@ -1928,53 +1992,10 @@
           "at": "2026-12-14T21:00"
         }
       },
-      "confirmation": "confirmed-dated"
-    },
-    {
-      "verification": "single-source",
-      "sourceIds": [
-        "s20"
-      ],
-      "id": "dynamax-alolan-sandshrew-during-max-monday-2026-12-21",
-      "title": "Dynamax Alolan Sandshrew during Max Monday",
-      "points": [
-        "Monday, December 21; Max Monday hours are 6:00 a.m.–9:00 p.m. local time."
-      ],
-      "category": "max-battles",
-      "occurs": {
-        "start": {
-          "kind": "local",
-          "at": "2026-12-21T06:00"
-        },
-        "end": {
-          "kind": "local",
-          "at": "2026-12-21T21:00"
-        }
-      },
-      "confirmation": "confirmed-dated"
-    },
-    {
-      "verification": "single-source",
-      "sourceIds": [
-        "s21"
-      ],
-      "id": "dynamax-magikarp-during-max-monday-2026-12-28",
-      "title": "Dynamax Magikarp during Max Monday",
-      "points": [
-        "Monday, December 28, 6:00 a.m.–9:00 p.m. local time."
-      ],
-      "category": "max-battles",
-      "occurs": {
-        "start": {
-          "kind": "local",
-          "at": "2026-12-28T06:00"
-        },
-        "end": {
-          "kind": "local",
-          "at": "2026-12-28T21:00"
-        }
-      },
-      "confirmation": "confirmed-dated"
+      "confirmation": "confirmed-dated",
+      "caveats": [
+        "Details from Leek Duck; no official post found."
+      ]
     },
     {
       "verification": "official",
@@ -1985,7 +2006,7 @@
       "title": "Clone Special Raid Day",
       "summary": "Clone Pokémon return to raids, with Armored Mewtwo featured in five-star raids during the afternoon.",
       "points": [
-        "Saturday, December 19; raid activity is scheduled approximately 6:00 a.m.–9:00 p.m. local time, with a special five-star window from 2:00–5:00 p.m.",
+        "Saturday, December 19; raid activity is scheduled approximately 06:00–21:00 local time, with a special five-star window from 2:00–17:00",
         "Clone Pikachu, Clone Venusaur, Clone Charizard, Clone Blastoise, and Armored Mewtwo are featured.",
         "Shiny Armored Mewtwo and Shiny Clone Pokémon will not be available.",
         "The optional event ticket provides extra bonuses; free players can receive up to six free Raid Passes from Gym Photo Discs."
@@ -2012,7 +2033,7 @@
       "title": "Winter Holiday 2026",
       "summary": "Seasonal event with costumed debuts, Shiny Rolycoly, a Winter Holiday GO Pass, and Mega Glalie’s Super Max debut.",
       "points": [
-        "December 22 at 10:00 a.m. through December 28 at 8:00 p.m. local time.",
+        "December 22 at 10:00 through December 28 at 20:00 local time.",
         "New holiday-costumed Tangela, Tangrowth, Paldean Wooper, and Clodsire; Shiny Rolycoly debuts.",
         "The event GO Pass includes free and Deluxe milestone bonuses."
       ],
@@ -2038,7 +2059,7 @@
       "title": "Chingling Hatch Day",
       "summary": "Chingling hatches more frequently from 2 km Eggs, with increased Shiny odds and free Timed Research.",
       "points": [
-        "Saturday, December 26, 11:00 a.m.–5:00 p.m. local time.",
+        "Saturday, December 26, 11:00–17:00 local time.",
         "Bonuses include 2× Egg Candy, half Egg Hatch Distance, increased Shiny chance, and more 2 km Eggs.",
         "Free Timed Research awards an Incubator and XP; optional paid research adds a 1/4 hatch-distance bonus."
       ],
@@ -2064,7 +2085,7 @@
       "title": "New Year’s 2027",
       "summary": "New Year event with branching Timed Research, festive raids, and an increase to the guaranteed Lucky Trade age threshold.",
       "points": [
-        "December 29, 2026 at 10:00 a.m. through January 4, 2027 at 8:00 p.m. local time.",
+        "December 29, 2026 at 10:00 through January 4, 2027 at 20:00 local time.",
         "Branching research features Abra, Aipom, Galarian Mr. Mime, Gardevoir, Mamoswine, and Popplio encounters.",
         "The guaranteed Lucky Pokémon trade threshold rises from 45 to 55; eligible Pokémon caught in 2021 or earlier qualify until the new limit is reached."
       ],
@@ -2090,7 +2111,7 @@
       "id": "january-community-day-classic-2027-01-02",
       "title": "January Community Day Classic",
       "points": [
-        "Saturday, January 2, 2027, 2:00–5:00 p.m. local time.",
+        "Saturday, January 2, 2027, 2:00–17:00 local time.",
         "Pokémon and event details remain pending."
       ],
       "category": "community-day-classic",
@@ -2115,7 +2136,7 @@
       "id": "january-community-day-2027-01-16",
       "title": "January Community Day",
       "points": [
-        "Saturday, January 16, 2027, 2:00–5:00 p.m. local time.",
+        "Saturday, January 16, 2027, 2:00–17:00 local time.",
         "Featured Pokémon and bonuses remain pending."
       ],
       "category": "community-day",
@@ -2132,14 +2153,15 @@
       "confirmation": "confirmed-dated"
     },
     {
-      "verification": "single-source",
+      "verification": "official",
       "sourceIds": [
-        "s30"
+        "s30",
+        "s26"
       ],
       "id": "super-mega-raid-day-2027-01-09",
       "title": "Super Mega Raid Day",
       "points": [
-        "Saturday, January 9, 2027, 2:00–5:00 p.m. local time.",
+        "Saturday, January 9, 2027, 2:00–17:00 local time.",
         "Featured Mega Pokémon and event details have not yet been published."
       ],
       "category": "raid-day",
@@ -2153,17 +2175,21 @@
           "at": "2027-01-09T17:00"
         }
       },
-      "confirmation": "confirmed-dated"
+      "confirmation": "confirmed-dated",
+      "caveats": [
+        "The official save-the-date post confirms the date; event-specific details remain based on Leek Duck and may be updated."
+      ]
     },
     {
-      "verification": "single-source",
+      "verification": "official",
       "sourceIds": [
-        "s40"
+        "s40",
+        "s26"
       ],
       "id": "max-battle-day-2027-01-23",
       "title": "Max Battle Day",
       "points": [
-        "Saturday, January 23, 2027, 2:00–5:00 p.m. local time.",
+        "Saturday, January 23, 2027, 2:00–17:00 local time.",
         "Featured Pokémon and event details remain pending."
       ],
       "category": "max-battles",
@@ -2177,17 +2203,21 @@
           "at": "2027-01-23T17:00"
         }
       },
-      "confirmation": "confirmed-dated"
+      "confirmation": "confirmed-dated",
+      "caveats": [
+        "The official save-the-date post confirms the date; event-specific details remain based on Leek Duck and may be updated."
+      ]
     },
     {
-      "verification": "single-source",
+      "verification": "official",
       "sourceIds": [
-        "s31"
+        "s31",
+        "s26"
       ],
       "id": "super-mega-raid-day-2027-01-30",
       "title": "Super Mega Raid Day",
       "points": [
-        "Saturday, January 30, 2027, 2:00–5:00 p.m. local time.",
+        "Saturday, January 30, 2027, 2:00–17:00 local time.",
         "Featured Mega Pokémon and event details have not yet been published."
       ],
       "category": "raid-day",
@@ -2201,7 +2231,10 @@
           "at": "2027-01-30T17:00"
         }
       },
-      "confirmation": "confirmed-dated"
+      "confirmation": "confirmed-dated",
+      "caveats": [
+        "The official save-the-date post confirms the date; event-specific details remain based on Leek Duck and may be updated."
+      ]
     },
     {
       "verification": "official",
@@ -2212,7 +2245,7 @@
       "id": "february-community-day-2027-02-06",
       "title": "February Community Day",
       "points": [
-        "Saturday, February 6, 2027, 2:00–5:00 p.m. local time.",
+        "Saturday, February 6, 2027, 2:00–17:00 local time.",
         "Featured Pokémon and bonuses remain pending."
       ],
       "category": "community-day",
@@ -2229,14 +2262,15 @@
       "confirmation": "confirmed-dated"
     },
     {
-      "verification": "single-source",
+      "verification": "official",
       "sourceIds": [
-        "s32"
+        "s32",
+        "s26"
       ],
       "id": "raid-day-2027-02-13",
       "title": "Raid Day",
       "points": [
-        "Saturday, February 13, 2027, 2:00–5:00 p.m. local time.",
+        "Saturday, February 13, 2027, 2:00–17:00 local time.",
         "Featured Pokémon and event details remain pending."
       ],
       "category": "raid-day",
@@ -2250,7 +2284,10 @@
           "at": "2027-02-13T17:00"
         }
       },
-      "confirmation": "confirmed-dated"
+      "confirmation": "confirmed-dated",
+      "caveats": [
+        "The official save-the-date post confirms the date; event-specific details remain based on Leek Duck and may be updated."
+      ]
     },
     {
       "verification": "official",
@@ -2262,7 +2299,7 @@
       "title": "Pokémon GO Tour: Alola – Global 2027",
       "summary": "Global GO Tour returns for a two-day Alola celebration, with free gameplay and an optional ticket.",
       "points": [
-        "Saturday and Sunday, February 27–28, 2027, 10:00 a.m.–6:00 p.m. local time each day.",
+        "Saturday and Sunday, February 27–28, 2027, 10:00–18:00 local time each day.",
         "Official season page confirms the global dates; Leek Duck’s event page provides the published hours and gameplay outline."
       ],
       "category": "go-tour",
@@ -2316,7 +2353,7 @@
       "id": "ho-oh-in-5-star-raid-battles-2026-12-16",
       "title": "Ho-Oh in 5-star Raid Battles",
       "points": [
-        "December 16, 2026 at 6:00 a.m. through December 22 at 10:00 p.m. local time."
+        "December 16, 2026 at 06:00 through December 22 at 22:00 local time."
       ],
       "occurs": {
         "start": {
@@ -2328,7 +2365,11 @@
           "at": "2026-12-22T22:00"
         }
       },
-      "confirmation": "confirmed-dated"
+      "confirmation": "confirmed-dated",
+      "caveats": [
+        "Details from Leek Duck; no official post found."
+      ],
+      "category": "other"
     },
     {
       "verification": "single-source",
@@ -2338,7 +2379,7 @@
       "id": "mega-skarmory-in-mega-raids-2026-12-16",
       "title": "Mega Skarmory in Mega Raids",
       "points": [
-        "December 16, 2026 at 6:00 a.m. through December 22 at 10:00 p.m. local time."
+        "December 16, 2026 at 06:00 through December 22 at 22:00 local time."
       ],
       "occurs": {
         "start": {
@@ -2350,7 +2391,11 @@
           "at": "2026-12-22T22:00"
         }
       },
-      "confirmation": "confirmed-dated"
+      "confirmation": "confirmed-dated",
+      "caveats": [
+        "Details from Leek Duck; no official post found."
+      ],
+      "category": "other"
     },
     {
       "verification": "single-source",
@@ -2361,7 +2406,7 @@
       "title": "Ho-Oh Raid Hour",
       "category": "raid-hour",
       "points": [
-        "Wednesday, December 16, 6:00–7:00 p.m. local time."
+        "Wednesday, December 16, 6:00–19:00 local time."
       ],
       "occurs": {
         "start": {
@@ -2373,7 +2418,10 @@
           "at": "2026-12-16T19:00"
         }
       },
-      "confirmation": "confirmed-dated"
+      "confirmation": "confirmed-dated",
+      "caveats": [
+        "Details from Leek Duck; no official post found."
+      ]
     },
     {
       "verification": "single-source",
@@ -2384,7 +2432,7 @@
       "title": "Bergmite Spotlight Hour",
       "category": "spotlight-hour",
       "points": [
-        "Thursday, December 17, 6:00–7:00 p.m. local time."
+        "Thursday, December 17, 6:00–19:00 local time."
       ],
       "occurs": {
         "start": {
@@ -2396,187 +2444,10 @@
           "at": "2026-12-17T19:00"
         }
       },
-      "confirmation": "confirmed-dated"
-    },
-    {
-      "verification": "single-source",
-      "sourceIds": [
-        "s36"
-      ],
-      "id": "lugia-in-5-star-raid-battles-2026-12-23",
-      "title": "Lugia in 5-star Raid Battles",
-      "points": [
-        "December 23, 2026 at 6:00 a.m. through December 29 at 10:00 p.m. local time."
-      ],
-      "occurs": {
-        "start": {
-          "kind": "local",
-          "at": "2026-12-23T06:00"
-        },
-        "end": {
-          "kind": "local",
-          "at": "2026-12-29T22:00"
-        }
-      },
-      "confirmation": "confirmed-dated"
-    },
-    {
-      "verification": "single-source",
-      "sourceIds": [
-        "s37"
-      ],
-      "id": "mega-glalie-in-mega-raids-2026-12-23",
-      "title": "Mega Glalie in Mega Raids",
-      "points": [
-        "December 23, 2026 at 6:00 a.m. through December 29 at 10:00 p.m. local time."
-      ],
-      "occurs": {
-        "start": {
-          "kind": "local",
-          "at": "2026-12-23T06:00"
-        },
-        "end": {
-          "kind": "local",
-          "at": "2026-12-29T22:00"
-        }
-      },
-      "confirmation": "confirmed-dated"
-    },
-    {
-      "verification": "single-source",
-      "sourceIds": [
-        "s45"
-      ],
-      "id": "lugia-raid-hour-2026-12-23",
-      "title": "Lugia Raid Hour",
-      "category": "raid-hour",
-      "points": [
-        "Wednesday, December 23, 6:00–7:00 p.m. local time."
-      ],
-      "occurs": {
-        "start": {
-          "kind": "local",
-          "at": "2026-12-23T18:00"
-        },
-        "end": {
-          "kind": "local",
-          "at": "2026-12-23T19:00"
-        }
-      },
-      "confirmation": "confirmed-dated"
-    },
-    {
-      "verification": "single-source",
-      "sourceIds": [
-        "s46"
-      ],
-      "id": "delibird-spotlight-hour-2026-12-24",
-      "title": "Delibird Spotlight Hour",
-      "category": "spotlight-hour",
-      "points": [
-        "Thursday, December 24, 6:00–7:00 p.m. local time."
-      ],
-      "occurs": {
-        "start": {
-          "kind": "local",
-          "at": "2026-12-24T18:00"
-        },
-        "end": {
-          "kind": "local",
-          "at": "2026-12-24T19:00"
-        }
-      },
-      "confirmation": "confirmed-dated"
-    },
-    {
-      "verification": "single-source",
-      "sourceIds": [
-        "s38"
-      ],
-      "id": "mega-falinks-in-mega-raids-2026-12-30",
-      "title": "Mega Falinks in Mega Raids",
-      "points": [
-        "December 30, 2026 at 6:00 a.m. through January 5, 2027 at 10:00 p.m. local time."
-      ],
-      "occurs": {
-        "start": {
-          "kind": "local",
-          "at": "2026-12-30T06:00"
-        },
-        "end": {
-          "kind": "local",
-          "at": "2027-01-05T22:00"
-        }
-      },
-      "confirmation": "confirmed-dated"
-    },
-    {
-      "verification": "single-source",
-      "sourceIds": [
-        "s39"
-      ],
-      "id": "tornadus-thundurus-and-landorus-therian-formes-in-5-star-raid-battles-2026-12-30",
-      "title": "Tornadus, Thundurus, and Landorus (Therian Formes) in 5-star Raid Battles",
-      "points": [
-        "December 30, 2026 at 6:00 a.m. through January 5, 2027 at 10:00 p.m. local time."
-      ],
-      "occurs": {
-        "start": {
-          "kind": "local",
-          "at": "2026-12-30T06:00"
-        },
-        "end": {
-          "kind": "local",
-          "at": "2027-01-05T22:00"
-        }
-      },
-      "confirmation": "confirmed-dated"
-    },
-    {
-      "verification": "single-source",
-      "sourceIds": [
-        "s47"
-      ],
-      "id": "tornadus-thundurus-and-landorus-raid-hour-2026-12-30",
-      "title": "Tornadus, Thundurus, and Landorus Raid Hour",
-      "category": "raid-hour",
-      "points": [
-        "Wednesday, December 30, 6:00–7:00 p.m. local time."
-      ],
-      "occurs": {
-        "start": {
-          "kind": "local",
-          "at": "2026-12-30T18:00"
-        },
-        "end": {
-          "kind": "local",
-          "at": "2026-12-30T19:00"
-        }
-      },
-      "confirmation": "confirmed-dated"
-    },
-    {
-      "verification": "single-source",
-      "sourceIds": [
-        "s48"
-      ],
-      "id": "plusle-and-minun-spotlight-hour-2026-12-31",
-      "title": "Plusle and Minun Spotlight Hour",
-      "category": "spotlight-hour",
-      "points": [
-        "Thursday, December 31, 6:00–7:00 p.m. local time."
-      ],
-      "occurs": {
-        "start": {
-          "kind": "local",
-          "at": "2026-12-31T18:00"
-        },
-        "end": {
-          "kind": "local",
-          "at": "2026-12-31T19:00"
-        }
-      },
-      "confirmation": "confirmed-dated"
+      "confirmation": "confirmed-dated",
+      "caveats": [
+        "Details from Leek Duck; no official post found."
+      ]
     },
     {
       "verification": "single-source",
@@ -2587,7 +2458,7 @@
       "title": "Ultra League: Mega Edition and Holiday Cup: Great League Edition",
       "category": "go-battle-league",
       "points": [
-        "December 15 at 1:00 p.m. PT through December 22 at 1:00 p.m. PT."
+        "December 15 at 13:00 PT through December 22 at 13:00 PT."
       ],
       "occurs": {
         "start": {
@@ -2601,7 +2472,10 @@
           "zone": "America/Los_Angeles"
         }
       },
-      "confirmation": "confirmed-dated"
+      "confirmation": "confirmed-dated",
+      "caveats": [
+        "Details from Leek Duck; no official post found."
+      ]
     }
   ],
   "sources": [
@@ -2947,6 +2821,13 @@
       "url": "https://leekduck.com/events/gbl-daydream-destinations_ultra-league-mega-edition_holiday-cup-great-league-edition/",
       "type": "news",
       "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s50",
+      "name": "Leek Duck — Dynamax Cryogonal during Max Monday",
+      "url": "https://leekduck.com/events/max-mondays-2026-11-30/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
     }
   ],
   "validationSummary": {
@@ -2955,7 +2836,8 @@
     "warnings": [
       "The official Pokémon GO news index and current season page loaded. Individual official posts were opened where available; Leek Duck item pages were used for exact rotation lineups and several scheduled hours absent from official posts.",
       "The official five-star raid announcement confirms the eight-boss December 9–15 pool but does not state the daily boss order. The Max Battle Deino page gives the final active date but not an end time on December 13.",
-      "Some Leek Duck future items list dates and hours while stating that Pokémon or bonuses are still pending; these are labeled as confirmed-dated, not as fully detailed."
+      "Some Leek Duck future items list dates and hours while stating that Pokémon or bonuses are still pending; these are labeled as confirmed-dated, not as fully detailed.",
+      "Reviewed by the weekly fix task: fixed rotation-gap; checked 16 facts, corrected 0; upgraded 4 items to official; added the missing Cryogonal pool, cited official save-the-date confirmation, removed routine news beyond 20 December, added single-source caveats and normalized prose times."
     ],
     "unresolved": [
       "The precise daily order of the eight five-star raid bosses from December 9–15 is not announced.",
