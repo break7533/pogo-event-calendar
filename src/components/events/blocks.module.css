@@ -188,3 +188,22 @@
 .entryName {
   font-weight: 600;
 }
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+
+.liveNow {
+  color: var(--status-official);
+}
+
+.liveEnded {
+  color: var(--ink-muted);
+}
+
+.isNew {
+  color: var(--status-info);
+}

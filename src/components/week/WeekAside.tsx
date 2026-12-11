@@ -1,6 +1,8 @@
 import type { Deadline, Week } from "../../content/schema/index.ts";
 import { formatTimePoint, startEdge } from "../../lib/time/index.ts";
+import { deadlinePassed } from "../../content/live.ts";
 import { useViewerTimeZone } from "../common/useViewerTimeZone.ts";
+import { useLiveClock } from "../events/context.ts";
 import styles from "./WeekAside.module.css";
 
 const KIND_LABELS: Record<Deadline["kind"], string> = {
@@ -21,6 +23,7 @@ const sortKey = (deadline: Deadline) => startEdge(deadline.at, "Etc/UTC") ?? Num
  */
 export function WeekAside({ week }: { week: Week }) {
   const zone = useViewerTimeZone();
+  const clock = useLiveClock();
   const deadlines = [...week.deadlines].sort((a, b) => sortKey(a) - sortKey(b));
   const priorities = [...week.priorities].sort((a, b) => a.rank - b.rank);
   return (
@@ -33,8 +36,9 @@ export function WeekAside({ week }: { week: Week }) {
           <ul className={styles.deadlines}>
             {deadlines.map((deadline) => {
               const when = formatTimePoint(deadline.at, zone ? { zone } : {});
+              const passed = clock ? deadlinePassed(deadline.at, clock.zone, clock.now) : false;
               return (
-                <li key={deadline.id} className={styles.deadline}>
+                <li key={deadline.id} className={`${styles.deadline} ${passed ? styles.passed : ""}`}>
                   <span className={styles.top}>
                     <time
                       className={styles.when}
@@ -43,7 +47,7 @@ export function WeekAside({ week }: { week: Week }) {
                     >
                       {when.text}
                     </time>
-                    <span className={styles.kind}>{KIND_LABELS[deadline.kind]}</span>
+                    <span className={styles.kind}>{passed ? `Passed · ${KIND_LABELS[deadline.kind]}` : KIND_LABELS[deadline.kind]}</span>
                   </span>
                   <span className={styles.label}>{deadline.label}</span>
                 </li>

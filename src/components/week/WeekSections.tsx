@@ -1,12 +1,15 @@
 import { Info } from "lucide-react";
 import type { ReactNode } from "react";
 import { entryName, simultaneousLabel, VERIFICATION_NOTICES } from "../../content/labels.ts";
+import { windowLiveStatus } from "../../content/live.ts";
 import type { Event, Rotation, Verification, Week } from "../../content/schema/index.ts";
 import { formatDate, startEdge } from "../../lib/time/index.ts";
 import { PokemonList } from "../common/PokemonName.tsx";
 import { TimeRange, TimeText } from "../common/TimeText.tsx";
 import { Caveats, SourceLinks, VerificationLabel } from "../events/Attestation.tsx";
+import { useLiveClock } from "../events/context.ts";
 import { EventFeature, EventSummary, itemAnchor, passAnchor } from "../events/EventCards.tsx";
+import { LiveLabel } from "../events/Live.tsx";
 import { NoteList, PaidList } from "../events/EventParts.tsx";
 import blocks from "../events/blocks.module.css";
 import { NewsItemBlock } from "../news/NewsItemBlock.tsx";
@@ -78,6 +81,7 @@ export function WeekEvents({ week }: { week: Week }) {
 
 function RotationBlock({ rotation }: { rotation: Rotation }) {
   const titleId = `${itemAnchor(rotation.id)}-title`;
+  const clock = useLiveClock();
   return (
     <article id={itemAnchor(rotation.id)} className={blocks.summaryBlock} aria-labelledby={titleId}>
       <p className={blocks.meta}>
@@ -104,7 +108,10 @@ function RotationBlock({ rotation }: { rotation: Rotation }) {
                 </>
               )}
               {entry.pokemon?.length && entry.leagues?.length ? <span>{entry.leagues.join(", ")}</span> : null}
-              <TimeRange window={entry.window} className={blocks.when} />
+              <span>
+                <TimeRange window={entry.window} className={blocks.when} />{" "}
+                <LiveLabel status={clock ? windowLiveStatus(entry.window, clock.zone, clock.now) : null} />
+              </span>
               {entry.note ? <span>{entry.note}</span> : null}
               {together ? <span className={blocks.muted}>{together}</span> : null}
               {entry.verification && entry.verification !== rotation.verification ? (

@@ -34,7 +34,7 @@ describe("WeekPage", () => {
     render(<WeekPage week={real} />);
     const glance = screen.getByRole("region", { name: "At a glance" });
     const days = within(glance).getAllByRole("heading", { level: 3 });
-    expect(days.map((day) => day.textContent)).toEqual([
+    expect(days.map((day) => day.querySelector("time")?.textContent)).toEqual([
       "Sun 6 Dec",
       "Mon 7 Dec",
       "Tue 8 Dec",

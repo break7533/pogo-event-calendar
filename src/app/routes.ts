@@ -5,4 +5,5 @@ export default [
   route("events", "routes/events.tsx"),
   route("news", "routes/news.tsx"),
   route("season", "routes/season.tsx"),
+  route("weeks/:weekId", "routes/week.tsx"),
 ] satisfies RouteConfig;

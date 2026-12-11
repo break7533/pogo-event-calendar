@@ -5,6 +5,7 @@ import { PokemonList } from "../common/PokemonName.tsx";
 import { TimeRange, TimeText } from "../common/TimeText.tsx";
 import { Caveats, SourceLinks, VerificationLabel } from "../events/Attestation.tsx";
 import { itemAnchor } from "../events/EventCards.tsx";
+import { NewLabel } from "../events/Live.tsx";
 import blocks from "../events/blocks.module.css";
 
 /** One announced item that starts after the period (spec §6 News): when, what, parts, Pokémon. */
@@ -16,6 +17,7 @@ export function NewsItemBlock({ item }: { item: NewsItem }) {
         {item.category ? <CategoryLabel category={item.category} /> : null}
         <span>{CONFIRMATION_LABELS[item.confirmation]}</span>
         <VerificationLabel verification={item.verification} />
+        <NewLabel id={item.id} />
       </p>
       <h3 id={titleId} className={blocks.summaryTitle}>
         {item.title}

@@ -28,6 +28,12 @@ import {
 
 export type TimelineRow = {
   key: string;
+  /** session (has an end), start or end of a multi-day event, or a new rotation pool. */
+  kind: "session" | "start" | "end" | "pool";
+  /** The row's moment as stored (a session's start, or the start/end itself), for live status. */
+  at: TimePoint;
+  /** A session's end. */
+  end?: TimePoint;
   /** "14:00–17:00", "10:00", "13:00 PST"; null when only the day is known. */
   time: string | null;
   /** `<time dateTime>` value of the start, when it has a time. */
@@ -119,19 +125,21 @@ export function buildTimeline(week: Week, zone?: string): TimelineDay[] {
         for (const session of sessions) {
           const start = civil(session.start, zone);
           const end = civil(session.end, zone);
-          if (start && end) add(start.date, { key: `${key}:${start.date}`, ...base, ...label, ...timeFields(start, end) });
+          if (start && end) {
+            add(start.date, { key: `${key}:${start.date}`, kind: "session", at: session.start, end: session.end, ...base, ...label, ...timeFields(start, end) });
+          }
         }
         return;
       }
       const start = civil(window.start, zone);
       const end = civil(window.end, zone);
       if (start && end && isSession(start, end)) {
-        add(start.date, { key, ...base, ...label, ...timeFields(start, end) });
+        add(start.date, { key, kind: "session", at: window.start, end: window.end, ...base, ...label, ...timeFields(start, end) });
         return;
       }
       const which = name ? `${name} ` : "";
-      if (start) add(start.date, { key: `${key}:start`, ...base, note: `${which}${name ? "start" : "starts"}`, ...timeFields(start) });
-      if (end) add(end.date, { key: `${key}:end`, ...base, note: `${which}${name ? "end" : "ends"}`, ...timeFields(end) });
+      if (start) add(start.date, { key: `${key}:start`, kind: "start", at: window.start, ...base, note: `${which}${name ? "start" : "starts"}`, ...timeFields(start) });
+      if (end) add(end.date, { key: `${key}:end`, kind: "end", at: window.end, ...base, note: `${which}${name ? "end" : "ends"}`, ...timeFields(end) });
     });
   }
 
@@ -139,7 +147,7 @@ export function buildTimeline(week: Week, zone?: string): TimelineDay[] {
     rotation.entries.forEach((entry, index) => {
       const start = civil(entry.window.start, zone);
       if (!start) return;
-      add(start.date, { key: `${rotation.id}:${index}`, title: poolName(rotation, entry), note: "new", tag: rotation.title, ...timeFields(start) });
+      add(start.date, { key: `${rotation.id}:${index}`, kind: "pool", at: entry.window.start, title: poolName(rotation, entry), note: "new", tag: rotation.title, ...timeFields(start) });
     });
   }
 

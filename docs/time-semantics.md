@@ -59,6 +59,7 @@ One fixed English format for every viewer: day-first, 24-hour. Built by hand rat
 - Local, date and month text never depends on the viewer, so it is safe in prerendered HTML.
 - Zoned times prerender in their own zone and switch to the viewer zone after mount; the source text stays available as `original` (tooltip).
 - Anything that needs "now" (status, "today", stale notice) runs on the client after mount.
+- Live labels (Today, Happening now, Ended, Passed) and the stale notice appear only on the latest published week; older week pages never show them (W4).
 
 ## Guards
 

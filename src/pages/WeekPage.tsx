@@ -16,10 +16,21 @@ import {
 } from "../components/week/WeekSections.tsx";
 import { WeekTimeline } from "../components/week/WeekTimeline.tsx";
 import type { Week } from "../content/schema/index.ts";
+import type { WeekRef } from "../content/weeks.ts";
 import styles from "./WeekPage.module.css";
 
-/** "/" (latest week) and later "/weeks/:id": the whole briefing (W2, W3). */
-export function WeekPage({ week }: { week: Week | null }) {
+type Props = {
+  week: Week | null;
+  previous?: WeekRef | null;
+  next?: WeekRef | null;
+  /** Only the latest week gets live labels and the stale notice. */
+  isLatest?: boolean;
+  /** Items new since the previous week. */
+  newIds?: readonly string[];
+};
+
+/** "/" (latest week) and "/weeks/:id": the whole briefing (W2–W4). */
+export function WeekPage({ week, previous = null, next = null, isLatest = true, newIds = [] }: Props) {
   if (!week) {
     return (
       <PageHeader
@@ -29,20 +40,25 @@ export function WeekPage({ week }: { week: Week | null }) {
       />
     );
   }
-  return <WeekContent week={week} />;
+  return <WeekContent week={week} previous={previous} next={next} isLatest={isLatest} newIds={newIds} />;
 }
 
-function WeekContent({ week }: { week: Week }) {
+function WeekContent({ week, previous, next, isLatest, newIds }: Required<Props> & { week: Week }) {
   const shared = sharedVerification(week);
   const items = useMemo(
-    () => ({ sources: new Map(week.sources.map((source) => [source.id, source])), showVerification: shared === null }),
-    [week.sources, shared],
+    () => ({
+      sources: new Map(week.sources.map((source) => [source.id, source])),
+      showVerification: shared === null,
+      live: isLatest,
+      newIds: new Set(newIds),
+    }),
+    [week.sources, shared, isLatest, newIds],
   );
   return (
     <ItemContext value={items}>
       <div className={styles.page}>
         <div className={styles.header}>
-          <WeekHeader week={week} />
+          <WeekHeader week={week} previous={previous} next={next} isLatest={isLatest} />
         </div>
         <div className={styles.highlights}>
           <Highlights highlights={week.highlights} />
