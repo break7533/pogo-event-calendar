@@ -1,0 +1,22 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--main);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.heading {
+  font-size: var(--text-xl);
+}
+
+.from {
+  font-size: var(--text-sm);
+}
+
+.empty {
+  color: var(--ink-muted);
+}
