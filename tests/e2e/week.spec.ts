@@ -46,6 +46,22 @@ test.describe("this week", () => {
     await expect(page.getByRole("region", { name: "Highlights" }).getByRole("listitem")).toHaveCount(3);
   });
 
+  test("featured cards and rotations come from the week file", async ({ page }) => {
+    await page.goto("");
+    const featured = page.getByRole("region", { name: "Featured" });
+    await expect(featured.getByRole("article")).toHaveCount(latestWeek?.featuredEventIds.length ?? 0);
+    const rotations = page.getByRole("region", { name: "Raids and battles" });
+    await expect(rotations.getByRole("heading", { level: 3 })).toHaveText(latestWeek?.rotations.map((rotation) => rotation.title) ?? []);
+  });
+
+  test("a closed section opens with the keyboard", async ({ page }) => {
+    await page.goto("");
+    const summary = page.getByRole("region", { name: "Featured" }).locator("summary").first();
+    await summary.focus();
+    await page.keyboard.press("Enter");
+    await expect(summary.locator("xpath=..")).toHaveAttribute("open", "");
+  });
+
   test("hydrates without errors in another time zone", async ({ browser }) => {
     const context = await browser.newContext({ timezoneId: "Asia/Tokyo" });
     const page = await context.newPage();

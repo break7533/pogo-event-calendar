@@ -3,7 +3,15 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-type WeekFile = { id: string; title: string; contentStatus: string; startsOn: string; endsOn: string };
+type WeekFile = {
+  id: string;
+  title: string;
+  contentStatus: string;
+  startsOn: string;
+  endsOn: string;
+  featuredEventIds: string[];
+  rotations: { title: string }[];
+};
 
 const dir = path.resolve("content/weeks");
 const weeks: WeekFile[] = readdirSync(dir, { withFileTypes: true })

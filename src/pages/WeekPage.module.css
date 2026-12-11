@@ -4,7 +4,7 @@
  */
 .page {
   display: grid;
-  grid-template-areas: "header" "highlights" "aside" "timeline";
+  grid-template-areas: "header" "highlights" "aside" "timeline" "rest";
   grid-template-columns: minmax(0, 1fr);
   row-gap: var(--space-6);
 }
@@ -26,14 +26,22 @@
   margin-top: var(--space-4);
 }
 
+.rest {
+  grid-area: rest;
+  display: grid;
+  gap: var(--section-gap);
+  min-width: 0;
+}
+
 @media (min-width: 960px) {
   .page {
     grid-template-areas:
       "header aside"
       "highlights aside"
-      "timeline aside";
+      "timeline aside"
+      "rest aside";
     grid-template-columns: minmax(0, var(--main)) var(--aside);
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: auto auto auto 1fr;
     column-gap: var(--gutter);
     justify-content: space-between;
   }

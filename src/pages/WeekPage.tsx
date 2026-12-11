@@ -1,12 +1,15 @@
+import { useMemo } from "react";
 import { PageHeader } from "../components/common/PageHeader.tsx";
+import { ItemContext } from "../components/events/context.ts";
 import { Highlights } from "../components/week/Highlights.tsx";
 import { WeekAside } from "../components/week/WeekAside.tsx";
 import { WeekHeader } from "../components/week/WeekHeader.tsx";
+import { sharedVerification, VerificationNotice, WeekEvents, WeekPasses, WeekRotations } from "../components/week/WeekSections.tsx";
 import { WeekTimeline } from "../components/week/WeekTimeline.tsx";
 import type { Week } from "../content/schema/index.ts";
 import styles from "./WeekPage.module.css";
 
-/** "/" (latest week) and later "/weeks/:id". Top half (W2); the rest of the week comes in W3. */
+/** "/" (latest week) and later "/weeks/:id". Top half (W2) and events (W3a); the rest in W3b. */
 export function WeekPage({ week }: { week: Week | null }) {
   if (!week) {
     return (
@@ -17,20 +20,37 @@ export function WeekPage({ week }: { week: Week | null }) {
       />
     );
   }
+  return <WeekContent week={week} />;
+}
+
+function WeekContent({ week }: { week: Week }) {
+  const shared = sharedVerification(week);
+  const items = useMemo(
+    () => ({ sources: new Map(week.sources.map((source) => [source.id, source])), showVerification: shared === null }),
+    [week.sources, shared],
+  );
   return (
-    <div className={styles.page}>
-      <div className={styles.header}>
-        <WeekHeader week={week} />
+    <ItemContext value={items}>
+      <div className={styles.page}>
+        <div className={styles.header}>
+          <WeekHeader week={week} />
+        </div>
+        <div className={styles.highlights}>
+          <Highlights highlights={week.highlights} />
+        </div>
+        <div className={styles.aside}>
+          <WeekAside week={week} />
+        </div>
+        <div className={styles.timeline}>
+          <WeekTimeline week={week} />
+        </div>
+        <div className={styles.rest}>
+          {shared ? <VerificationNotice level={shared} /> : null}
+          <WeekEvents week={week} />
+          <WeekRotations week={week} />
+          <WeekPasses week={week} />
+        </div>
       </div>
-      <div className={styles.highlights}>
-        <Highlights highlights={week.highlights} />
-      </div>
-      <div className={styles.aside}>
-        <WeekAside week={week} />
-      </div>
-      <div className={styles.timeline}>
-        <WeekTimeline week={week} />
-      </div>
-    </div>
+    </ItemContext>
   );
 }

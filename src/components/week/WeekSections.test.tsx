@@ -1,0 +1,103 @@
+import { render, screen, within } from "@testing-library/react";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { expectedTexts, normalize, readCoverageRows, resolvePath } from "../../../tests/support/coverage.ts";
+import { readFixture } from "../../../tests/support/fixtures.ts";
+import { VERIFICATION_NOTICES } from "../../content/labels.ts";
+import { WeekSchema, type Week } from "../../content/schema/index.ts";
+import { WeekPage } from "../../pages/WeekPage.tsx";
+
+const real = WeekSchema.parse(JSON.parse(await readFile(path.resolve(import.meta.dirname, "../../../content/weeks/2026-12-06.json"), "utf8")));
+const fixture = WeekSchema.parse(await readFixture("weeks/2026-12-07.json"));
+
+const region = (name: string) => screen.getByRole("region", { name });
+const h3s = (name: string) => within(region(name)).getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent);
+
+describe("featured and other events", () => {
+  it.each([
+    ["the first published week", real],
+    ["the dev fixture", fixture],
+  ])("shows every event once: featured in order, the rest by start, GO Passes under Passes (%s)", (_name, week: Week) => {
+    render(<WeekPage week={week} />);
+    const byId = new Map(week.events.map((event) => [event.id, event]));
+    expect(h3s("Featured")).toEqual(week.featuredEventIds.map((id) => byId.get(id)?.title));
+    const passEvents = week.events.filter((event) => event.category === "go-pass" && event.pass);
+    const others = week.events.filter((event) => !week.featuredEventIds.includes(event.id) && !passEvents.includes(event));
+    expect(h3s("Other events").sort()).toEqual(others.map((event) => event.title).sort());
+    for (const event of passEvents) expect(h3s("Passes")).toContain(event.title);
+  });
+
+  it("keeps every time outside closed sections", () => {
+    const { container } = render(<WeekPage week={fixture} />);
+    expect(container.querySelectorAll("details").length).toBeGreaterThan(0);
+    expect(container.querySelectorAll("details:not([open]) time")).toHaveLength(0);
+  });
+
+  it("groups Community Day bonuses by window and shows the day columns", () => {
+    render(<WeekPage week={fixture} />);
+    const card = screen.getByRole("article", { name: "December Community Day" });
+    expect(within(card).getAllByRole("heading", { level: 4 }).map((heading) => heading.textContent)).toEqual(
+      expect.arrayContaining(["Saturday 12 December", "Sunday 13 December"]),
+    );
+    expect(within(card).getByText("Bonuses (9)")).toBeInTheDocument();
+    expect(within(card).getAllByText(/^During /, { selector: "p" }).length).toBeGreaterThanOrEqual(2);
+    expect(within(card).getAllByText("Rarer")).toHaveLength(3);
+  });
+});
+
+describe("rotations and passes", () => {
+  it("lists each rotation with its entries and times", () => {
+    render(<WeekPage week={real} />);
+    expect(h3s("Raids and battles")).toEqual(real.rotations.map((rotation) => rotation.title));
+    const shadow = screen.getByRole("article", { name: "Shadow Raid Rotation" });
+    expect(within(shadow).getByText("Shadow Dialga")).toBeInTheDocument();
+  });
+
+  it("shows pass rewards, milestones (Deluxe marked) and claim dates", () => {
+    render(<WeekPage week={fixture} />);
+    const pass = screen.getByRole("article", { name: "Pokémon Champions Celebration: event pass" });
+    expect(within(pass).getByRole("table")).toBeInTheDocument();
+    expect(within(pass).getByText("Deluxe (paid)")).toBeInTheDocument();
+    expect(within(pass).getByText(/Claim unlocked rewards by/)).toBeInTheDocument();
+    // The event card links to its pass.
+    const card = screen.getByRole("article", { name: "Pokémon Champions Celebration" });
+    expect(within(card).getByRole("link", { name: "Event pass: free rewards and milestones" })).toHaveAttribute("href", "#pass-pokemon-champions-celebration-2026-12-08");
+  });
+});
+
+describe("verification", () => {
+  it("states a shared level once and labels nothing (dev fixture: all unverified)", () => {
+    render(<WeekPage week={fixture} />);
+    expect(screen.getByText(VERIFICATION_NOTICES.unverified)).toBeInTheDocument();
+    expect(screen.queryByText("Unverified")).toBeNull();
+  });
+
+  it("labels only the exceptions when levels differ, and links each item's sources", () => {
+    render(<WeekPage week={real} />);
+    expect(screen.queryByText(VERIFICATION_NOTICES["single-source"])).toBeNull();
+    expect(screen.getAllByText("Single source").length).toBeGreaterThan(0);
+    expect(screen.queryByText("Official")).toBeNull();
+    const card = screen.getByRole("article", { name: "December Community Day 2026" });
+    const sources = within(card).getByText(/^Sources \(\d+\)$/);
+    expect(sources.closest("details")?.querySelectorAll("a[href^='https://']").length).toBeGreaterThan(0);
+  });
+});
+
+/** "events[x].bonuses[0].windowId" → "windowId", so machine fields are skipped at the top level too. */
+const lastKey = (pointer: string) => /\.([A-Za-z]+)$/.exec(pointer)?.[1];
+
+describe("fixture coverage so far (W3a: events, rotations, passes, deadlines, header)", () => {
+  const W3A = /^(events|rotations|deadlines|highlights|title|intro)\b/;
+
+  it("shows every text the covered rows point at", async () => {
+    const { container } = render(<WeekPage week={fixture} />);
+    const page = normalize(container.textContent ?? "");
+    const rows = (await readCoverageRows()).filter((row) => row.kind !== "layout" && row.paths.every((p) => W3A.test(p)));
+    expect(rows.length).toBeGreaterThan(100);
+    const missing = rows.flatMap((row) =>
+      row.paths.flatMap((p) => expectedTexts(resolvePath(fixture, p), lastKey(p)).filter((text) => !page.includes(normalize(text))).map((text) => `${row.line} ${p}: ${text}`)),
+    );
+    expect(missing).toEqual([]);
+  });
+});
