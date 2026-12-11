@@ -846,6 +846,45 @@
           "at": "2026-12-16T20:00"
         }
       }
+    },
+    {
+      "id": "pikachus-indonesia-journey-2026-12-10",
+      "title": "Pikachu's Indonesia Journey: 2026",
+      "category": "event",
+      "summary": "Regional event in Indonesia features batik-shirt Pikachu, Eevee, and Meltan.",
+      "description": "Daily 10:00–20:00 local time in Indonesia through December 20. Timed Research is available through January 3.",
+      "status": "scheduled",
+      "scope": "regional",
+      "regions": [
+        "Indonesia"
+      ],
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-10T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-20T20:00"
+        }
+      },
+      "verification": "official",
+      "sourceIds": [
+        "s32"
+      ],
+      "windows": [
+        {
+          "id": "timed-research",
+          "start": {
+            "kind": "local",
+            "at": "2026-12-10T10:00"
+          },
+          "end": {
+            "kind": "local",
+            "at": "2027-01-03T23:59"
+          }
+        }
+      ]
     }
   ],
   "rotations": [
@@ -1387,47 +1426,6 @@
       ],
       "caveats": [
         "Details from Leek Duck; no official post found."
-      ]
-    },
-    {
-      "id": "pikachus-indonesia-journey-2026-12-10",
-      "title": "Pikachu's Indonesia Journey: 2026",
-      "category": "event",
-      "summary": "Regional event in Indonesia features batik-shirt Pikachu, Eevee, and Meltan.",
-      "points": [
-        "Daily 10:00–20:00 local time in Indonesia through December 20.",
-        "Timed Research is available through January 3."
-      ],
-      "occurs": {
-        "start": {
-          "kind": "local",
-          "at": "2026-12-10T10:00"
-        },
-        "end": {
-          "kind": "local",
-          "at": "2026-12-20T20:00"
-        }
-      },
-      "confirmation": "confirmed-dated",
-      "verification": "official",
-      "sourceIds": [
-        "s32"
-      ],
-      "parts": [
-        {
-          "label": "Timed Research",
-          "occurs": {
-            "start": {
-              "kind": "local",
-              "at": "2026-12-10T10:00"
-            },
-            "end": {
-              "kind": "local",
-              "at": "2027-01-03T23:59"
-            }
-          },
-          "scope": "regional"
-        }
       ]
     }
   ],
