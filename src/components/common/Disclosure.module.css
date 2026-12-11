@@ -1,0 +1,19 @@
+.details {
+  border-top: 1px solid var(--rule);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+}

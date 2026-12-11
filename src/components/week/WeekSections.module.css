@@ -1,0 +1,30 @@
+.section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.heading {
+  font-size: var(--text-xl);
+}
+
+.features {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font-size: var(--text-sm);
+  color: var(--status-info);
+}
+
+.noticeIcon {
+  flex: none;
+  margin-top: 2px;
+}

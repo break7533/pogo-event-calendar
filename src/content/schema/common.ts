@@ -156,3 +156,9 @@ export const PokemonRefSchema = z
   .meta({ id: "PokemonRef" });
 
 export const ScopeSchema = z.enum(["global", "in-person", "regional"]);
+
+export type Verification = z.infer<typeof VerificationSchema>;
+export type Source = z.infer<typeof SourceSchema>;
+export type Shiny = z.infer<typeof ShinySchema>;
+export type PokemonRef = z.infer<typeof PokemonRefSchema>;
+export type Scope = z.infer<typeof ScopeSchema>;

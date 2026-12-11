@@ -9,6 +9,7 @@
  * `zone` is the viewer zone; without it (prerender) zoned times show in their own zone.
  */
 import { getCategory, type CategoryId } from "./categories.ts";
+import { windowName } from "./labels.ts";
 import type { Rotation, RotationEntry, Week } from "./schema/index.ts";
 import {
   civilToInstant,
@@ -92,14 +93,6 @@ function isSession(start: Civil, end: Civil): boolean {
   if (start.time === null || end.time === null) return false;
   if (start.date === end.date) return true;
   return start.instant !== undefined && end.instant !== undefined && end.instant - start.instant < DAY_MS;
-}
-
-/** A window's own name: its label, else its id in words ("extended-spawns" → "Extended spawns"). */
-function windowName(window: TimeWindow): string | undefined {
-  if (window.label) return window.label;
-  if (!window.id) return undefined;
-  const words = window.id.replace(/-/g, " ");
-  return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
 function poolName(rotation: Rotation, entry: RotationEntry): string {
