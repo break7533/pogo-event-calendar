@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "daydream-destinations",
+  "name": "Daydream Destinations",
+  "startsAt": {
+    "kind": "local",
+    "at": "2026-12-01T10:00"
+  },
+  "endsAt": {
+    "kind": "local",
+    "at": "2027-03-01T10:00"
+  },
+  "verification": "official",
+  "sourceIds": [
+    "s19"
+  ],
+  "bonuses": [
+    "GO Pass Tier 1 (Rank 1): increased XP from friendship level-ups and 2× friendship bonus damage in raids.",
+    "GO Pass Tier 2 (Rank 25): increased limits on opening, receiving and storing Gifts.",
+    "GO Pass Tier 3 (Rank 50): 2× Daily Adventure Incense duration.",
+    "GO Pass Tier 4 (Rank 75): increased XP and Stardust from hatching Eggs."
+  ],
+  "sources": [
+    {
+      "id": "s19",
+      "name": "Pokémon GO — Daydream Destinations season",
+      "url": "https://pokemongo.com/en/seasons/daydream-destinations",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    }
+  ],
+  "theme": {
+    "version": 1,
+    "light": {
+      "primary": "#31566B",
+      "secondary": "#DCE9E8",
+      "accent": "#F2E3C9",
+      "background": "#F7F6F1",
+      "surface": "#FFFFFF",
+      "text": "#202A32",
+      "border": "#C8D4D5"
+    },
+    "contrastNotes": "A calm travel-and-discovery interpretation: deep blue-green anchors the palette, while pale sea-glass and warm sand tints suggest open horizons and destination markers."
+  }
+}
