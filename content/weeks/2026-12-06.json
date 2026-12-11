@@ -1,0 +1,2080 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-06",
+  "startsOn": "2026-12-06",
+  "endsOn": "2026-12-13",
+  "contentStatus": "published",
+  "generatedAt": "2026-12-11T10:22:43Z",
+  "promptVersion": "3",
+  "timeContext": {
+    "semanticsVerified": true
+  },
+  "season": {
+    "currentSeasonId": "daydream-destinations",
+    "status": "proposal-required",
+    "detected": [
+      {
+        "id": "daydream-destinations",
+        "name": "Daydream Destinations",
+        "startsAt": {
+          "kind": "local",
+          "at": "2026-12-01T10:00"
+        },
+        "endsAt": {
+          "kind": "local",
+          "at": "2027-03-01T10:00"
+        },
+        "verification": "official",
+        "sourceIds": [
+          "s9"
+        ],
+        "bonuses": [
+          "Rank 1: increased XP from Friendship level-ups and 2× Friendship bonus damage in raids.",
+          "Rank 25: increased Gift opening, receiving, and storage limits.",
+          "Rank 50: 2× Daily Adventure Incense duration.",
+          "Rank 75: increased XP and Stardust from hatching Eggs."
+        ],
+        "themeProposal": {
+          "light": {
+            "primary": "#174B50",
+            "secondary": "#D7ECE7",
+            "accent": "#F3DFC0",
+            "background": "#F8F7F1",
+            "surface": "#FFFFFF",
+            "text": "#1D2928",
+            "border": "#D5D8D0"
+          },
+          "rationale": "The season artwork’s teal sky and green foliage inform the primary and secondary tones, while its warm golden city light becomes the soft accent; charcoal details anchor readable text.",
+          "artworkUrl": "https://pokemongo.com/en/seasons/daydream-destinations"
+        }
+      }
+    ]
+  },
+  "title": "December Community Day Weekend",
+  "intro": "December Community Day is the main global focus, with featured hours on both days and evolution attacks available through Sunday evening. The Champions Celebration, Minior Showers, and two regional events are also active; raid and GO Battle League pools change during the week.",
+  "bottomLine": "Prioritize the two Community Day sessions and the Sunday 21:00 evolution cutoff; check regional research availability before assuming it applies to your account.",
+  "highlights": [
+    {
+      "rank": 1,
+      "title": "December Community Day",
+      "text": "Saturday and Sunday, 14:00–17:00 local time, with different featured Pokémon each day.",
+      "refId": "december-community-day-2026-12-12"
+    },
+    {
+      "rank": 2,
+      "title": "Minior Showers: Geminids",
+      "text": "Begins Friday at 17:00; Minior encounter odds rise daily from 17:00–21:00.",
+      "refId": "minior-showers-geminids-2026-12-11"
+    },
+    {
+      "rank": 3,
+      "title": "Champions Celebration",
+      "text": "Runs through Monday 14 December at 20:00, including an event GO Pass and Special Background raid encounters.",
+      "refId": "pokemon-champions-celebration-event-2026-12-08"
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "title": "Play both Community Day sessions",
+      "reason": "The featured Pokémon differ by day, and the exclusive evolution attacks remain available until Sunday at 21:00.",
+      "refIds": [
+        "december-community-day-2026-12-12"
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Claim Champions Celebration rewards",
+      "reason": "The event ends Monday at 20:00 and its GO Pass rewards expire Wednesday at 20:00.",
+      "refIds": [
+        "pokemon-champions-celebration-event-2026-12-08",
+        "go-pass-collaboration-celebration-event-2026-12-08"
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Use Minior’s evening window",
+      "reason": "The increased Minior encounter chance is limited to 17:00–21:00 each day during the Geminids shower.",
+      "refIds": [
+        "minior-showers-geminids-2026-12-11"
+      ]
+    }
+  ],
+  "recommendation": "For free-to-play play, focus on the two Community Day afternoons, use the Minior evening window when convenient, and claim any unlocked Champions Celebration GO Pass rewards before they expire. Trainers in Indonesia or the listed Southern Hemisphere countries should also check their regional Timed Research.",
+  "deadlines": [
+    {
+      "id": "deadline-tropical-paradise-ends",
+      "label": "Tropical Paradise ends",
+      "at": {
+        "kind": "local",
+        "at": "2026-12-07T20:00"
+      },
+      "eventId": "tropical-paradise-2026-12-01",
+      "kind": "ends"
+    },
+    {
+      "id": "deadline-summer-splash-ends",
+      "label": "Summer Splash and its Timed Research end",
+      "at": {
+        "kind": "local",
+        "at": "2027-01-31T20:00"
+      },
+      "eventId": "summer-splash-2026-12-07",
+      "kind": "ends"
+    },
+    {
+      "id": "deadline-pikachu-indonesia-journey-ends",
+      "label": "Pikachu’s Indonesia Journey ends",
+      "at": {
+        "kind": "local",
+        "at": "2026-12-20T20:00"
+      },
+      "eventId": "pikachus-indonesia-journey-2026-12-10",
+      "kind": "ends"
+    },
+    {
+      "id": "deadline-pikachu-indonesia-research-expires",
+      "label": "Indonesia Journey Timed Research expires",
+      "at": {
+        "kind": "local",
+        "at": "2027-01-03T23:59"
+      },
+      "eventId": "pikachus-indonesia-journey-2026-12-10",
+      "kind": "expires"
+    },
+    {
+      "id": "deadline-champions-event-ends",
+      "label": "Pokémon Champions Celebration Event ends; Special Background availability ends",
+      "at": {
+        "kind": "local",
+        "at": "2026-12-14T20:00"
+      },
+      "eventId": "pokemon-champions-celebration-event-2026-12-08",
+      "kind": "last-chance"
+    },
+    {
+      "id": "deadline-champions-pass-rewards-expire",
+      "label": "Collaboration Celebration GO Pass rewards expire",
+      "at": {
+        "kind": "local",
+        "at": "2026-12-16T20:00"
+      },
+      "eventId": "go-pass-collaboration-celebration-event-2026-12-08",
+      "kind": "expires"
+    },
+    {
+      "id": "deadline-minior-showers-end",
+      "label": "Minior Showers: Geminids ends",
+      "at": {
+        "kind": "local",
+        "at": "2026-12-16T23:59"
+      },
+      "eventId": "minior-showers-geminids-2026-12-11",
+      "kind": "ends"
+    },
+    {
+      "id": "deadline-community-day-ends",
+      "label": "December Community Day ends",
+      "at": {
+        "kind": "local",
+        "at": "2026-12-13T17:00"
+      },
+      "eventId": "december-community-day-2026-12-12",
+      "kind": "ends"
+    },
+    {
+      "id": "deadline-community-day-evolve-by",
+      "label": "Last chance to evolve for December Community Day featured attacks",
+      "at": {
+        "kind": "local",
+        "at": "2026-12-13T21:00"
+      },
+      "eventId": "december-community-day-2026-12-12",
+      "kind": "evolve-by"
+    },
+    {
+      "id": "deadline-december-go-pass-ends",
+      "label": "GO Pass: December ends",
+      "at": {
+        "kind": "local",
+        "at": "2027-01-05T10:00"
+      },
+      "eventId": "go-pass-december-2026-12-01",
+      "kind": "ends"
+    },
+    {
+      "id": "deadline-december-go-pass-rewards-expire",
+      "label": "GO Pass: December unlocked rewards expire",
+      "at": {
+        "kind": "local",
+        "at": "2027-01-07T10:00"
+      },
+      "eventId": "go-pass-december-2026-12-01",
+      "kind": "expires"
+    },
+    {
+      "id": "deadline-timed-incubator-expires",
+      "label": "GO Pass Deluxe Timed Incubator expires",
+      "at": {
+        "kind": "local",
+        "at": "2027-01-12T10:00"
+      },
+      "eventId": "go-pass-december-2026-12-01",
+      "kind": "expires"
+    },
+    {
+      "id": "deadline-mega-slowbro-rotation-ends",
+      "label": "Mega Slowbro Mega Raid pool ends",
+      "at": {
+        "kind": "local",
+        "at": "2026-12-08T22:00"
+      },
+      "kind": "ends"
+    },
+    {
+      "id": "deadline-regidrago-rotation-ends",
+      "label": "Regidrago five-star raid pool ends",
+      "at": {
+        "kind": "local",
+        "at": "2026-12-08T22:00"
+      },
+      "kind": "ends"
+    },
+    {
+      "id": "deadline-mega-gengar-rotation-ends",
+      "label": "Mega Gengar Mega Raid pool ends",
+      "at": {
+        "kind": "local",
+        "at": "2026-12-15T22:00"
+      },
+      "kind": "ends"
+    },
+    {
+      "id": "deadline-five-star-seasonal-rotation-ends",
+      "label": "Seasonal five-star raid pool ends",
+      "at": {
+        "kind": "local",
+        "at": "2026-12-15T22:00"
+      },
+      "kind": "ends"
+    },
+    {
+      "id": "deadline-gbl-first-cup-rotation-ends",
+      "label": "GO Battle League current league and cup rotation changes",
+      "at": {
+        "kind": "zoned",
+        "at": "2026-12-08T13:00",
+        "zone": "America/Los_Angeles"
+      },
+      "kind": "ends"
+    },
+    {
+      "id": "deadline-gbl-second-cup-rotation-ends",
+      "label": "GO Battle League current league and cup rotation changes",
+      "at": {
+        "kind": "zoned",
+        "at": "2026-12-15T13:00",
+        "zone": "America/Los_Angeles"
+      },
+      "kind": "ends"
+    }
+  ],
+  "featuredEventIds": [
+    "december-community-day-2026-12-12",
+    "minior-showers-geminids-2026-12-11",
+    "pokemon-champions-celebration-event-2026-12-08"
+  ],
+  "events": [
+    {
+      "id": "tropical-paradise-2026-12-01",
+      "title": "Tropical Paradise",
+      "category": "event",
+      "summary": "Pyukumuku debuts, with event wild encounters and GO Pass bonuses.",
+      "status": "scheduled",
+      "scope": "global",
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-01T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-07T20:00"
+        }
+      },
+      "verification": "official",
+      "sourceIds": [
+        "s3"
+      ],
+      "bonuses": [
+        {
+          "text": "2× Raid XP from GO Pass Tier 1.",
+          "condition": "GO Pass rank 10+"
+        },
+        {
+          "text": "5× Mega Energy from walking with Slowpoke, Slowbro, or Slowking after Mega Evolving Slowbro at least once.",
+          "condition": "GO Pass rank 20+"
+        }
+      ],
+      "encounters": [
+        {
+          "label": "Debut",
+          "kind": "featured",
+          "pokemon": [
+            {
+              "name": "Pyukumuku",
+              "species": "pyukumuku",
+              "shiny": {
+                "availability": "available",
+                "odds": "not-announced"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dynamax-deino-during-max-monday-2026-12-07",
+      "title": "Dynamax Deino during Max Monday",
+      "category": "max-battles",
+      "summary": "A Monday Max Battle session featuring Dynamax Deino.",
+      "status": "scheduled",
+      "scope": "global",
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-07T06:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-07T21:00"
+        }
+      },
+      "verification": "single-source",
+      "sourceIds": [
+        "s17"
+      ],
+      "caveats": [
+        "Details from Leek Duck; no official post found for this Max Monday lineup."
+      ],
+      "encounters": [
+        {
+          "label": "Featured Max Battle",
+          "kind": "max-battle",
+          "pokemon": [
+            {
+              "name": "Deino",
+              "species": "deino",
+              "variant": "dynamax"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summer-splash-2026-12-07",
+      "title": "Summer Splash",
+      "category": "seasonal-event",
+      "summary": "Free branching Timed Research for Trainers in selected Southern Hemisphere countries, plus city scavenger hunts.",
+      "status": "scheduled",
+      "scope": "regional",
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-07T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2027-01-31T20:00"
+        }
+      },
+      "verification": "official",
+      "sourceIds": [
+        "s6"
+      ],
+      "regions": [
+        "Argentina",
+        "Australia",
+        "Bolivia",
+        "Brazil",
+        "Chile",
+        "New Zealand",
+        "Paraguay",
+        "Peru",
+        "Uruguay"
+      ],
+      "bonuses": [
+        {
+          "text": "Free branching Timed Research featuring Psyduck, Marill, and party-hat Squirtle."
+        },
+        {
+          "text": "Scavenger-hunt Timed Research in Melbourne, Buenos Aires, Rio de Janeiro, and Santiago."
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Timed Research tasks and rewards must be completed and claimed before the event ends.",
+          "until": {
+            "kind": "local",
+            "at": "2027-01-31T20:00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pokemon-champions-celebration-event-2026-12-08",
+      "title": "Pokémon Champions Celebration Event",
+      "category": "event",
+      "summary": "Wild encounters, raids, Kecleon PokéStop bonus, Field Research, and an event GO Pass.",
+      "status": "scheduled",
+      "scope": "global",
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-08T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-14T20:00"
+        }
+      },
+      "verification": "official",
+      "sourceIds": [
+        "s2"
+      ],
+      "bonuses": [
+        {
+          "text": "Increased chance to encounter Kecleon at PokéStops."
+        },
+        {
+          "text": "7× GO Transporter Energy gained per hour at GO Pass Tier 1.",
+          "condition": "GO Pass rank 1+"
+        },
+        {
+          "text": "2× catch Candy at Tier 2; does not stack with December Community Day bonuses.",
+          "condition": "GO Pass rank 10+"
+        },
+        {
+          "text": "3,000 additional XP from Raid Battles at Tier 3.",
+          "condition": "GO Pass rank 20+"
+        }
+      ],
+      "encounters": [
+        {
+          "label": "Wild encounters",
+          "kind": "wild",
+          "pokemon": [
+            {
+              "name": "Charmander",
+              "species": "charmander",
+              "shiny": {
+                "availability": "available",
+                "odds": "not-announced"
+              }
+            },
+            {
+              "name": "Starly",
+              "species": "starly",
+              "shiny": {
+                "availability": "available",
+                "odds": "not-announced"
+              }
+            },
+            {
+              "name": "Grookey",
+              "species": "grookey",
+              "shiny": {
+                "availability": "available",
+                "odds": "not-announced"
+              }
+            },
+            {
+              "name": "Absol",
+              "species": "absol",
+              "shiny": {
+                "availability": "available",
+                "odds": "not-announced"
+              }
+            },
+            {
+              "name": "Gible",
+              "species": "gible",
+              "shiny": {
+                "availability": "available",
+                "odds": "not-announced"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pikachus-indonesia-journey-2026-12-10",
+      "title": "Pikachu’s Indonesia Journey: 2026",
+      "category": "event",
+      "summary": "Regional event with batik-shirt Pikachu, Kanto encounters, Timed Research, and Meltan rewards.",
+      "status": "scheduled",
+      "scope": "regional",
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-10T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-20T20:00"
+        },
+        "daily": {
+          "from": "10:00",
+          "to": "20:00"
+        }
+      },
+      "verification": "official",
+      "sourceIds": [
+        "s5"
+      ],
+      "regions": [
+        "Indonesia"
+      ],
+      "bonuses": [
+        {
+          "text": "3× Candy for catching Pikachu or Eevee."
+        }
+      ],
+      "encounters": [
+        {
+          "label": "Featured Pokémon",
+          "kind": "featured",
+          "pokemon": [
+            {
+              "name": "Pikachu wearing a batik shirt",
+              "species": "pikachu",
+              "form": "costume-batik-shirt",
+              "shiny": {
+                "availability": "available",
+                "odds": "not-announced"
+              }
+            },
+            {
+              "name": "Meltan",
+              "species": "meltan",
+              "shiny": {
+                "availability": "available",
+                "odds": "not-announced"
+              }
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Indonesia Journey Timed Research ends January 3, 2027, at 23:59 local time in Indonesia.",
+          "until": {
+            "kind": "local",
+            "at": "2027-01-03T23:59"
+          }
+        }
+      ]
+    },
+    {
+      "id": "latias-latios-heatran-cobalion-terr akion-virizion-regieleki-and-regidrago-raid-hour-2026-12-09",
+      "title": "Latias, Latios, Heatran, Cobalion, Terrakion, Virizion, Regieleki, and Regidrago Raid Hour",
+      "category": "raid-hour",
+      "summary": "An increased number of five-star raids featuring the scheduled seasonal legendary rotation.",
+      "status": "scheduled",
+      "scope": "global",
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-09T18:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-09T19:00"
+        }
+      },
+      "verification": "single-source",
+      "sourceIds": [
+        "s20"
+      ],
+      "caveats": [
+        "Raid Hour lineup and timing details from Leek Duck; no separate official Raid Hour post found."
+      ]
+    },
+    {
+      "id": "latias-latios-heatran-cobalion-terrakion-virizion-regieleki-and-regidrago-raid-hour-2026-12-09",
+      "title": "Starly Spotlight Hour",
+      "category": "spotlight-hour",
+      "summary": "Starly appears more frequently, with 2× Catch Stardust.",
+      "status": "scheduled",
+      "scope": "global",
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-10T18:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-10T19:00"
+        }
+      },
+      "verification": "single-source",
+      "sourceIds": [
+        "s21"
+      ],
+      "caveats": [
+        "Details from Leek Duck; no official post found."
+      ],
+      "encounters": [
+        {
+          "label": "Featured Pokémon",
+          "kind": "featured",
+          "pokemon": [
+            {
+              "name": "Starly",
+              "species": "starly",
+              "shiny": {
+                "availability": "available",
+                "odds": "not-announced"
+              }
+            }
+          ]
+        }
+      ],
+      "bonuses": [
+        {
+          "text": "2× Stardust for catching Pokémon."
+        }
+      ]
+    },
+    {
+      "id": "minior-showers-geminids-2026-12-11",
+      "title": "Minior Showers: Geminids 2026",
+      "category": "event",
+      "summary": "Minior appears during the Geminids shower, with increased Stardust and a daily evening encounter boost.",
+      "status": "scheduled",
+      "scope": "global",
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-11T17:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-16T23:59"
+        }
+      },
+      "verification": "official",
+      "sourceIds": [
+        "s4"
+      ],
+      "windows": [
+        {
+          "id": "starlight-hours",
+          "label": "Explore by Starlight",
+          "start": {
+            "kind": "local",
+            "at": "2026-12-11T17:00"
+          },
+          "end": {
+            "kind": "local",
+            "at": "2026-12-16T21:00"
+          },
+          "daily": {
+            "from": "17:00",
+            "to": "21:00"
+          }
+        }
+      ],
+      "bonuses": [
+        {
+          "text": "Increased Stardust for catching Minior."
+        },
+        {
+          "text": "Increased chance to encounter Minior from 17:00 to 21:00 each day.",
+          "windowId": "starlight-hours"
+        }
+      ],
+      "encounters": [
+        {
+          "label": "Featured Pokémon",
+          "kind": "featured",
+          "windowId": "starlight-hours",
+          "pokemon": [
+            {
+              "name": "Minior (Meteor Form)",
+              "species": "minior",
+              "form": "meteor"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "A different Minior core color debuts in each hemisphere; the official post does not name the two Geminids colors."
+      ]
+    },
+    {
+      "id": "december-community-day-2026-12-12",
+      "title": "December Community Day 2026",
+      "category": "community-day",
+      "summary": "Two days of returning 2026 Community Day Pokémon, with day-specific featured groups and exclusive evolution attacks.",
+      "status": "scheduled",
+      "scope": "global",
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-12T14:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-13T17:00"
+        }
+      },
+      "verification": "official",
+      "sourceIds": [
+        "s1"
+      ],
+      "windows": [
+        {
+          "id": "day-one",
+          "label": "Saturday featured hours",
+          "start": {
+            "kind": "local",
+            "at": "2026-12-12T14:00"
+          },
+          "end": {
+            "kind": "local",
+            "at": "2026-12-12T17:00"
+          }
+        },
+        {
+          "id": "day-two",
+          "label": "Sunday featured hours",
+          "start": {
+            "kind": "local",
+            "at": "2026-12-13T14:00"
+          },
+          "end": {
+            "kind": "local",
+            "at": "2026-12-13T17:00"
+          }
+        },
+        {
+          "id": "extended-spawns",
+          "label": "Extended featured spawns",
+          "start": {
+            "kind": "local",
+            "at": "2026-12-12T09:00"
+          },
+          "end": {
+            "kind": "local",
+            "at": "2026-12-13T21:00"
+          }
+        }
+      ],
+      "encounters": [
+        {
+          "label": "Saturday featured Pokémon",
+          "kind": "featured",
+          "windowId": "day-one",
+          "pokemon": [
+            {
+              "name": "Vulpix",
+              "species": "vulpix"
+            },
+            {
+              "name": "Alolan Vulpix",
+              "species": "vulpix",
+              "form": "alola"
+            },
+            {
+              "name": "Grookey",
+              "species": "grookey"
+            },
+            {
+              "name": "Scorbunny",
+              "species": "scorbunny"
+            },
+            {
+              "name": "Lechonk",
+              "species": "lechonk"
+            },
+            {
+              "name": "Tinkatink",
+              "species": "tinkatink"
+            }
+          ]
+        },
+        {
+          "label": "Saturday less common",
+          "kind": "featured",
+          "windowId": "day-one",
+          "pokemon": [
+            {
+              "name": "Piplup",
+              "species": "piplup",
+              "rarer": true
+            }
+          ]
+        },
+        {
+          "label": "Sunday featured Pokémon",
+          "kind": "featured",
+          "windowId": "day-two",
+          "pokemon": [
+            {
+              "name": "Zorua",
+              "species": "zorua"
+            },
+            {
+              "name": "Pawniard",
+              "species": "pawniard"
+            },
+            {
+              "name": "Sobble",
+              "species": "sobble"
+            },
+            {
+              "name": "Nickit",
+              "species": "nickit"
+            },
+            {
+              "name": "Frigibax",
+              "species": "frigibax"
+            }
+          ]
+        },
+        {
+          "label": "Sunday less common",
+          "kind": "featured",
+          "windowId": "day-two",
+          "pokemon": [
+            {
+              "name": "Gible",
+              "species": "gible",
+              "rarer": true
+            },
+            {
+              "name": "Deino",
+              "species": "deino",
+              "rarer": true
+            }
+          ]
+        }
+      ],
+      "bonuses": [
+        {
+          "text": "Featured Pokémon have the same Shiny chance as during their original Community Days.",
+          "windowId": "day-one"
+        },
+        {
+          "text": "Featured Pokémon have the same Shiny chance as during their original Community Days.",
+          "windowId": "day-two"
+        }
+      ],
+      "moves": [
+        {
+          "from": "Vulpix",
+          "to": "Ninetales",
+          "move": "Energy Ball",
+          "method": "evolve"
+        },
+        {
+          "from": "Alolan Vulpix",
+          "to": "Alolan Ninetales",
+          "move": "Chilling Water",
+          "method": "evolve"
+        },
+        {
+          "from": "Prinplup",
+          "to": "Empoleon",
+          "move": "Hydro Cannon",
+          "method": "evolve"
+        },
+        {
+          "from": "Gabite",
+          "to": "Garchomp",
+          "move": "Earth Power",
+          "method": "evolve"
+        },
+        {
+          "from": "Zorua",
+          "to": "Zoroark",
+          "move": "Sucker Punch",
+          "method": "evolve"
+        },
+        {
+          "from": "Zweilous",
+          "to": "Hydreigon",
+          "move": "Brutal Swing",
+          "method": "evolve"
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Featured attacks are available by evolving eligible Pokémon.",
+          "until": {
+            "kind": "local",
+            "at": "2026-12-13T21:00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "go-pass-december-2026-12-01",
+      "title": "GO Pass: December",
+      "category": "go-pass",
+      "summary": "The monthly free progression track, with optional Deluxe rewards and milestone bonuses.",
+      "status": "scheduled",
+      "scope": "global",
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-01T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2027-01-05T10:00"
+        }
+      },
+      "verification": "official",
+      "sourceIds": [
+        "s7"
+      ],
+      "pass": {
+        "freeRewards": [
+          "Kyurem encounters",
+          "Rare Candy XL",
+          "Premium Battle Pass",
+          "Lucky Egg"
+        ],
+        "milestones": [
+          {
+            "rank": 1,
+            "reward": "Increased XP from Friendship level-ups and 2× Friendship bonus damage in raids.",
+            "tier": "free"
+          },
+          {
+            "rank": 25,
+            "reward": "Increased daily Gift opening, receiving, and storage limits.",
+            "tier": "free"
+          },
+          {
+            "rank": 50,
+            "reward": "2× Daily Adventure Incense duration.",
+            "tier": "free"
+          },
+          {
+            "rank": 75,
+            "reward": "Increased XP and Stardust from hatching Eggs.",
+            "tier": "free"
+          },
+          {
+            "rank": 20,
+            "reward": "Timed Incubator and additional Deluxe rewards.",
+            "tier": "deluxe"
+          }
+        ],
+        "expiresAt": {
+          "kind": "local",
+          "at": "2027-01-07T10:00"
+        },
+        "notes": [
+          "GO Pass ends January 5 at 10:00 local time. The Deluxe Timed Incubator expires January 12 at 10:00 local time."
+        ]
+      }
+    },
+    {
+      "id": "go-pass-collaboration-celebration-event-2026-12-08",
+      "title": "GO Pass: Collaboration Celebration Event",
+      "category": "go-pass",
+      "summary": "A free event progression track with optional Deluxe rewards during the Pokémon Champions Celebration.",
+      "status": "scheduled",
+      "scope": "global",
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-08T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-14T20:00"
+        }
+      },
+      "verification": "official",
+      "sourceIds": [
+        "s2"
+      ],
+      "pass": {
+        "freeRewards": [
+          "Event-themed Pokémon encounters",
+          "Golden Razz Berries",
+          "Silver Pinap Berries",
+          "Premium Battle Pass"
+        ],
+        "milestones": [
+          {
+            "rank": 1,
+            "reward": "7× GO Transporter Energy gained per hour.",
+            "tier": "free"
+          },
+          {
+            "rank": 10,
+            "reward": "2× Candy for catching Pokémon.",
+            "tier": "free"
+          },
+          {
+            "rank": 20,
+            "reward": "3,000 additional XP from Raid Battles.",
+            "tier": "free"
+          },
+          {
+            "rank": 20,
+            "reward": "Up to two free Raid Passes per day from Gym Photo Discs.",
+            "tier": "deluxe"
+          }
+        ],
+        "expiresAt": {
+          "kind": "local",
+          "at": "2026-12-16T20:00"
+        }
+      }
+    }
+  ],
+  "rotations": [
+    {
+      "id": "five-star-raid-2026-12-06",
+      "kind": "raid",
+      "title": "Five-star raid rotation",
+      "verification": "official",
+      "sourceIds": [
+        "s2",
+        "s19",
+        "s23"
+      ],
+      "entries": [
+        {
+          "label": "Regidrago",
+          "pokemon": [
+            {
+              "name": "Regidrago",
+              "species": "regidrago",
+              "shiny": {
+                "availability": "available",
+                "odds": "not-announced"
+              }
+            }
+          ],
+          "window": {
+            "start": {
+              "kind": "local",
+              "at": "2026-12-02T06:00"
+            },
+            "end": {
+              "kind": "local",
+              "at": "2026-12-08T22:00"
+            }
+          },
+          "verification": "single-source",
+          "sourceIds": [
+            "s19"
+          ],
+          "note": "Details from Leek Duck; the boss pool is confirmed on its event page."
+        },
+        {
+          "label": "Scheduled seasonal appearances",
+          "pokemon": [
+            {
+              "name": "Latias",
+              "species": "latias"
+            },
+            {
+              "name": "Latios",
+              "species": "latios"
+            },
+            {
+              "name": "Heatran",
+              "species": "heatran"
+            },
+            {
+              "name": "Cobalion",
+              "species": "cobalion"
+            },
+            {
+              "name": "Terrakion",
+              "species": "terrakion"
+            },
+            {
+              "name": "Virizion",
+              "species": "virizion"
+            },
+            {
+              "name": "Regieleki",
+              "species": "regieleki"
+            },
+            {
+              "name": "Regidrago",
+              "species": "regidrago"
+            }
+          ],
+          "window": {
+            "start": {
+              "kind": "local",
+              "at": "2026-12-09T06:00"
+            },
+            "end": {
+              "kind": "local",
+              "at": "2026-12-15T22:00"
+            }
+          },
+          "simultaneous": false,
+          "verification": "official",
+          "sourceIds": [
+            "s2",
+            "s23"
+          ],
+          "note": "The official event post confirms all eight bosses and scheduled appearances; the daily order is not announced."
+        }
+      ]
+    },
+    {
+      "id": "mega-raid-2026-12-06",
+      "kind": "raid",
+      "title": "Mega raid rotation",
+      "verification": "single-source",
+      "sourceIds": [
+        "s18",
+        "s22"
+      ],
+      "caveats": [
+        "Details from Leek Duck; no official post found for these Mega raid boss windows."
+      ],
+      "entries": [
+        {
+          "label": "Mega Slowbro",
+          "pokemon": [
+            {
+              "name": "Mega Slowbro",
+              "species": "slowbro",
+              "variant": "mega",
+              "shiny": {
+                "availability": "available",
+                "odds": "not-announced"
+              }
+            }
+          ],
+          "window": {
+            "start": {
+              "kind": "local",
+              "at": "2026-12-02T06:00"
+            },
+            "end": {
+              "kind": "local",
+              "at": "2026-12-08T22:00"
+            }
+          }
+        },
+        {
+          "label": "Mega Gengar",
+          "pokemon": [
+            {
+              "name": "Mega Gengar",
+              "species": "gengar",
+              "variant": "mega",
+              "shiny": {
+                "availability": "available",
+                "odds": "not-announced"
+              }
+            }
+          ],
+          "window": {
+            "start": {
+              "kind": "local",
+              "at": "2026-12-09T06:00"
+            },
+            "end": {
+              "kind": "local",
+              "at": "2026-12-15T22:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "battle-league-2026-12-06",
+      "kind": "battle-league",
+      "title": "GO Battle League: Daydream Destinations",
+      "verification": "official",
+      "sourceIds": [
+        "s8"
+      ],
+      "entries": [
+        {
+          "label": "December 1–8",
+          "leagues": [
+            "Great League: Mega Edition",
+            "Ultra League: Mega Edition",
+            "Master League: Mega Edition"
+          ],
+          "window": {
+            "start": {
+              "kind": "zoned",
+              "at": "2026-12-01T13:00",
+              "zone": "America/Los_Angeles"
+            },
+            "end": {
+              "kind": "zoned",
+              "at": "2026-12-08T13:00",
+              "zone": "America/Los_Angeles"
+            }
+          },
+          "note": "4× Stardust from win rewards; excludes end-of-set rewards."
+        },
+        {
+          "label": "December 8–15",
+          "leagues": [
+            "Great League: Mega Edition",
+            "Mountain Cup: Great League Edition"
+          ],
+          "window": {
+            "start": {
+              "kind": "zoned",
+              "at": "2026-12-08T13:00",
+              "zone": "America/Los_Angeles"
+            },
+            "end": {
+              "kind": "zoned",
+              "at": "2026-12-15T13:00",
+              "zone": "America/Los_Angeles"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "id": "dynamax-eevee-during-max-monday-2026-12-14",
+      "title": "Dynamax Eevee during Max Monday",
+      "category": "max-battles",
+      "points": [
+        "Max Monday is scheduled for December 14, 06:00–21:00 local time.",
+        "Dynamax Eevee is the featured Pokémon."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-14T06:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-14T21:00"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "single-source",
+      "sourceIds": [
+        "s24"
+      ]
+    },
+    {
+      "id": "choose-your-path-2026-12-15",
+      "title": "Choose Your Path",
+      "category": "special-research",
+      "points": [
+        "Timed Research begins December 15 at 10:00 local time.",
+        "Choose Explore, Catch, or Battle; research expires December 21 at 20:00 local time."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-15T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-21T20:00"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s30"
+      ]
+    },
+    {
+      "id": "ho-oh-in-5-star-raid-battles-2026-12-16",
+      "title": "Ho-Oh in 5-star Raid Battles",
+      "category": "other",
+      "points": [
+        "Ho-Oh is listed for five-star raids from December 16 at 06:00 to December 22 at 22:00 local time."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-16T06:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-22T22:00"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "single-source",
+      "sourceIds": [
+        "s26"
+      ],
+      "summary": "A new five-star raid pool follows the December 9–15 seasonal lineup."
+    },
+    {
+      "id": "mega-skarmory-in-mega-raids-2026-12-16",
+      "title": "Mega Skarmory in Mega Raids",
+      "category": "other",
+      "points": [
+        "Mega Skarmory is listed in Mega Raids from December 16 at 06:00 to December 22 at 22:00 local time."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-16T06:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-22T22:00"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "single-source",
+      "sourceIds": [
+        "s27"
+      ]
+    },
+    {
+      "id": "ho-oh-raid-hour-2026-12-16",
+      "title": "Ho-Oh Raid Hour",
+      "category": "raid-hour",
+      "points": [
+        "Scheduled for December 16, 18:00–19:00 local time."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-16T18:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-16T19:00"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "single-source",
+      "sourceIds": [
+        "s28"
+      ]
+    },
+    {
+      "id": "bergmite-spotlight-hour-2026-12-17",
+      "title": "Bergmite Spotlight Hour",
+      "category": "spotlight-hour",
+      "points": [
+        "Scheduled for December 17, 18:00–19:00 local time."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-17T18:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-17T19:00"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "single-source",
+      "sourceIds": [
+        "s29"
+      ]
+    },
+    {
+      "id": "clone-special-raid-day-2026-12-19",
+      "title": "Clone Special Raid Day",
+      "category": "raid-day",
+      "points": [
+        "December 19 is the confirmed date.",
+        "Clone Pokémon and Armored Mewtwo are planned; the official post gives raid sessions and a 14:00–17:00 Armored Mewtwo window."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "date",
+          "on": "2026-12-19"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2026-12-19"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s13"
+      ]
+    },
+    {
+      "id": "winter-holiday-2026-12-22",
+      "title": "Winter Holiday",
+      "category": "seasonal-event",
+      "points": [
+        "December 22 at 10:00 through December 28 at 20:00 local time.",
+        "Holiday-costumed Pokémon debut; Shiny Rolycoly debuts and Mega Glalie gains Super Max progression."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-22T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-28T20:00"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s11"
+      ]
+    },
+    {
+      "id": "go-pass-winter-holiday-2026-12-22",
+      "title": "GO Pass: Winter Holiday",
+      "category": "go-pass",
+      "points": [
+        "Free and Deluxe event progression track runs December 22 at 10:00 through December 28 at 20:00 local time.",
+        "Rewards expire December 30 at 20:00 local time."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-22T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-28T20:00"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s11"
+      ]
+    },
+    {
+      "id": "chingling-hatch-day-2026-12-26",
+      "title": "Chingling Hatch Day",
+      "category": "hatch-day",
+      "points": [
+        "December 26, 11:00–17:00 local time.",
+        "Free Timed Research awards an Incubator and XP; Shiny Chingling hatch odds are increased."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-26T11:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-26T17:00"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s12"
+      ]
+    },
+    {
+      "id": "new-years-2027-2026-12-29",
+      "title": "New Year’s 2027",
+      "category": "seasonal-event",
+      "points": [
+        "December 29 at 10:00 through January 4 at 20:00 local time.",
+        "Branching Timed Research and an increased chance of Shiny Abra, Aipom, and Popplio from research."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-29T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2027-01-04T20:00"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s14"
+      ]
+    },
+    {
+      "id": "january-community-day-classic-2027-01-02",
+      "title": "January Community Day Classic",
+      "category": "community-day-classic",
+      "points": [
+        "Save-the-date announcement confirms January 2, 2027; featured Pokémon and times are pending."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "date",
+          "on": "2027-01-02"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2027-01-02"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s10"
+      ]
+    },
+    {
+      "id": "super-mega-raid-day-2027-01-09",
+      "title": "Super Mega Raid Day",
+      "category": "raid-day",
+      "points": [
+        "Save-the-date announcement confirms January 9, 2027; featured Mega Pokémon and times are pending."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "date",
+          "on": "2027-01-09"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2027-01-09"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s10"
+      ]
+    },
+    {
+      "id": "january-community-day-2027-01-16",
+      "title": "January Community Day",
+      "category": "community-day",
+      "points": [
+        "Save-the-date announcement confirms January 16, 2027; featured Pokémon and times are pending."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "date",
+          "on": "2027-01-16"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2027-01-16"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s10"
+      ]
+    },
+    {
+      "id": "max-battle-day-2027-01-23",
+      "title": "Max Battle Day",
+      "category": "max-battles",
+      "points": [
+        "Save-the-date announcement confirms January 23, 2027; featured Pokémon and times are pending."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "date",
+          "on": "2027-01-23"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2027-01-23"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s10"
+      ]
+    },
+    {
+      "id": "super-mega-raid-day-2027-01-30",
+      "title": "Super Mega Raid Day",
+      "category": "raid-day",
+      "points": [
+        "Save-the-date announcement confirms January 30, 2027; featured Mega Pokémon and times are pending."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "date",
+          "on": "2027-01-30"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2027-01-30"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s10"
+      ]
+    },
+    {
+      "id": "february-community-day-2027-02-06",
+      "title": "February Community Day",
+      "category": "community-day",
+      "points": [
+        "Save-the-date announcement confirms February 6, 2027; featured Pokémon and times are pending."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "date",
+          "on": "2027-02-06"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2027-02-06"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s10"
+      ]
+    },
+    {
+      "id": "raid-day-2027-02-13",
+      "title": "Raid Day",
+      "category": "raid-day",
+      "points": [
+        "Save-the-date announcement confirms February 13, 2027; featured Pokémon and times are pending."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "date",
+          "on": "2027-02-13"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2027-02-13"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s10"
+      ]
+    },
+    {
+      "id": "pokemon-go-tour-alola-2027-02-19",
+      "title": "Pokémon GO Tour: Alola",
+      "category": "go-tour",
+      "points": [
+        "In-person events are scheduled for February 19–21, 2027, in Kaohsiung and Los Angeles.",
+        "The global event is February 27–28, 2027, 10:00–18:00 local time; no ticket is required for basic participation."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "date",
+          "on": "2027-02-19"
+        },
+        "end": {
+          "kind": "date",
+          "on": "2027-02-28"
+        }
+      },
+      "parts": [
+        {
+          "label": "Kaohsiung and Los Angeles in-person events",
+          "occurs": {
+            "start": {
+              "kind": "date",
+              "on": "2027-02-19"
+            },
+            "end": {
+              "kind": "date",
+              "on": "2027-02-21"
+            }
+          },
+          "scope": "in-person"
+        },
+        {
+          "label": "Global event",
+          "occurs": {
+            "start": {
+              "kind": "date",
+              "on": "2027-02-27"
+            },
+            "end": {
+              "kind": "date",
+              "on": "2027-02-28"
+            }
+          },
+          "scope": "global"
+        }
+      ],
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s15",
+        "s16"
+      ]
+    },
+    {
+      "id": "choose-your-path-2027-01-12",
+      "title": "Choose Your Path",
+      "category": "special-research",
+      "points": [
+        "Timed Research window announced for January 12–18, 2027."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2027-01-12T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2027-01-18T20:00"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s30"
+      ]
+    },
+    {
+      "id": "choose-your-path-2027-01-26",
+      "title": "Choose Your Path",
+      "category": "special-research",
+      "points": [
+        "Timed Research window announced for January 26–February 1, 2027."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2027-01-26T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2027-02-01T20:00"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s30"
+      ]
+    },
+    {
+      "id": "choose-your-path-2027-02-16",
+      "title": "Choose Your Path",
+      "category": "special-research",
+      "points": [
+        "Timed Research window announced for February 16–21, 2027."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2027-02-16T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2027-02-21T20:00"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s30"
+      ]
+    },
+    {
+      "id": "go-battle-league-2026-12-15",
+      "title": "GO Battle League: Daydream Destinations",
+      "category": "go-battle-league",
+      "points": [
+        "December 15–22: Ultra League: Mega Edition and Holiday Cup: Great League Edition."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "zoned",
+          "at": "2026-12-15T13:00",
+          "zone": "America/Los_Angeles"
+        },
+        "end": {
+          "kind": "zoned",
+          "at": "2026-12-22T13:00",
+          "zone": "America/Los_Angeles"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s8"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "name": "December Community Day 2026",
+      "url": "https://pokemongo.com/news/community-day-december-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s2",
+      "name": "Pokémon Champions Celebration Event",
+      "url": "https://pokemongo.com/news/pokemon-champions-celebration-event-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s3",
+      "name": "Tropical Paradise",
+      "url": "https://pokemongo.com/news/tropical-paradise-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s4",
+      "name": "Minior meteor showers",
+      "url": "https://pokemongo.com/en/news/minior-meteor-showers-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s5",
+      "name": "Pikachu’s Indonesia Journey",
+      "url": "https://pokemongo.com/en/news/pikachus-indonesia-journey-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s6",
+      "name": "Summer Splash",
+      "url": "https://www.pokemongo.com/news/pokemon-go-summer-splash-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s7",
+      "name": "GO Pass: December",
+      "url": "https://pokemongo.com/news/go-pass-december-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s8",
+      "name": "GO Battle League: Daydream Destinations Update",
+      "url": "https://pokemongo.com/news/go-battle-league-daydream-destinations",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s9",
+      "name": "Daydream Destinations season",
+      "url": "https://pokemongo.com/en/seasons/daydream-destinations",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s10",
+      "name": "Save the dates for next Season’s Community Days",
+      "url": "https://pokemongo.com/news/save-the-date-s25",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s11",
+      "name": "Winter Holiday",
+      "url": "https://pokemongo.com/news/winter-holiday-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s12",
+      "name": "Chingling Hatch Day",
+      "url": "https://pokemongo.com/news/chingling-hatch-day-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s13",
+      "name": "Clone Special Raid Day",
+      "url": "https://pokemongo.com/news/clone-special-raid-day-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s14",
+      "name": "New Year’s 2027",
+      "url": "https://pokemongo.com/news/new-years-2027",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s15",
+      "name": "Save the Date: Pokémon GO Tour 2027",
+      "url": "https://pokemongo.com/en/news/save-the-date-go-tour-2027",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s16",
+      "name": "Pokémon GO Tour: Alola – Global",
+      "url": "https://www.pokemongo.com/en/gotour/global",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s17",
+      "name": "Dynamax Deino during Max Monday",
+      "url": "https://leekduck.com/events/max-mondays-2026-12-07/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s18",
+      "name": "Mega Slowbro in Mega Raids",
+      "url": "https://leekduck.com/events/mega-slowbro-in-mega-raids-december-2026/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s19",
+      "name": "Regidrago in 5-star Raid Battles",
+      "url": "https://leekduck.com/events/regidrago-in-5-star-raid-battles-december-2026/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s20",
+      "name": "December 9 Raid Hour",
+      "url": "https://leekduck.com/events/raidhour20261209/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s21",
+      "name": "Starly Spotlight Hour",
+      "url": "https://leekduck.com/events/pokemonspotlighthour2026-12-10/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s22",
+      "name": "Mega Gengar in Mega Raids",
+      "url": "https://leekduck.com/events/mega-gengar-in-mega-raids-december-2026/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s23",
+      "name": "Pokémon Champions Celebration 5-star Raid Battles",
+      "url": "https://leekduck.com/events/pokemon-champions-celebration-5-star-raid-battles-december-2026/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s24",
+      "name": "Dynamax Eevee during Max Monday",
+      "url": "https://leekduck.com/events/max-mondays-2026-12-14/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s25",
+      "name": "Choose Your Path: December 15",
+      "url": "https://leekduck.com/events/choose-your-path-daydream-destinations-2026-12-15/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s26",
+      "name": "Ho-Oh in 5-star Raid Battles",
+      "url": "https://leekduck.com/events/ho-oh-in-5-star-raid-battles-december-2026/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s27",
+      "name": "Mega Skarmory in Mega Raids",
+      "url": "https://leekduck.com/events/mega-skarmory-in-mega-raids-december-2026/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s28",
+      "name": "Ho-Oh Raid Hour",
+      "url": "https://leekduck.com/events/raidhour20261216/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s29",
+      "name": "Bergmite Spotlight Hour",
+      "url": "https://leekduck.com/events/pokemonspotlighthour2026-12-17/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s30",
+      "name": "Choose Your Path: January 12",
+      "url": "https://pokemongo.com/news/choose-your-path-daydream-destinations-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s31",
+      "name": "GO Battle League next rotation",
+      "url": "https://pokemongo.com/news/go-battle-league-daydream-destinations",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    }
+  ],
+  "validationSummary": {
+    "checkedAt": "2026-12-11T10:22:43Z",
+    "checkedBy": "model",
+    "warnings": [
+      "The official Pokémon GO news index and Leek Duck event index loaded, and the relevant item pages were opened. The full six-week official archive was not exhaustively enumerated beyond the posts exposed by the index during this run.",
+      "Leek Duck supplies some exact raid and Max Monday details not present in the official posts; these are marked single-source.",
+      "Daily ordering for the eight seasonal five-star raid bosses is not announced.",
+      "No separate official Shadow Raid pool announcement was found for this period."
+    ],
+    "unresolved": [
+      "Exact daily schedule for the eight five-star raid bosses during December 9–15.",
+      "Exact two Minior core colors debuting in the Northern and Southern Hemispheres during the Geminids."
+    ],
+    "coverage": {
+      "community-day": "included",
+      "spotlight-hour": "included",
+      "raid-hour": "included",
+      "raid-day": "none-announced",
+      "hatch-day": "none-announced",
+      "max-monday": "included",
+      "five-star-raids": "included",
+      "mega-raids": "included",
+      "shadow-raids": "none-announced",
+      "max-battles": "included",
+      "go-battle-league": "included",
+      "go-pass": "included",
+      "research": "included",
+      "limited-events": "included",
+      "deadlines": "included",
+      "news": "included",
+      "season": "included"
+    }
+  }
+}
