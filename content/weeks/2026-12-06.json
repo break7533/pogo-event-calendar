@@ -148,6 +148,16 @@
       },
       "eventId": "december-community-day-2026-12-12",
       "kind": "evolve-by"
+    },
+    {
+      "id": "deadline-tropical-paradise-go-pass-rewards",
+      "label": "Claim Tropical Paradise GO Pass rewards",
+      "at": {
+        "kind": "local",
+        "at": "2026-12-09T20:00"
+      },
+      "eventId": "tropical-paradise-2026-12-01",
+      "kind": "claim-by"
     }
   ],
   "featuredEventIds": [
@@ -468,6 +478,15 @@
                 "availability": "available",
                 "odds": "boosted"
               }
+            },
+            {
+              "name": "Piplup",
+              "species": "piplup",
+              "rarer": true,
+              "shiny": {
+                "availability": "available",
+                "odds": "not-announced"
+              }
             }
           ]
         },
@@ -515,6 +534,24 @@
                 "availability": "available",
                 "odds": "boosted"
               }
+            },
+            {
+              "name": "Gible",
+              "species": "gible",
+              "rarer": true,
+              "shiny": {
+                "availability": "available",
+                "odds": "not-announced"
+              }
+            },
+            {
+              "name": "Deino",
+              "species": "deino",
+              "rarer": true,
+              "shiny": {
+                "availability": "available",
+                "odds": "not-announced"
+              }
             }
           ]
         }
@@ -538,7 +575,8 @@
         },
         {
           "text": "2× chance for level 31+ Trainers to receive Candy XL",
-          "windowId": "day-one"
+          "windowId": "day-one",
+          "condition": "Trainers level 31+."
         },
         {
           "text": "Incense lasts three hours, excluding Daily Adventure Incense",
@@ -874,6 +912,21 @@
       ],
       "windows": [
         {
+          "id": "event-hours",
+          "start": {
+            "kind": "date",
+            "on": "2026-12-10"
+          },
+          "end": {
+            "kind": "date",
+            "on": "2026-12-20"
+          },
+          "daily": {
+            "from": "10:00",
+            "to": "20:00"
+          }
+        },
+        {
           "id": "timed-research",
           "start": {
             "kind": "local",
@@ -883,6 +936,312 @@
             "kind": "local",
             "at": "2027-01-03T23:59"
           }
+        }
+      ],
+      "bonuses": [
+        {
+          "text": "3× Candy for catching Pikachu or Eevee"
+        }
+      ],
+      "encounters": [
+        {
+          "label": "Wild encounters",
+          "kind": "wild",
+          "pokemon": [
+            {
+              "name": "Pikachu wearing a batik shirt",
+              "species": "pikachu",
+              "form": "costume-batik-shirt",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            },
+            {
+              "name": "Eevee",
+              "species": "eevee",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            },
+            {
+              "name": "Bulbasaur",
+              "species": "bulbasaur",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            },
+            {
+              "name": "Charmander",
+              "species": "charmander",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            },
+            {
+              "name": "Squirtle",
+              "species": "squirtle",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            },
+            {
+              "name": "Jigglypuff",
+              "species": "jigglypuff",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            },
+            {
+              "name": "Oddish",
+              "species": "oddish",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            },
+            {
+              "name": "Psyduck",
+              "species": "psyduck",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            },
+            {
+              "name": "Snorlax",
+              "species": "snorlax",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            },
+            {
+              "name": "Dratini",
+              "species": "dratini",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Timed Research",
+          "kind": "research",
+          "pokemon": [
+            {
+              "name": "Meltan",
+              "species": "meltan",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tropical-paradise-2026-12-01",
+      "title": "Tropical Paradise",
+      "category": "seasonal-event",
+      "summary": "Tropical Paradise runs through December 7, with Pyukumuku’s debut, wild and raid encounters, and event GO Pass rewards.",
+      "description": "Pyukumuku debuts in raids and via the GO Pass. Mega Slowbro can reach Super Max for the first time and gains the Charged Attack Chilling Water+.",
+      "status": "scheduled",
+      "scope": "global",
+      "window": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-01T10:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-07T20:00"
+        }
+      },
+      "verification": "official",
+      "sourceIds": [
+        "s33"
+      ],
+      "encounters": [
+        {
+          "label": "Pokémon debut",
+          "kind": "featured",
+          "pokemon": [
+            {
+              "name": "Pyukumuku",
+              "species": "pyukumuku",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Wild encounters",
+          "kind": "wild",
+          "pokemon": [
+            {
+              "name": "Slowpoke",
+              "species": "slowpoke",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            },
+            {
+              "name": "Shellder",
+              "species": "shellder",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            },
+            {
+              "name": "Wingull",
+              "species": "wingull",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            },
+            {
+              "name": "Slakoth",
+              "species": "slakoth",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            },
+            {
+              "name": "Snorlax",
+              "species": "snorlax",
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            }
+          ]
+        }
+      ],
+      "bonuses": [
+        {
+          "text": "2× Raid XP",
+          "condition": "Reach Rank 10 on the event GO Pass."
+        },
+        {
+          "text": "5× Mega Energy from walking with Slowpoke, Slowbro, or Slowking as Buddy",
+          "condition": "Reach Rank 20 and Mega Evolve Slowbro at least once."
+        }
+      ],
+      "moves": [
+        {
+          "from": "Slowbro",
+          "move": "Chilling Water+",
+          "method": "other"
+        }
+      ],
+      "pass": {
+        "freeRewards": [
+          "Event-themed Pokémon encounters",
+          "Lucky Egg",
+          "Rare Candy",
+          "Slowbro Mega Energy"
+        ],
+        "milestones": [
+          {
+            "rank": 10,
+            "reward": "2× Raid XP",
+            "tier": "free"
+          },
+          {
+            "rank": 20,
+            "reward": "5× Mega Energy from walking with Slowpoke, Slowbro, or Slowking as Buddy after Mega Evolving Slowbro at least once",
+            "tier": "free"
+          }
+        ],
+        "claimBy": {
+          "kind": "local",
+          "at": "2026-12-07T20:00"
+        },
+        "expiresAt": {
+          "kind": "local",
+          "at": "2026-12-09T20:00"
+        }
+      }
+    },
+    {
+      "id": "pokemon-go-and-duolingo-2026-11-17",
+      "title": "Pokémon GO and Duolingo",
+      "category": "special-research",
+      "summary": "Duolingo’s Pokémon Party can unlock themed Pokémon GO Timed Research with Special Background encounters.",
+      "description": "Complete at least one Duolingo lesson per day for seven days to earn an offer code. Join the quest by December 21 at 23:59 local time, complete seven lessons on different days by December 29 at 23:59, and claim the Pokémon GO Timed Research rewards by December 31 at 23:59 local time.",
+      "status": "scheduled",
+      "scope": "global",
+      "window": {
+        "start": {
+          "kind": "zoned",
+          "at": "2026-11-17T10:00",
+          "zone": "Asia/Tokyo"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-31T23:59"
+        }
+      },
+      "verification": "official",
+      "sourceIds": [
+        "s6"
+      ],
+      "encounters": [
+        {
+          "label": "Timed Research rewards",
+          "kind": "research",
+          "pokemon": [
+            {
+              "name": "Pikachu",
+              "species": "pikachu",
+              "specialBackground": true,
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            },
+            {
+              "name": "Meowth",
+              "species": "meowth",
+              "specialBackground": true,
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            },
+            {
+              "name": "Chatot",
+              "species": "chatot",
+              "specialBackground": true,
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            },
+            {
+              "name": "Lucario",
+              "species": "lucario",
+              "specialBackground": true,
+              "shiny": {
+                "availability": "available",
+                "odds": "standard"
+              }
+            }
+          ]
         }
       ]
     }
@@ -1299,33 +1658,6 @@
       ]
     },
     {
-      "id": "dynamax-alolan-sandshrew-during-max-monday-2026-12-21",
-      "title": "Dynamax Alolan Sandshrew during Max Monday",
-      "category": "max-battles",
-      "summary": "Dynamax Alolan Sandshrew is featured on Max Monday.",
-      "points": [
-        "Max Battles run 06:00–21:00 local time."
-      ],
-      "occurs": {
-        "start": {
-          "kind": "local",
-          "at": "2026-12-21T06:00"
-        },
-        "end": {
-          "kind": "local",
-          "at": "2026-12-21T21:00"
-        }
-      },
-      "confirmation": "confirmed-dated",
-      "verification": "single-source",
-      "sourceIds": [
-        "s29"
-      ],
-      "caveats": [
-        "Details from Leek Duck; no official post found."
-      ]
-    },
-    {
       "id": "chingling-hatch-day-2026-12-26",
       "title": "Chingling Hatch Day",
       "category": "hatch-day",
@@ -1420,12 +1752,68 @@
         }
       },
       "confirmation": "confirmed-dated",
-      "verification": "single-source",
+      "verification": "official",
       "sourceIds": [
-        "s30"
+        "s30",
+        "s8"
       ],
       "caveats": [
-        "Details from Leek Duck; no official post found."
+        "The official season page confirms January 2; exact 14:00–17:00 hours from Leek Duck."
+      ]
+    },
+    {
+      "id": "dynamax-eevee-during-max-monday-2026-12-14",
+      "title": "Dynamax Eevee during Max Monday",
+      "category": "max-battles",
+      "summary": "Dynamax Eevee is featured during Max Monday.",
+      "points": [
+        "Max Battles run 06:00–21:00 local time on December 14.",
+        "Dynamax Eevee may appear in Max Battles through December 20."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "local",
+          "at": "2026-12-14T06:00"
+        },
+        "end": {
+          "kind": "local",
+          "at": "2026-12-14T21:00"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "single-source",
+      "sourceIds": [
+        "s34"
+      ],
+      "caveats": [
+        "Details from Leek Duck; no official post found for the featured Pokémon."
+      ]
+    },
+    {
+      "id": "ultra-league-mega-edition-and-holiday-cup-2026-12-15",
+      "title": "Ultra League: Mega Edition and Holiday Cup",
+      "category": "go-battle-league",
+      "summary": "The next GO Battle League rotation begins December 15 at 13:00 PST.",
+      "points": [
+        "Ultra League: Mega Edition and Holiday Cup: Great League Edition run through December 22 at 13:00 PST."
+      ],
+      "occurs": {
+        "start": {
+          "kind": "zoned",
+          "at": "2026-12-15T13:00",
+          "zone": "America/Los_Angeles"
+        },
+        "end": {
+          "kind": "zoned",
+          "at": "2026-12-22T13:00",
+          "zone": "America/Los_Angeles"
+        }
+      },
+      "confirmation": "confirmed-dated",
+      "verification": "official",
+      "sourceIds": [
+        "s7",
+        "s35"
       ]
     }
   ],
@@ -1627,13 +2015,6 @@
       "checkedAt": "2026-12-11"
     },
     {
-      "id": "s29",
-      "name": "Leek Duck",
-      "url": "https://leekduck.com/events/max-mondays-2026-12-21/",
-      "type": "news",
-      "checkedAt": "2026-12-11"
-    },
-    {
       "id": "s30",
       "name": "Leek Duck",
       "url": "https://leekduck.com/events/january-communitydayclassic2027/",
@@ -1653,16 +2034,38 @@
       "url": "https://pokemongo.com/news/pikachus-indonesia-journey-2026",
       "type": "official",
       "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s33",
+      "name": "Pokémon GO",
+      "url": "https://pokemongo.com/news/tropical-paradise-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s34",
+      "name": "Leek Duck",
+      "url": "https://leekduck.com/events/max-mondays-2026-12-14/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s35",
+      "name": "Leek Duck",
+      "url": "https://leekduck.com/events/gbl-daydream-destinations_ultra-league-mega-edition_holiday-cup-great-league-edition/",
+      "type": "news",
+      "checkedAt": "2026-12-11"
     }
   ],
   "validationSummary": {
-    "checkedAt": "2026-12-11T12:16:51Z",
+    "checkedAt": "2026-12-11T12:22:47Z",
     "checkedBy": "model",
     "warnings": [
       "The official Pokémon GO news index opened but rendered only its first group of link labels; search results and individual official pages were used to identify and verify further announcements.",
       "The Leek Duck events and raid-boss inventory pages were inspected, but some tracker details could not be exhaustively reconciled against every official post. Max Monday and Spotlight/Raid Hour event details rely on Leek Duck.",
       "No official announcement was located for the Mega Gengar, Mega Slowbro, Shadow Dialga, or exact raid boss rotation schedule; these are retained as single-source tracker details.",
-      "The 5-star seasonal rotation includes eight bosses; official source confirms the roster and date span but not the individual sequence."
+      "The 5-star seasonal rotation includes eight bosses; official source confirms the roster and date span but not the individual sequence.",
+      "Reviewed by the weekly fix task: fixed news-in-period; checked 11 facts, corrected 1; upgraded 1 items to official; added 4 missing items; added Tropical Paradise and Duolingo active events, the Dec 14 Max Monday and Dec 15 GO Battle League rotation, removed the Dec 21 routine Max Monday, and completed event details."
     ],
     "unresolved": [
       "Exact sequence and individual appearance windows for the eight seasonal five-star raid bosses are not stated in the official post.",
