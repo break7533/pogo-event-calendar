@@ -997,7 +997,8 @@
             "reward": "Up to two free Raid Passes per day from spinning Gym Photo Discs.",
             "tier": "deluxe"
           }
-        ],        "claimBy": {
+        ],
+        "claimBy": {
           "kind": "local",
           "at": "2026-12-14T20:00"
         },
@@ -1723,7 +1724,7 @@
       ]
     },
     {
-      "id": "lugia-in-five-star-raid-battles-2026-12-23",
+      "id": "lugia-in-5-star-raid-battles-2026-12-23",
       "title": "Lugia in 5-star Raid Battles",
       "category": "other",
       "summary": "Lugia begins a five-star raid appearance window.",
@@ -1944,7 +1945,7 @@
       ]
     },
     {
-      "id": "therian-forms-five-star-raid-battles-2026-12-30",
+      "id": "therian-formes-in-5-star-raid-battles-2026-12-30",
       "title": "Therian Formes in 5-star Raid Battles",
       "category": "other",
       "summary": "Tornadus, Thundurus and Landorus in their Therian Formes begin a five-star raid window.",
@@ -1996,7 +1997,8 @@
       ]
     },
     {
-      "id": "go-battle-league-rotation-2027-01-05",      "title": "GO Battle League rotation: January 5",
+      "id": "go-battle-league-rotation-2027-01-05",
+      "title": "GO Battle League rotation: January 5",
       "category": "go-battle-league",
       "summary": "A new GO Battle League schedule begins.",
       "points": [
@@ -2758,7 +2760,7 @@
       "community-day": "included",
       "spotlight-hour": "included",
       "raid-hour": "included",
-      "raid-day": "none-announced",
+      "raid-day": "included",
       "hatch-day": "none-announced",
       "max-monday": "included",
       "five-star-raids": "included",
