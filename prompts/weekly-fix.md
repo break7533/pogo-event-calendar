@@ -88,8 +88,8 @@ supports the change.
    them with the file. Every entry that is active in the period or starts before PERIOD_END +
    7 days must be in the file; so must every official post from the PR body's research log that
    is not marked "excluded", and every dated item that is not routine (Community Days, Raid Days,
-   Max Battle Days, GO Tour/GO Fest, raid boss changes) announced for the next ~3 months on the
-   season page or in official posts. For each missing item, open its own page and add it following
+   Max Battle Days, raid boss changes) starting up to PERIOD_END + 35 days, plus GO Tour, GO Fest
+   and next-season dates at any distance, from the season page or official posts. For each missing item, open its own page and add it following
    `prompts/weekly-task.md`: active in the period → `events` or a rotation entry, otherwise
    `news`; with its sources, verification and a coverage answer that matches. Never add rumors.
 5. Editorial consistency (mechanical, no research needed):
