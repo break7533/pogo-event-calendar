@@ -534,12 +534,13 @@
           "windowId": "evening-minior"
         }
       ],
-      "verification": "single-source",
+      "verification": "official",
       "sourceIds": [
-        "s4"
+        "s4",
+        "s22"
       ],
       "caveats": [
-        "Details from Leek Duck; no official event-specific post found; the December content update references a Minior Shower but does not provide its schedule."
+        "The daily 17:00–21:00 increased-encounter window is specified by Leek Duck; the official announcement confirms the overall Geminids window and increased Stardust."
       ]
     },
     {
@@ -1016,13 +1017,14 @@
           ]
         }
       ],
-      "verification": "single-source",
+      "verification": "official",
       "sourceIds": [
-        "s15"
+        "s15",
+        "s21"
       ],
       "caveats": [
-        "Details from Leek Duck; no official Pokémon GO news post found.",
-        "A Duolingo offer code is required to access the research."
+        "A Duolingo offer code is required to access the research.",
+        "A Duolingo offer code is required to access the Timed Research."
       ]
     }
   ],
@@ -1297,12 +1299,41 @@
       "title": "Max Battle rotation",
       "verification": "single-source",
       "sourceIds": [
-        "s12"
+        "s12",
+        "s23"
       ],
       "caveats": [
         "Details from Leek Duck; no official post found."
       ],
       "entries": [
+        {
+          "label": "Dynamax Cryogonal",
+          "pokemon": [
+            {
+              "name": "Cryogonal",
+              "species": "cryogonal",
+              "variant": "dynamax"
+            }
+          ],
+          "window": {
+            "start": {
+              "kind": "date",
+              "on": "2026-11-30"
+            },
+            "end": {
+              "kind": "date",
+              "on": "2026-12-06"
+            }
+          },
+          "simultaneous": false,
+          "verification": "single-source",
+          "sourceIds": [
+            "s23"
+          ],
+          "caveats": [
+            "Details from Leek Duck; no official Max Monday post found."
+          ]
+        },
         {
           "label": "Dynamax Deino",
           "pokemon": [
@@ -1998,6 +2029,30 @@
       "url": "https://pokemongo.com/seasons/daydream-destinations",
       "type": "official",
       "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "s21",
+      "name": "Pokémon GO — Catch a new language with Pokémon GO and Duolingo!",
+      "url": "https://www.pokemongo.com/news/duolingo-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11",
+      "supports": "Official partnership, quest start, Timed Research rewards, and claim deadline."
+    },
+    {
+      "id": "s22",
+      "name": "Pokémon GO — Minior Showers",
+      "url": "https://pokemongo.com/en/news/minior-meteor-showers-2026",
+      "type": "official",
+      "checkedAt": "2026-12-11",
+      "supports": "Official Minior debut, Geminids event dates, hemisphere-specific core debut, and increased Stardust."
+    },
+    {
+      "id": "s23",
+      "name": "Leek Duck — Dynamax Cryogonal during Max Monday",
+      "url": "https://leekduck.com/events/max-mondays-2026-11-30/",
+      "type": "news",
+      "checkedAt": "2026-12-11",
+      "supports": "Cryogonal Max Battle availability November 30 through December 6."
     }
   ],
   "validationSummary": {
@@ -2006,7 +2061,8 @@
     "warnings": [
       "The official Pokémon GO news index opened but exposes only a limited rendered list; all relevant item pages linked from that list were opened individually.",
       "Leek Duck's events index and raid-boss page were opened. Several raid lineups and exact raid windows are tracker-only; these are marked single-source.",
-      "The official season artwork was not available as a directly inspectable image in the text extraction; the theme proposal is a restrained design interpretation."
+      "The official season artwork was not available as a directly inspectable image in the text extraction; the theme proposal is a restrained design interpretation.",
+      "Reviewed by the weekly fix task: fixed slug-title (3), rotation-gap; checked 17 facts, corrected 0; upgraded 2 items to official; added Cryogonal to the Max Battle rotation and three supporting sources."
     ],
     "unresolved": [
       "The daily order of the eight five-star raid bosses from December 9–15 is not announced.",
