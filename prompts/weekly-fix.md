@@ -64,7 +64,7 @@ opened in this run and that loaded; never build or guess a URL from a pattern.
     its own `verification`/`sourceIds`: use those of its entries).
   - `rotation-gap`: handled in Stage 2, step 3.
 - If you changed anything in Stage 1, make **commit 1** now (see Deliver) and note its SHA. CI
-  checks it while you work on Stage 2; you read the result in step 6.
+  checks it while you work on Stage 2; you read the result in step 7.
 
 ## Stage 2 — review and improve (always, also when CI passed)
 Work through these steps in order. Change something only when a page you opened in this run
@@ -80,7 +80,13 @@ supports the change.
    "Details from Leek Duck; no official post found.".
 3. Rotation gaps. For each `rotation-gap` warning, find the pool that was active at PERIOD_START
    (open its page) and add it as the rotation's first entry. If you cannot find it, leave it.
-4. Editorial consistency (mechanical, no research needed):
+4. Completeness. Open https://leekduck.com/events/ and https://pokemongo.com/news and compare
+   them with the file. Every entry that is active in the period or starts before PERIOD_END +
+   7 days must be in the file; so must every official post from the PR body's research log that
+   is not marked "excluded". For each missing item, open its own page and add it following
+   `prompts/weekly-task.md`: active in the period → `events` or a rotation entry, otherwise
+   `news`; with its sources, verification and a coverage answer that matches. Never add rumors.
+5. Editorial consistency (mechanical, no research needed):
    - Times written in prose (`intro`, `highlights`, `priorities`, `recommendation`, `bottomLine`,
      `summary`, `points`, `notes`, `caveats`) use the 24-hour clock with two-digit hours. Convert
      both ends of every range: "2:00 p.m.–5:00 p.m." → "14:00–17:00", "5:00–9:00 p.m." →
@@ -93,13 +99,13 @@ supports the change.
      boss changes (five-star, Mega, Shadow, Max Battle), Community Days, Raid Days, Hatch Days,
      events, GO Tour/GO Fest dates and anything unusual. Before removing a news item, check its
      start date: anything up to PERIOD_END + 7 days stays.
-5. Do not add other new items, do not remove real items except under step 4, and do not rewrite
-   text that is already correct.
-6. CI again (only if you made commit 1). Re-read the PR comment that contains
+6. Do not add other new items than in steps 3 and 4, do not remove real items except under
+   step 5, and do not rewrite text that is already correct.
+7. CI again (only if you made commit 1). Re-read the PR comment that contains
    `<!-- go-field-guide-pr-report -->`. If its "Checked commit `<sha>`." line shows commit 1, fix
    every error it lists, and the mechanical warnings, as in Stage 1. If it still shows an older
-   commit, CI has not finished: do not wait, rely on step 7.
-7. Final check of the whole file (every run):
+   commit, CI has not finished: do not wait, rely on step 8.
+8. Final check of the whole file (every run):
    - every event and rotation entry overlaps the period; every news item starts after
      PERIOD_END 23:59;
    - each item appears once: as an event, a rotation entry or a news item, never in two;
@@ -117,14 +123,14 @@ supports the change.
   `prompts/weekly-task.md`; CI checks it again.
 - On a normal run, always add exactly one line to `validationSummary.warnings`, even when nothing
   else changed:
-  `Reviewed by the weekly fix task: fixed <CI rules fixed, or "none">; checked <n> facts, corrected <n>; upgraded <n> items to official; <other changes, or "no other changes">.`
+  `Reviewed by the weekly fix task: fixed <CI rules fixed, or "none">; checked <n> facts, corrected <n>; upgraded <n> items to official; added <n> missing items; <other changes, or "no other changes">.`
   On a fix-only pass, add the `Fixed after review by the weekly fix task: …` line instead.
 
 ## Deliver
 1. Commits, on the PR's branch:
    - **Commit 1**, only when Stage 1 changed something: the Stage 1 fixes, message
      `content: fix CI findings for week <PERIOD_START> (<n> issues)`.
-   - **Commit 2**, always: the Stage 2 changes, the fixes from step 6 and the review line, message
+   - **Commit 2**, always: the Stage 2 changes, the fixes from step 7 and the review line, message
      `content: review week <PERIOD_START> (<n> fixes, <n> improvements)`. Read the file from the
      branch again first: the connector needs the file's current SHA.
    - A fix-only pass makes one commit: `content: fix week <PERIOD_START> after review (<n> issues)`.
