@@ -4,8 +4,8 @@
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { pokemonMarks, shinyLabel, simultaneousLabel } from "../../src/content/labels.ts";
-import { formatTimePoint, formatWindow, type TimePoint, type TimeWindow } from "../../src/lib/time/index.ts";
+import { CONFIRMATION_LABELS, pokemonMarks, shinyLabel, simultaneousLabel } from "../../src/content/labels.ts";
+import { formatDate, formatPeriod, formatTimePoint, formatWindow, type TimePoint, type TimeWindow } from "../../src/lib/time/index.ts";
 
 export type CoverageRow = { line: number; excerpt: string; kind: string; paths: string[] };
 
@@ -75,7 +75,6 @@ const MACHINE_KEYS = new Set([
   "rank",
   "optional",
   "hemisphere",
-  "confirmation",
 ]);
 
 /**
@@ -84,7 +83,10 @@ const MACHINE_KEYS = new Set([
  */
 export function expectedTexts(value: unknown, key?: string): string[] {
   if (value === null || value === undefined || typeof value === "number") return [];
-  if (typeof value === "string") return key && MACHINE_KEYS.has(key) ? [] : [value];
+  if (typeof value === "string") {
+    if (key === "confirmation") return [CONFIRMATION_LABELS[value as keyof typeof CONFIRMATION_LABELS]];
+    return key && MACHINE_KEYS.has(key) ? [] : [value];
+  }
   if (typeof value === "boolean") {
     if (key === "simultaneous") return [simultaneousLabel(value) ?? ""];
     if (key === "rarer" && value) return ["Rarer"];
@@ -100,6 +102,22 @@ export function expectedTexts(value: unknown, key?: string): string[] {
     return [object.name as string, ...pokemonMarks(object as never), ...expectedTexts(object.note, "note")];
   }
   return Object.entries(object).flatMap(([childKey, child]) => (MACHINE_KEYS.has(childKey) ? [] : expectedTexts(child, childKey)));
+}
+
+/** "events[x].bonuses[0].windowId" → "windowId", so machine fields are skipped at the top level too. */
+const lastKey = (pointer: string) => /(?:^|\.)([A-Za-z]+)$/.exec(pointer)?.[1];
+
+type WeekLike = { startsOn: string; endsOn: string; generatedAt: string };
+
+/**
+ * The texts the page must show for a coverage path. Editor notes (`validationSummary`) are never
+ * shown; the period fields show as the header's period; `generatedAt` as the briefing date.
+ */
+export function expectedTextsAt(week: WeekLike, pointer: string): string[] {
+  if (pointer.startsWith("validationSummary")) return [];
+  if (pointer === "id" || pointer === "startsOn" || pointer === "endsOn") return [formatPeriod(week.startsOn, week.endsOn)];
+  if (pointer === "generatedAt") return [formatDate(week.generatedAt.slice(0, 10), { weekday: "none", month: "long", year: true })];
+  return expectedTexts(resolvePath(week, pointer), lastKey(pointer));
 }
 
 /** Collapses whitespace so texts compare across element boundaries. */

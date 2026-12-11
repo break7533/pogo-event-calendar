@@ -28,3 +28,16 @@
   flex: none;
   margin-top: 2px;
 }
+
+.priorities {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.bottomLine {
+  padding: var(--space-4);
+  border-left: 3px solid var(--season-primary);
+  background: var(--surface);
+}

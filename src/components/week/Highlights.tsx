@@ -1,7 +1,8 @@
 import type { Week } from "../../content/schema/index.ts";
+import { itemAnchor } from "../events/EventCards.tsx";
 import styles from "./Highlights.module.css";
 
-/** The week's three highlights, in rank order. Links to their items come with W3. */
+/** The week's three highlights, in rank order; each title links to its event or rotation. */
 export function Highlights({ highlights }: { highlights: Week["highlights"] }) {
   const ranked = [...highlights].sort((a, b) => a.rank - b.rank);
   return (
@@ -15,7 +16,9 @@ export function Highlights({ highlights }: { highlights: Week["highlights"] }) {
             <span className={styles.rank} aria-hidden="true">
               {item.rank}
             </span>
-            <h3 className={styles.title}>{item.title}</h3>
+            <h3 className={styles.title}>
+              <a href={`#${itemAnchor(item.refId)}`}>{item.title}</a>
+            </h3>
             <p className={styles.text}>{item.text}</p>
           </li>
         ))}
