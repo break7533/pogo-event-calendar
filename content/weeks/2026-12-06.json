@@ -177,6 +177,16 @@
       },
       "eventId": "go-pass-december-2026-12-01",
       "kind": "expires"
+    },
+    {
+      "id": "deadline-go-pass-timed-incubator-expires",
+      "label": "GO Pass Deluxe: December Timed Incubator expires",
+      "at": {
+        "kind": "local",
+        "at": "2027-01-12T10:00"
+      },
+      "eventId": "go-pass-december-2026-12-01",
+      "kind": "expires"
     }
   ],
   "featuredEventIds": [
@@ -1890,7 +1900,8 @@
       "The official news index and Leek Duck event index loaded, and the current season page was opened. The inventory is based on the visible six-week official news list and the full visible Leek Duck event list; the run did not open 30+ individual pages.",
       "The season page gives GO Pass milestone bonuses but does not publish separate season-wide encounter or spawn bonus rules.",
       "The Pokémon Champions five-star raid rotation has eight scheduled Pokémon but no daily order; exact daily schedule remains unpublished.",
-      "Shadow raid pool active during this period was not established from the pages opened."
+      "Shadow raid pool active during this period was not established from the pages opened.",
+      "Reviewed by the weekly fix task: fixed none; checked 14 facts, corrected 1; upgraded 0 items to official; added the GO Pass Deluxe Timed Incubator expiry deadline; the Max Battle rotation gap remains unresolved because no reliable source for the pool active on December 6 was found."
     ],
     "unresolved": [
       "Exact seasonal Max Battle pool on December 6 and between Monday events.",
