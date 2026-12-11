@@ -59,6 +59,18 @@ async function readContent(root: string, subdir: string): Promise<ContentFile[]>
 }
 
 const diff = execFileSync("git", ["-C", headDir, "diff", "--name-status", "--no-renames", `${values["base-sha"]}...${values["head-sha"]}`], { encoding: "utf8" });
+
+/** The file as the PR's first commit touching it wrote it (the research task's version), if any. */
+function researchVersion(file: string): unknown {
+  try {
+    const commits = execFileSync("git", ["-C", headDir, "log", "--reverse", "--format=%H", `${values["base-sha"]}..${values["head-sha"]}`, "--", file], { encoding: "utf8" });
+    const first = commits.split("\n").find(Boolean);
+    if (!first) return undefined;
+    return JSON.parse(execFileSync("git", ["-C", headDir, "show", `${first}:${file}`], { encoding: "utf8" }));
+  } catch {
+    return undefined;
+  }
+}
 const changes = parseNameStatus(diff);
 const verdict = guardVerdict(changes, (file) => existsSync(path.join(baseDir, file)));
 
@@ -100,7 +112,7 @@ for (const change of changedContent) {
     weeks.push({
       file: change.path,
       week,
-      issues: [...issues.filter((issue) => issue.file === change.path), ...researchLogIssues(process.env.PR_BODY ?? "", data, change.path)],
+      issues: [...issues.filter((issue) => issue.file === change.path), ...researchLogIssues(process.env.PR_BODY ?? "", data, change.path, researchVersion(change.path))],
       links: week ? await links(week.sources.map((source) => source.url)) : null,
       ...(previous ? { previous } : {}),
       knownSeasonIds,

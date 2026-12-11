@@ -2,6 +2,8 @@
  * Research log check. The research task lists every page it opened in the PR body, one per line:
  * "<URL> — <id of the item it supports>", "<URL> — list" or "<URL> — excluded: <reason>". An id
  * named there that is not in the file usually means an item was researched and then dropped.
+ * The research commit's own version of the file counts too: an id it had is not "dropped" when
+ * the fix task later renamed or correctly removed it.
  * Only dated ids ("…-2026-12-08") are checked, so plain words after the dash are not mistaken for
  * ids. The PR body is data: it is parsed, never run.
  */
@@ -34,8 +36,12 @@ function itemIds(data: unknown): Set<string> {
   return new Set(items.flatMap((item) => (typeof item.id === "string" ? [item.id] : [])));
 }
 
-export function researchLogIssues(body: string, data: unknown, file: string): Issue[] {
-  const known = itemIds(data);
+/**
+ * Ids the log names that neither the file nor the research commit's version of it (`research`,
+ * the PR's first commit of the file) has. Without `research`, only the file counts.
+ */
+export function researchLogIssues(body: string, data: unknown, file: string, research?: unknown): Issue[] {
+  const known = new Set([...itemIds(data), ...(research === undefined ? [] : itemIds(research))]);
   const missing = new Map<string, string>();
   for (const entry of parseResearchLog(body)) {
     for (const id of entry.ids) if (!known.has(id) && !missing.has(id)) missing.set(id, entry.url);
