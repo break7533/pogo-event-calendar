@@ -1252,7 +1252,7 @@
       ]
     },
     {
-      "id": "ho-oh-in-5-star-raid-battles-2026-12-16",
+      "id": "ho-oh-in-five-star-raid-battles-2026-12-16",
       "title": "Ho-Oh in Five-Star Raid Battles",
       "category": "other",
       "points": [
@@ -1623,7 +1623,7 @@
       ]
     },
     {
-      "id": "lugia-in-5-star-raid-battles-2026-12-23",
+      "id": "lugia-in-five-star-raid-battles-2026-12-23",
       "title": "Lugia in Five-Star Raid Battles",
       "category": "other",
       "points": [
@@ -1675,7 +1675,7 @@
       ]
     },
     {
-      "id": "tornadus-thundurus-and-landorus-therian-formes-in-5-star-raid-battles-2026-12-30",
+      "id": "tornadus-thundurus-and-landorus-therian-formes-in-five-star-raid-battles-2026-12-30",
       "title": "Tornadus, Thundurus, and Landorus (Therian Formes) in Five-Star Raid Battles",
       "category": "other",
       "points": [
@@ -1821,7 +1821,8 @@
       ],
       "caveats": [
         "Details from Leek Duck; no official post found."
-      ]
+      ],
+      "confirmation": "confirmed-dated"
     },
     {
       "id": "choose-your-path-daydream-destinations-2027-01-26",
@@ -1848,7 +1849,8 @@
       ],
       "caveats": [
         "Details from Leek Duck; no official post found."
-      ]
+      ],
+      "confirmation": "confirmed-dated"
     }
   ],
   "sources": [
@@ -2189,7 +2191,8 @@
       "The official Pokémon GO news index and current season page were opened. Several event-specific details and raid lineups are available only from Leek Duck and are marked single-source.",
       "The official news index exposed a recent-post list, but not every post from the full six-week period could be independently item-checked; older items that had already ended before December 6 were excluded.",
       "The current season page lists seasonal GO Pass milestone bonuses; no separate season-wide gameplay bonus list was stated there.",
-      "Reviewed by the weekly fix task: fixed slug-title (3), coverage-mismatch (1); checked 17 facts, corrected 0; upgraded 2 items to official; added 3 missing items; added four research deadlines and aligned research-log raid IDs."
+      "Reviewed by the weekly fix task: fixed slug-title (3), coverage-mismatch (1); checked 17 facts, corrected 0; upgraded 2 items to official; added 3 missing items; added four research deadlines and aligned research-log raid IDs.",
+      "Fixed after review by the weekly fix task: schema (2 missing confirmation values), research-log IDs (3 raid entries)."
     ],
     "unresolved": [
       "The daily order of the eight Pokémon Champions five-star raid bosses is not announced.",
