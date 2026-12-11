@@ -46,3 +46,14 @@ One sticky comment per PR (marker `<!-- go-field-guide-pr-report -->`), updated 
 - The PR helpers job holds a write token (labels, comments). It runs the **base** branch's code and reads the PR head only as data, so a PR cannot change the code that judges it.
 - The connector's token can edit `content/` and `scripts/`, but not `.github/workflows/` (no Workflows permission), so it cannot change the workflow either.
 - On the PR that first adds a helper, the base branch does not have it yet; the job notes this in its summary and skips.
+
+## Season proposals (S3)
+
+- Every week file carries the seasons the research task detected (`season.detected[]`: the current one and an announced next one), each with a `themeProposal` palette. The prompt does not change for this.
+- `.github/workflows/season.yml` runs when a week file lands on `main`, and on a manual run (Actions → Season proposals → Run workflow). It runs `main`'s own code only.
+- `scripts/propose-season.ts` reads the latest published week; every detected season without a file in `content/seasons/` gets `content/seasons/<id>.json` built from the proposal (`src/ci/season.ts`: dates, bonuses, cited sources, palette, rationale as `contrastNotes`).
+- The workflow pushes `season/<id>`, opens a PR labelled `season-proposal` (body: sources, palette table with the validator's contrast pairs, rationale, checklist) and starts `ci.yml` on that branch, because PRs opened with the Actions token trigger no workflows. It skips a season when that branch or any earlier PR for it (open, closed or merged) exists.
+- Season PRs are never merged automatically. Review the dates, sources and palette, edit the branch if needed, and merge. The palette applies from the season's start date (W6).
+- The weekly PR report marks each detected season "known" or "new".
+- Repo setting needed (done): "Allow GitHub Actions to create and approve pull requests".
+

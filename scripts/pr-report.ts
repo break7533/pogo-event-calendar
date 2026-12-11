@@ -60,11 +60,16 @@ const diff = execFileSync("git", ["-C", headDir, "diff", "--name-status", "--no-
 const changes = parseNameStatus(diff);
 const verdict = guardVerdict(changes, (file) => existsSync(path.join(baseDir, file)));
 
-const [headWeeks, headSeasons, baseWeeks] = await Promise.all([
+const [headWeeks, headSeasons, baseWeeks, baseSeasons] = await Promise.all([
   readContent(headDir, "weeks"),
   readContent(headDir, "seasons"),
   readContent(baseDir, "weeks"),
+  readContent(baseDir, "seasons"),
 ]);
+const knownSeasonIds = baseSeasons.flatMap((file) => {
+  const result = SeasonSchema.safeParse(file.data);
+  return result.success ? [result.data.id] : [];
+});
 const promptVersion = await readFile(path.join(baseDir, "prompts", "VERSION"), "utf8").then((text) => text.trim(), () => undefined);
 const issues = [
   ...jsonIssues,
@@ -96,6 +101,7 @@ for (const change of changedContent) {
       issues: [...issues.filter((issue) => issue.file === change.path), ...researchLogIssues(process.env.PR_BODY ?? "", data, change.path)],
       links: week ? await links(week.sources.map((source) => source.url)) : null,
       ...(previous ? { previous } : {}),
+      knownSeasonIds,
     });
     continue;
   }

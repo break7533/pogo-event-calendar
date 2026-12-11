@@ -1,0 +1,81 @@
+# Season proposals (spec §9, S3). When a week file lands on main (or on a manual run), every
+# season the latest published week detected that has no file in content/seasons/ gets a
+# "season-proposal" PR built from the research task's proposal. Never merged automatically.
+# Runs main's own code only. Needs the repo setting "Allow GitHub Actions to create and approve
+# pull requests".
+name: Season proposals
+
+on:
+  push:
+    branches: [main]
+    paths: ["content/weeks/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: season-proposals
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    name: Propose new seasons
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the season/<id> branch
+      pull-requests: write # open the proposal PR
+      issues: write # create the label
+      actions: write # start ci.yml on the new branch (PRs opened with this token trigger no workflows)
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Find new seasons
+        run: node scripts/propose-season.ts --out "$RUNNER_TEMP/seasons"
+
+      - name: Open one PR per new season
+        run: |
+          gh label create season-proposal --repo "$REPO" --force --color FBCA04 \
+            --description "New season file built from a week's proposal; review and merge by hand"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          while IFS="$(printf '\t')" read -r id name; do
+            [ -n "$id" ] || continue
+            branch="season/$id"
+            if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+              echo "$branch already exists; skipped."
+              continue
+            fi
+            # Any earlier proposal for this season (open, closed or merged) blocks a new one.
+            if [ -n "$(gh pr list --repo "$REPO" --head "$branch" --state all --json number --jq '.[0].number // empty')" ]; then
+              echo "A PR for $branch already exists; skipped."
+              continue
+            fi
+            git switch -q -c "$branch" origin/main
+            mkdir -p content/seasons
+            cp "$RUNNER_TEMP/seasons/$id.json" "content/seasons/$id.json"
+            git add "content/seasons/$id.json"
+            git commit -q -m "content: propose season $id"
+            git push -q origin "$branch"
+            gh pr create --repo "$REPO" --base main --head "$branch" --label season-proposal \
+              --title "Season proposal: $name" --body-file "$RUNNER_TEMP/seasons/$id.md"
+            gh workflow run ci.yml --repo "$REPO" --ref "$branch"
+            git switch -q main
+          done < "$RUNNER_TEMP/seasons/new.tsv"

@@ -75,3 +75,18 @@ describe("renderReport", () => {
     expect(manual).not.toContain("### Week");
   });
 });
+
+describe("season state (S3)", () => {
+  it("marks a detected season known or new against the base branch's season files", async () => {
+    const { readFile } = await import("node:fs/promises");
+    const path = await import("node:path");
+    const { WeekSchema } = await import("../content/schema/index.ts");
+    const real = WeekSchema.parse(JSON.parse(await readFile(path.resolve(import.meta.dirname, "../../content/weeks/2026-12-06.json"), "utf8")));
+    const section = (knownSeasonIds: string[]) => ({ file: "content/weeks/2026-12-06.json", week: real, issues: [], links: null, knownSeasonIds });
+    const render = (known: string[]) =>
+      renderReport({ verdict: { label: "weekly-auto", reasons: [] }, changes: [], weeks: [section(known)], otherIssues: [], otherLinks: [] });
+    expect(render([])).toContain("Daydream Destinations (`daydream-destinations`, Tue 1 Dec 2026 · 10:00 – Mon 1 Mar 2027 · 10:00) · new: proposed in a season-proposal PR when this week is merged");
+    expect(render(["daydream-destinations"])).toContain("· known");
+  });
+});
+
