@@ -45,6 +45,8 @@ export type WeekContext = {
   seasonIds: ReadonlySet<string>;
   /** Contents of prompts/VERSION, when it exists. */
   promptVersion?: string;
+  /** Item ids an earlier week file already uses: stable ids win over the naming rules (spec D4). */
+  earlierIds?: ReadonlySet<string>;
   report: Report;
   /** Set when the file failed the schema and only its schema-valid items are checked (salvage.ts). */
   partial?: {
@@ -150,7 +152,7 @@ export function validateWeek(week: Week, context: WeekContext): void {
     }
   }
   if (published && context.promptVersion !== undefined && week.promptVersion !== context.promptVersion) {
-    report("warning", "prompt-version", "promptVersion", `promptVersion "${week.promptVersion}" differs from prompts/VERSION "${context.promptVersion}". Update the scheduled task's prompt.`);
+    report("warning", "prompt-version", "promptVersion", `promptVersion "${week.promptVersion}" differs from prompts/VERSION "${context.promptVersion}". The file was written with another prompt version.`);
   }
 
   // --- Ids ---------------------------------------------------------------------------------------
@@ -396,6 +398,8 @@ export function validateWeek(week: Week, context: WeekContext): void {
 
   // --- Naming (warnings) -------------------------------------------------------------------------
   const checkName = (item: { id: string; title: string }, start: TimePoint, path: string) => {
+    // An id an earlier week already used stays, even when the title or start changed since.
+    if (context.earlierIds?.has(item.id)) return;
     const missing = slugWordsMissingFromTitle(item.id, item.title);
     if (missing.length > 0) {
       report("warning", "slug-title", `${path}.id`, `${item.id}: id word(s) ${missing.map((word) => `"${word}"`).join(", ")} do not appear in the title "${item.title}".`);

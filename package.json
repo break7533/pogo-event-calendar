@@ -19,7 +19,8 @@
     "schema": "node scripts/export-schema.ts",
     "validate": "node scripts/validate-content.ts",
     "test:e2e": "playwright test",
-    "score": "node scripts/score-run.ts"
+    "score": "node scripts/score-run.ts",
+    "check-week": "node scripts/check-week.ts"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",

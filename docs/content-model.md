@@ -47,7 +47,7 @@ The data model is spec §8. The source of truth is the Zod code in `src/content/
 | `published-changed`, `published-deleted` | error | With `--base <ref>`: published weeks in `<ref>` are unchanged except appended `corrections[]`. |
 | `verification` | warning | `corroborated` cites two independent sites; an item citing an official source is marked `official`. |
 | `listing-url` | warning | Sources are an item's own page, not a home, index, listing or schedule page (`/events`, `…-schedule`). |
-| `slug-title`, `id-date` | warning | Id words appear in the title; the id ends with the start date. |
+| `slug-title`, `id-date` | warning | Id words appear in the title; the id ends with the start date. Skipped for ids an earlier week uses (stable ids win, C5). |
 | `priorities` | warning | Priority ranks run 1…n. |
 | `prompt-version` | warning | `promptVersion` matches `prompts/VERSION` (when that file exists). |
 | `category-changed` | warning | A reused id keeps its category across weeks. |

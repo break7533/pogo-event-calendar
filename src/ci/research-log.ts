@@ -37,8 +37,18 @@ function itemIds(data: unknown): Set<string> {
 }
 
 /**
+ * The research task's version of the file: the first of the PR's versions (oldest first) that
+ * has any items. A tool that creates the file empty and fills it in later commits writes
+ * placeholders first (`{}` in PR #41), which must not count as the research version.
+ */
+export function researchVersionOf(versions: Iterable<unknown>): unknown {
+  for (const version of versions) if (itemIds(version).size > 0) return version;
+  return undefined;
+}
+
+/**
  * Ids the log names that neither the file nor the research commit's version of it (`research`,
- * the PR's first commit of the file) has. Without `research`, only the file counts.
+ * see researchVersionOf) has. Without `research`, only the file counts.
  */
 export function researchLogIssues(body: string, data: unknown, file: string, research?: unknown): Issue[] {
   const known = new Set([...itemIds(data), ...(research === undefined ? [] : itemIds(research))]);
