@@ -58,9 +58,14 @@
   color: var(--ink-muted);
 }
 
+/* W8: each month is a white card on the season tint (status colors need a white ground). */
 .month {
   display: grid;
   gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
 }
 
 .monthHeading {
@@ -69,13 +74,12 @@
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--rule);
+  color: var(--season-primary);
 }
 
 .rows {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -84,6 +88,13 @@
 .row {
   display: grid;
   gap: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+
+.row:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .day {

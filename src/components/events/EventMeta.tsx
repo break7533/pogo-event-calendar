@@ -34,16 +34,6 @@ function FlagParts({ event }: { event: Event }) {
   );
 }
 
-/** Kicker and flags on one line (compact blocks). */
-export function EventMeta({ event }: { event: Event }) {
-  return (
-    <p className={styles.meta}>
-      <KickerParts event={event} />
-      <FlagParts event={event} />
-    </p>
-  );
-}
-
 /** Category and scope only: the feature card's header band, in the band's text color. */
 export function EventKicker({ event }: { event: Event }) {
   return (

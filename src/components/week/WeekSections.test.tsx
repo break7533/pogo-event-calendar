@@ -1,15 +1,24 @@
 import { render, screen, within } from "@testing-library/react";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import { expectedTextsAt, normalize, readCoverageRows } from "../../../tests/support/coverage.ts";
 import { readFixture } from "../../../tests/support/fixtures.ts";
 import { VERIFICATION_NOTICES } from "../../content/labels.ts";
 import { WeekSchema, type Week } from "../../content/schema/index.ts";
+import { NewsPage } from "../../pages/NewsPage.tsx";
 import { WeekPage } from "../../pages/WeekPage.tsx";
 
 const real = WeekSchema.parse(JSON.parse(await readFile(path.resolve(import.meta.dirname, "../../../content/weeks/2026-12-06.json"), "utf8")));
 const fixture = WeekSchema.parse(await readFixture("weeks/2026-12-07.json"));
+
+// The dev fixture is not a published week, so the aggregation skips it: build its News page entries here.
+const fixtureNews = fixture.news.map((item) => ({
+  ...item,
+  weekId: fixture.id,
+  sources: fixture.sources.filter((source) => item.sourceIds.includes(source.id)),
+}));
 
 const region = (name: string) => screen.getByRole("region", { name });
 const h3s = (name: string) => within(region(name)).getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent);
@@ -19,7 +28,7 @@ describe("featured and other events", () => {
     ["the first published week", real],
     ["the dev fixture", fixture],
   ])("shows every event once: featured in order, the rest by start, GO Passes under Passes (%s)", (_name, week: Week) => {
-    render(<WeekPage week={week} />);
+    render(<MemoryRouter><WeekPage week={week} /></MemoryRouter>);
     const byId = new Map(week.events.map((event) => [event.id, event]));
     expect(h3s("Featured")).toEqual(week.featuredEventIds.map((id) => byId.get(id)?.title));
     const passEvents = week.events.filter((event) => event.category === "go-pass" && event.pass);
@@ -29,13 +38,13 @@ describe("featured and other events", () => {
   });
 
   it("keeps every time outside closed sections (the folds for what is over excepted)", () => {
-    const { container } = render(<WeekPage week={fixture} />);
+    const { container } = render(<MemoryRouter><WeekPage week={fixture} /></MemoryRouter>);
     expect(container.querySelectorAll("details").length).toBeGreaterThan(0);
     expect(container.querySelectorAll("details:not([open]):not([data-over]) time")).toHaveLength(0);
   });
 
   it("groups Community Day bonuses by window, open, and shows the day columns", () => {
-    render(<WeekPage week={fixture} />);
+    render(<MemoryRouter><WeekPage week={fixture} /></MemoryRouter>);
     const card = screen.getByRole("article", { name: "December Community Day" });
     expect(within(card).getAllByRole("heading", { level: 4 }).map((heading) => heading.textContent)).toEqual(
       expect.arrayContaining(["Saturday 12 December", "Sunday 13 December"]),
@@ -49,14 +58,14 @@ describe("featured and other events", () => {
 
 describe("rotations and passes", () => {
   it("lists each rotation with its entries and times", () => {
-    render(<WeekPage week={real} />);
+    render(<MemoryRouter><WeekPage week={real} /></MemoryRouter>);
     expect(h3s("Raids and battles")).toEqual(real.rotations.map((rotation) => rotation.title));
     const shadow = screen.getByRole("article", { name: "Shadow Raid Rotation" });
     expect(within(shadow).getByText("Shadow Dialga")).toBeInTheDocument();
   });
 
   it("shows pass rewards, milestones (Deluxe marked) and claim dates", () => {
-    render(<WeekPage week={fixture} />);
+    render(<MemoryRouter><WeekPage week={fixture} /></MemoryRouter>);
     const pass = screen.getByRole("article", { name: "Pokémon Champions Celebration: event pass" });
     expect(within(pass).getByRole("table")).toBeInTheDocument();
     expect(within(pass).getByText("Deluxe (paid)")).toBeInTheDocument();
@@ -69,13 +78,13 @@ describe("rotations and passes", () => {
 
 describe("verification", () => {
   it("states a shared level once and labels nothing (dev fixture: all unverified)", () => {
-    render(<WeekPage week={fixture} />);
+    render(<MemoryRouter><WeekPage week={fixture} /></MemoryRouter>);
     expect(screen.getByText(VERIFICATION_NOTICES.unverified)).toBeInTheDocument();
     expect(screen.queryByText("Unverified")).toBeNull();
   });
 
   it("labels only the exceptions when levels differ, and links each item's sources", () => {
-    render(<WeekPage week={real} />);
+    render(<MemoryRouter><WeekPage week={real} /></MemoryRouter>);
     expect(screen.queryByText(VERIFICATION_NOTICES["single-source"])).toBeNull();
     expect(screen.getAllByText("Single source").length).toBeGreaterThan(0);
     expect(screen.queryByText("Official")).toBeNull();
@@ -86,8 +95,14 @@ describe("verification", () => {
 });
 
 describe("fixture coverage (W3 done when: every line of docs/fixture-coverage.md is visible)", () => {
-  it("shows every text each row points at (editor notes excepted)", async () => {
-    const { container } = render(<WeekPage week={fixture} />);
+  // W8: news after the week lives on the News page, so the rows are checked on both pages.
+  it("shows every text each row points at (editor notes excepted), on This week or News", async () => {
+    const { container } = render(
+      <MemoryRouter>
+        <WeekPage week={fixture} />
+        <NewsPage items={fixtureNews} latestId={fixture.id} />
+      </MemoryRouter>,
+    );
     const page = normalize(container.textContent ?? "");
     const rows = (await readCoverageRows()).filter((row) => row.kind !== "layout");
     expect(rows.length).toBeGreaterThan(150);
@@ -98,7 +113,7 @@ describe("fixture coverage (W3 done when: every line of docs/fixture-coverage.md
   });
 
   it("never shows editor notes (validationSummary)", () => {
-    const { container } = render(<WeekPage week={real} />);
+    const { container } = render(<MemoryRouter><WeekPage week={real} /></MemoryRouter>);
     const page = normalize(container.textContent ?? "");
     for (const note of [...real.validationSummary.warnings, ...real.validationSummary.unresolved]) expect(page).not.toContain(normalize(note));
   });

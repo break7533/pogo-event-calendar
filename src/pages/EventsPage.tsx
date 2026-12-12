@@ -90,9 +90,10 @@ export function EventsPage({ entries, latestId }: Props) {
   };
 
   return (
+    <>
+      <PageHeader kicker="Events" title="Event calendar" lead="Every event and dated announcement from the weekly briefings, by month." />
     <Container spaced>
     <div className={styles.page}>
-      <PageHeader kicker="Events" title="Event calendar" lead="Every event and dated announcement from the weekly briefings, by month." />
       <div className={styles.filters}>
         <label className={styles.select}>
           <span>Category</span>
@@ -142,5 +143,6 @@ export function EventsPage({ entries, latestId }: Props) {
       {shown.length === 0 ? <p className={styles.empty}>{entries.length === 0 ? "No briefing has been published yet." : "Nothing matches these filters."}</p> : null}
     </div>
     </Container>
+    </>
   );
 }

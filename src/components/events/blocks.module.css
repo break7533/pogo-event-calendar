@@ -117,6 +117,54 @@
   border-top: 1px solid var(--rule);
 }
 
+/* Event card (W8): category-tone band, white body. */
+.card {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  scroll-margin-top: var(--space-5);
+}
+
+.cardBand {
+  padding: var(--space-2) var(--space-4);
+  background: var(--tone-other);
+  color: var(--ink);
+}
+
+.card[data-tone="community"] .cardBand {
+  background: var(--tone-community);
+}
+
+.card[data-tone="raid"] .cardBand {
+  background: var(--tone-raid);
+}
+
+.card[data-tone="battle"] .cardBand {
+  background: var(--tone-battle);
+}
+
+.card[data-tone="pass"] .cardBand {
+  background: var(--tone-pass);
+}
+
+.card[data-tone="event"] .cardBand {
+  background: var(--tone-event);
+}
+
+.card[data-tone="research"] .cardBand {
+  background: var(--tone-research);
+}
+
+.cardBody {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+}
+
 .featureTitle {
   font-size: var(--text-xl);
 }

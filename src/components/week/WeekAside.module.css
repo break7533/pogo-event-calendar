@@ -1,13 +1,12 @@
-/* Two white cards on the featured band (W8). */
+/* Expiring card (W8): urgency groups, date tiles, countdowns. */
 .aside {
   display: grid;
   align-content: start;
-  gap: var(--space-4);
 }
 
 .card {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
   border: 1px solid var(--rule);
   border-radius: var(--radius-lg);
@@ -16,6 +15,15 @@
 }
 
 .heading {
+  font-size: var(--text-xl);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.groupTitle {
   font-family: var(--font-body);
   font-size: var(--text-xs);
   font-weight: 700;
@@ -24,7 +32,10 @@
   color: var(--season-primary);
 }
 
-/* Compact rows: every upcoming deadline stays visible, so each takes little room. */
+.soon .groupTitle {
+  color: var(--status-caution);
+}
+
 .deadlines {
   display: grid;
   gap: var(--space-2);
@@ -35,29 +46,67 @@
 
 .deadline {
   display: grid;
-  gap: 0;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  grid-template-areas: "tile when" "tile what";
+  column-gap: var(--space-3);
+  align-items: start;
   font-size: var(--text-sm);
   line-height: 1.35;
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--rule);
 }
 
-.deadline:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
+.tile {
+  grid-area: tile;
+  display: grid;
+  justify-items: center;
+  padding: 3px 0 4px;
+  border-radius: var(--radius-sm);
+  background: var(--season-secondary);
+  color: var(--ink);
+  line-height: 1.1;
 }
 
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 var(--space-2);
+.soon .tile {
+  background: var(--status-caution);
+  color: #ffffff;
+}
+
+.tileDay,
+.tileMonth {
+  font-size: 0.6875rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tileDate {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 650;
 }
 
 .when {
+  grid-area: when;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
   font-size: var(--text-xs);
   font-weight: 700;
+}
+
+.countdown {
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.soon .countdown {
+  color: var(--status-caution);
+}
+
+.what {
+  grid-area: what;
+  display: grid;
+  min-width: 0;
 }
 
 .kind {
@@ -65,20 +114,19 @@
   color: var(--ink-muted);
 }
 
+.label {
+  overflow-wrap: anywhere;
+}
+
 .none {
   font-size: var(--text-sm);
   color: var(--ink-muted);
 }
 
-.priorities {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding-left: var(--space-5);
-  font-size: var(--text-sm);
+.passed .tile {
+  opacity: 0.6;
 }
 
-.passed .when,
 .passed .label {
   color: var(--ink-muted);
 }

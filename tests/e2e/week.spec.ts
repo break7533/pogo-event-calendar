@@ -35,7 +35,8 @@ test.describe("this week", () => {
     const featured = await box(page, "Featured");
     const expiring = await box(page, "Expiring");
     expect(expiring.x).toBeGreaterThan(featured.x + featured.width);
-    await page.mouse.wheel(0, 1200);
+    // W8: Worth doing comes first, so the featured band starts lower.
+    await page.mouse.wheel(0, 2000);
     await expect.poll(async () => (await box(page, "Expiring")).y).toBeLessThan(200);
   });
 
@@ -64,13 +65,16 @@ test.describe("this week", () => {
     await expect(page.locator(target)).toBeInViewport();
   });
 
-  test("the rest of the briefing follows: priorities, coming soon, sources and notes", async ({ page }) => {
+  test("the rest of the briefing follows: worth doing, sources and notes, and a link to News", async ({ page }) => {
     await page.goto("");
     // Right now (latest week, after mount) or Key dates.
     await expect(page.getByRole("region", { name: /^(Right now|Key dates)$/ })).toBeVisible();
-    for (const name of ["What is worth doing", "Coming soon", "Sources and notes"]) {
-      await expect(page.getByRole("region", { name })).toBeVisible();
+    for (const name of ["Worth doing", "Raids and battles", "Sources and notes"]) {
+      await expect(page.getByRole("region", { name, exact: true })).toBeVisible();
     }
+    // W8: no Coming soon on This week; announced events live on the News page.
+    await expect(page.getByRole("region", { name: "Coming soon" })).toHaveCount(0);
+    if (latestWeek?.news.length) await expect(page.getByRole("link", { name: /see News$/ })).toHaveAttribute("href", /\/news\/?$/);
   });
 
   test("a closed section opens with the keyboard", async ({ page }) => {

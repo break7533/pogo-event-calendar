@@ -40,13 +40,15 @@ export function NewsPage({ items, latestId }: Props) {
   const dated = items.filter(isDated);
   const pending = items.filter((item) => !isDated(item));
   return (
+    <>
+      <PageHeader kicker="News" title="Coming soon" lead="Announced events from the weekly briefings: dated ones first, then those with dates or details still pending." />
     <Container spaced>
     <div className={styles.page}>
-      <PageHeader kicker="News" title="Coming soon" lead="Announced events from the weekly briefings: dated ones first, then those with dates or details still pending." />
       <Group id="dated" title="Dated" items={dated} latestId={latestId} />
       <Group id="pending" title="Dates or details pending" items={pending} latestId={latestId} />
       {items.length === 0 ? <p className={styles.empty}>No announcements yet.</p> : null}
     </div>
     </Container>
+    </>
   );
 }

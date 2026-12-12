@@ -93,9 +93,10 @@ describe("right now and what is over (W8)", () => {
     const items = within(screen.getByRole("region", { name: "Right now" })).getAllByRole("listitem");
     expect(items[0]).toHaveTextContent(/^Happening now · Sat 12 Dec · 14:00–17:00December Community Day 2026/);
     expect(items.at(-1)).toHaveTextContent(/^Next · /);
-    // No deadline has passed yet on Saturday; the days before today fold.
-    expect(folds(container)).toEqual(["Earlier this week (6 days)"]);
-    const earlier = container.querySelector("details[data-over]:last-of-type");
+    // No deadline has passed yet on Saturday. Folded: one ended pool in three rotations, the days
+    // before today, and the four other events that have ended (featured cards never fold).
+    expect(folds(container)).toEqual(["Already over (1)", "Already over (1)", "Already over (1)", "Earlier this week (6 days)", "Already over (4)"]);
+    const earlier = [...container.querySelectorAll("details[data-over]")].find((details) => details.querySelector("summary")?.textContent?.startsWith("Earlier"));
     expect([...(earlier?.querySelectorAll("h3 time") ?? [])].map((time) => time.textContent)).toEqual([
       "Sun 6 Dec",
       "Mon 7 Dec",
@@ -118,7 +119,7 @@ describe("right now and what is over (W8)", () => {
   it("unfolds the days once the week is over, and folds its passed deadlines", () => {
     const { container } = renderAt(afterTheWeek());
     expect(screen.getByRole("region", { name: "Key dates" })).toBeInTheDocument();
-    expect(folds(container)).toEqual(["Passed (1)"]);
+    expect(folds(container)).toEqual(["Passed (1)", "Already over (1)", "Already over (1)", "Already over (1)", "Already over (4)"]);
     const expiring = screen.getByRole("region", { name: "Expiring" });
     expect(expiring.querySelector("details[data-over]")).toHaveTextContent("Kingambit");
   });

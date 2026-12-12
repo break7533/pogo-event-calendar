@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import { readFixture } from "../../tests/support/fixtures.ts";
 import { WeekSchema } from "../content/schema/index.ts";
@@ -14,7 +15,7 @@ describe("WeekPage", () => {
     ["the first published week", real],
     ["the dev fixture", fixture],
   ])("renders %s from its JSON", (_name, week) => {
-    render(<WeekPage week={week} />);
+    render(<MemoryRouter><WeekPage week={week} /></MemoryRouter>);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1, name: week.title })).toBeInTheDocument();
     expect(screen.getByText(week.intro)).toBeInTheDocument();
@@ -27,11 +28,11 @@ describe("WeekPage", () => {
     const expiring = within(screen.getByRole("region", { name: "Expiring" })).getAllByRole("listitem");
     expect(expiring).toHaveLength(week.deadlines.length);
     const worthDoing = within(screen.getByRole("region", { name: "Worth doing" })).getAllByRole("listitem");
-    expect(worthDoing.map((item) => item.textContent)).toEqual([...week.priorities].sort((a, b) => a.rank - b.rank).map((item) => item.title));
+    expect(worthDoing.map((item) => item.querySelector("strong")?.textContent)).toEqual([...week.priorities].sort((a, b) => a.rank - b.rank).map((item) => item.title));
   });
 
   it("shows one day group per day of the period, with the week's sessions", () => {
-    render(<WeekPage week={real} />);
+    render(<MemoryRouter><WeekPage week={real} /></MemoryRouter>);
     const glance = screen.getByRole("region", { name: "At a glance" });
     const days = within(glance).getAllByRole("heading", { level: 3 });
     expect(days.map((day) => day.querySelector("time")?.textContent)).toEqual([
@@ -49,7 +50,7 @@ describe("WeekPage", () => {
   });
 
   it("names the detected season and lists deadlines in time order", () => {
-    render(<WeekPage week={real} />);
+    render(<MemoryRouter><WeekPage week={real} /></MemoryRouter>);
     expect(screen.getByText("Daydream Destinations")).toBeInTheDocument();
     const times = within(screen.getByRole("region", { name: "Expiring" }))
       .getAllByRole("listitem")
@@ -61,7 +62,7 @@ describe("WeekPage", () => {
     ["the first published week", real],
     ["the dev fixture", fixture],
   ])("links each highlight to its item on the page (%s)", (_name, week) => {
-    const { container } = render(<WeekPage week={week} />);
+    const { container } = render(<MemoryRouter><WeekPage week={week} /></MemoryRouter>);
     const links = within(screen.getByRole("region", { name: "Highlights" })).getAllByRole("link");
     expect(links).toHaveLength(3);
     for (const link of links) {
@@ -71,12 +72,12 @@ describe("WeekPage", () => {
   });
 
   it("has no collapsed sections hiding times, except the folds for what is over", () => {
-    const { container } = render(<WeekPage week={real} />);
+    const { container } = render(<MemoryRouter><WeekPage week={real} /></MemoryRouter>);
     expect(container.querySelectorAll("details:not([open]):not([data-over]) time")).toHaveLength(0);
   });
 
   it("says when no week is published yet", () => {
-    render(<WeekPage week={null} />);
+    render(<MemoryRouter><WeekPage week={null} /></MemoryRouter>);
     expect(screen.getByRole("heading", { level: 1, name: "No briefing yet" })).toBeInTheDocument();
   });
 });

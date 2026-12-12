@@ -1,16 +1,23 @@
 /*
- * Full-width bands (W8): hero, Right now panel, highlights, featured band (season tint) with
- * the deadlines aside, At a glance, the rest. One DOM order for every width: in the featured
- * band the aside comes first (deadlines right after the highlights on narrow screens); from
- * 960px it moves to a sticky side column.
+ * This week (W8): hero band, Right now panel, highlights, Worth doing on the sand band, then the
+ * sections on the season tint: featured cards with Expiring beside them, raids and battles, At a
+ * glance, passes, other events, sources. One DOM order for every width: Expiring comes before the
+ * featured cards (right after Worth doing on narrow screens); from 960px it is a sticky column.
  */
-.highlights {
-  padding-block-start: var(--space-6);
-}
-
-.stack {
+.top {
   display: grid;
   gap: var(--space-4);
+  padding-block: var(--space-6);
+}
+
+.worth {
+  padding-block: var(--space-6);
+}
+
+.sections {
+  display: grid;
+  gap: var(--section-gap);
+  padding-block: var(--space-7) var(--space-8);
 }
 
 .featuredBand {
@@ -26,17 +33,6 @@
 
 .featured {
   grid-area: featured;
-  min-width: 0;
-}
-
-.restBand {
-  padding-block-start: 0;
-}
-
-.rest {
-  display: grid;
-  gap: var(--section-gap);
-  max-width: var(--main);
   min-width: 0;
 }
 

@@ -10,9 +10,11 @@ import { useLiveClock } from "../events/context.ts";
 import { LiveLabel } from "../events/Live.tsx";
 import styles from "./WeekTimeline.module.css";
 
-function DayList({ days, today }: { days: TimelineDay[]; today: string | null }) {
+/** The days side by side, left to right like a calendar; the strip scrolls sideways when they do not fit. */
+function DayList({ days, today, label }: { days: TimelineDay[]; today: string | null; label: string }) {
   const clock = useLiveClock();
   return (
+    <div className={styles.strip} role="group" aria-label={label} tabIndex={0}>
     <ol className={styles.days}>
       {days.map((day) => (
         <li key={day.date} className={`${styles.day} ${day.date === today ? styles.isToday : ""}`} {...(day.date === today ? { "aria-current": "date" as const } : {})}>
@@ -46,12 +48,14 @@ function DayList({ days, today }: { days: TimelineDay[]; today: string | null })
         </li>
       ))}
     </ol>
+    </div>
   );
 }
 
 /**
- * "At a glance": one card per day of the period (spec §6), rows from buildTimeline. On the
- * latest week, after mount and until it ends, the days before today fold under "Earlier this week".
+ * "At a glance": one card per day of the period (spec §6), side by side as a week strip (W8),
+ * rows from buildTimeline. On the latest week, after mount and until it ends, the days before
+ * today fold under "Earlier this week".
  */
 export function WeekTimeline({ week }: { week: Week }) {
   const zone = useViewerTimeZone();
@@ -71,10 +75,10 @@ export function WeekTimeline({ week }: { week: Week }) {
       </div>
       {earlier.length > 0 ? (
         <Disclosure summary={`Earlier this week (${earlier.length} ${earlier.length === 1 ? "day" : "days"})`} over>
-          <DayList days={earlier} today={today} />
+          <DayList days={earlier} today={today} label="Earlier days" />
         </Disclosure>
       ) : null}
-      <DayList days={shown} today={today} />
+      <DayList days={shown} today={today} label={earlier.length > 0 ? "Today and the rest of the week" : "Days of the week"} />
     </section>
   );
 }

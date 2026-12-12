@@ -10,8 +10,8 @@ import { WeekHeader } from "../components/week/WeekHeader.tsx";
 import {
   sharedVerification,
   VerificationNotice,
-  WeekComingSoon,
   WeekFeatured,
+  WeekNewsLink,
   WeekOtherEvents,
   WeekPasses,
   WeekPriorities,
@@ -33,17 +33,11 @@ type Props = {
   newIds?: readonly string[];
 };
 
-/** "/" (latest week) and "/weeks/:id": the whole briefing, in full-width bands (W2–W4, W8). */
+/** "/" (latest week) and "/weeks/:id": the whole briefing on the season tint (W2–W4, W8). */
 export function WeekPage({ week, previous = null, next = null, isLatest = true, newIds = [] }: Props) {
   if (!week) {
     return (
-      <Container spaced>
-        <PageHeader
-          kicker="This week"
-          title="No briefing yet"
-          lead="The first weekly briefing will appear here once it is published."
-        />
-      </Container>
+      <PageHeader kicker="This week" title="No briefing yet" lead="The first weekly briefing will appear here once it is published." />
     );
   }
   return <WeekContent week={week} previous={previous} next={next} isLatest={isLatest} newIds={newIds} />;
@@ -66,13 +60,14 @@ function WeekContent({ week, previous, next, isLatest, newIds }: Required<Props>
       <Container>
         <RightNow week={week} />
       </Container>
-      <Band className={styles.highlights}>
-        <div className={styles.stack}>
-          <Highlights highlights={week.highlights} />
-          {shared ? <VerificationNotice level={shared} /> : null}
-        </div>
+      <Container className={styles.top}>
+        <Highlights highlights={week.highlights} />
+        {shared ? <VerificationNotice level={shared} /> : null}
+      </Container>
+      <Band tone="sand" className={styles.worth}>
+        <WeekPriorities week={week} />
       </Band>
-      <Band tone="tint">
+      <Container className={styles.sections}>
         <div className={styles.featuredBand}>
           <div className={styles.aside}>
             <WeekAside week={week} />
@@ -81,20 +76,13 @@ function WeekContent({ week, previous, next, isLatest, newIds }: Required<Props>
             <WeekFeatured week={week} />
           </div>
         </div>
-      </Band>
-      <Band>
+        <WeekRotations week={week} />
         <WeekTimeline week={week} />
-      </Band>
-      <Band className={styles.restBand}>
-        <div className={styles.rest}>
-          <WeekOtherEvents week={week} />
-          <WeekRotations week={week} />
-          <WeekPasses week={week} />
-          <WeekPriorities week={week} />
-          <WeekComingSoon week={week} />
-          <WeekSourcesNotes week={week} />
-        </div>
-      </Band>
+        <WeekPasses week={week} />
+        <WeekOtherEvents week={week} />
+        <WeekSourcesNotes week={week} />
+        <WeekNewsLink week={week} />
+      </Container>
     </ItemContext>
   );
 }

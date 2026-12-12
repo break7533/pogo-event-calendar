@@ -1,8 +1,9 @@
+import type { CategoryId } from "../../content/categories.ts";
 import type { Event } from "../../content/schema/index.ts";
 import { Disclosure } from "../common/Disclosure.tsx";
 import { TimeRange } from "../common/TimeText.tsx";
 import { Caveats, SourceLinks } from "./Attestation.tsx";
-import { EventFlags, EventKicker, EventMeta } from "./EventMeta.tsx";
+import { EventFlags, EventKicker } from "./EventMeta.tsx";
 import { BonusList, EncounterGroups, MoveList, NoteList, PaidList, RequirementList, WindowList } from "./EventParts.tsx";
 import styles from "./blocks.module.css";
 
@@ -68,38 +69,63 @@ export function EventFeature({ event }: { event: Event }) {
   );
 }
 
-/** L2 compact block: the essentials visible, the rest under "Details" (no times inside). */
+const TONES: Record<CategoryId, string> = {
+  "community-day": "community",
+  "community-day-classic": "community",
+  "spotlight-hour": "community",
+  "hatch-day": "community",
+  "raid-day": "raid",
+  "raid-hour": "raid",
+  "max-battles": "raid",
+  "go-battle-league": "battle",
+  "go-pass": "pass",
+  event: "event",
+  "seasonal-event": "event",
+  "go-tour": "event",
+  "special-research": "research",
+  other: "other",
+};
+
+/**
+ * L2 card (W8): a band in the category's tone (category and scope, as text), then the
+ * essentials; the rest under "Details" (no times inside).
+ */
 export function EventSummary({ event }: { event: Event }) {
   const titleId = `${itemAnchor(event.id)}-title`;
   const hasDetails = Boolean(
     event.description || event.encounters?.length || event.bonuses?.length || event.moves?.length || event.paid?.length || event.notes?.length,
   );
   return (
-    <article id={itemAnchor(event.id)} className={styles.summaryBlock} aria-labelledby={titleId}>
-      <EventMeta event={event} />
-      <h3 id={titleId} className={styles.summaryTitle}>
-        {event.title}
-      </h3>
-      <p className={styles.when}>
-        <TimeRange window={event.window} />
-      </p>
-      <p>{event.summary}</p>
-      <WindowList event={event} />
-      {event.requirements?.length ? <RequirementList requirements={event.requirements} /> : null}
-      <PassLink event={event} />
-      <Caveats caveats={event.caveats} unknowns={event.unknowns} />
-      <div className={styles.disclosures}>
-        {hasDetails ? (
-          <Disclosure summary="Details">
-            {event.description ? <p>{event.description}</p> : null}
-            {event.encounters?.length ? <EncounterGroups event={event} groups={event.encounters} /> : null}
-            {event.bonuses?.length ? <BonusList event={event} bonuses={event.bonuses} /> : null}
-            {event.moves?.length ? <MoveList event={event} moves={event.moves} /> : null}
-            {event.paid?.length ? <PaidList paid={event.paid} /> : null}
-            <NoteList notes={event.notes} />
-          </Disclosure>
-        ) : null}
-        <SourceLinks ids={event.sourceIds} />
+    <article id={itemAnchor(event.id)} className={styles.card} data-tone={TONES[event.category]} aria-labelledby={titleId}>
+      <div className={styles.cardBand}>
+        <EventKicker event={event} />
+      </div>
+      <div className={styles.cardBody}>
+        <EventFlags event={event} />
+        <h3 id={titleId} className={styles.summaryTitle}>
+          {event.title}
+        </h3>
+        <p className={styles.when}>
+          <TimeRange window={event.window} />
+        </p>
+        <p>{event.summary}</p>
+        <WindowList event={event} />
+        {event.requirements?.length ? <RequirementList requirements={event.requirements} /> : null}
+        <PassLink event={event} />
+        <Caveats caveats={event.caveats} unknowns={event.unknowns} />
+        <div className={styles.disclosures}>
+          {hasDetails ? (
+            <Disclosure summary="Details">
+              {event.description ? <p>{event.description}</p> : null}
+              {event.encounters?.length ? <EncounterGroups event={event} groups={event.encounters} /> : null}
+              {event.bonuses?.length ? <BonusList event={event} bonuses={event.bonuses} /> : null}
+              {event.moves?.length ? <MoveList event={event} moves={event.moves} /> : null}
+              {event.paid?.length ? <PaidList paid={event.paid} /> : null}
+              <NoteList notes={event.notes} />
+            </Disclosure>
+          ) : null}
+          <SourceLinks ids={event.sourceIds} />
+        </div>
       </div>
     </article>
   );

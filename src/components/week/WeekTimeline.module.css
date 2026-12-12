@@ -17,11 +17,20 @@
   color: var(--ink-muted);
 }
 
-/* One white card per day; two or three columns on wide screens (W8). */
+/* Week strip (W8): one white card per day, side by side; scrolls sideways when they do not fit. */
+.strip {
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding-bottom: var(--space-2);
+}
+
 .days {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
-  align-items: start;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(15rem, 1fr);
+  align-items: stretch;
   gap: var(--space-3);
   margin: 0;
   padding: 0;
@@ -31,6 +40,7 @@
 .day {
   display: grid;
   align-content: start;
+  scroll-snap-align: start;
   gap: var(--space-3);
   padding: var(--space-4);
   border: 1px solid var(--rule);
@@ -74,10 +84,14 @@
 
 .row {
   display: grid;
-  grid-template-columns: 6.75rem minmax(0, 1fr);
-  column-gap: var(--space-3);
-  row-gap: 2px;
-  align-items: baseline;
+  gap: 2px;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--rule);
+}
+
+.rows > .row:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .time {
@@ -96,7 +110,6 @@
 }
 
 .tag {
-  grid-column: 2;
   font-size: var(--text-xs);
   color: var(--ink-muted);
 }

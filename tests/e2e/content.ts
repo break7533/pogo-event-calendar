@@ -11,6 +11,7 @@ type WeekFile = {
   endsOn: string;
   featuredEventIds: string[];
   rotations: { title: string }[];
+  news: { id: string }[];
 };
 
 const dir = path.resolve("content/weeks");

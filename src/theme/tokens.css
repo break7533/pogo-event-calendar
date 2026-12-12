@@ -15,13 +15,22 @@
 
   /* Season (neutral fallback) */
   --season-primary: #3e4c6b;
-  --season-secondary: #c9d1e3;
+  --season-secondary: #d8dfec;
   --season-accent: #dde3ef;
   --season-background: #f5f7fb;
   --season-surface: #ffffff;
   --season-text: #1d2433;
   --season-border: #d5dbe8;
   --season-on-primary: #ffffff;
+
+  /* Category tones (W8): the band on event cards, always with the category as text and icon. */
+  --tone-community: #f4e4c8;
+  --tone-raid: #e6def0;
+  --tone-battle: #f3dcdc;
+  --tone-pass: #e8e5d6;
+  --tone-event: #d9ede4;
+  --tone-research: #dce7f5;
+  --tone-other: #e7e5e0;
 
   /* Semantic (always paired with an icon and text) */
   --status-official: #1f7a4d;

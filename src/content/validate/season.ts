@@ -14,6 +14,12 @@ export const TEXT_PAIRS: [keyof SeasonTokens, keyof SeasonTokens][] = [
   ["text", "accent"],
 ];
 
+/** The site's ink and muted ink (src/theme/tokens.css), which sit on the season's tints (W8). */
+const SITE_TEXT: [string, string][] = [
+  ["ink", "#1D1C1A"],
+  ["muted", "#57544E"],
+];
+
 const span = (season: Season): TimeWindow => ({ start: season.startsAt, end: season.endsAt });
 
 export function validateSeason(season: Season, file: string, report: Report): void {
@@ -56,6 +62,15 @@ export function validateSeason(season: Season, file: string, report: Report): vo
       const onPrimary = Math.max(contrastRatio("#FFFFFF", tokens.primary), contrastRatio("#1D1C1A", tokens.primary));
       if (onPrimary < TEXT_CONTRAST) {
         report("error", "theme-contrast", `theme.${name}.primary`, `${name} primary ${tokens.primary} has contrast ${onPrimary.toFixed(2)}:1 with both white and dark text; the header band needs at least ${TEXT_CONTRAST}:1.`);
+      }
+      // The site's own text colors on the page background (secondary) and the sand band (accent).
+      for (const background of ["secondary", "accent"] as const) {
+        for (const [label, color] of SITE_TEXT) {
+          const ratio = contrastRatio(color, tokens[background]);
+          if (ratio < TEXT_CONTRAST) {
+            report("error", "theme-contrast", `theme.${name}.${background}`, `${name} ${background} ${tokens[background]} under the site's ${label} text ${color} has contrast ${ratio.toFixed(2)}:1; the page background needs at least ${TEXT_CONTRAST}:1.`);
+          }
+        }
       }
     }
   }
