@@ -32,7 +32,7 @@ export type MergeInput = {
 
 export type MergeDecision = { merge: boolean; dryRun: boolean; blockers: string[] };
 
-/** True when the week data carries the fix task's review line. Works on any parsed JSON. */
+/** True when the week data carries the review line (weekly review, or the older fix task). Works on any parsed JSON. */
 export function hasReviewLine(data: unknown): boolean {
   const warnings = (data as { validationSummary?: { warnings?: unknown } } | null)?.validationSummary?.warnings;
   return Array.isArray(warnings) && warnings.some((line) => typeof line === "string" && REVIEW_LINES.some((start) => line.startsWith(start)));

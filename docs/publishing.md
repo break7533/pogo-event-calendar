@@ -14,7 +14,7 @@ How a weekly briefing gets from the `/weekly` run to the site (spec §10). Phase
    - **Checks**: typecheck, lint, test, `npm run validate` (with `--base origin/<base>`, so published weeks stay unchanged), build, browser tests.
    - **PR helpers**: guard label, link check, Leek Duck check, preview comment (below), auto-merge decision.
 3. **Auto-merge** (S2): only `weekly-auto` PRs with every check green and the review line. Everything else waits for a human.
-4. **Deploy** (S1): GitHub Pages from `main`.
+4. **Deploy** (S1, `.github/workflows/deploy.yml`): GitHub Pages from `main`, after every merge (see "Deploy" below).
 
 ## Guard (`src/ci/guard.ts`)
 
@@ -79,9 +79,16 @@ One sticky comment per PR (marker `<!-- go-field-guide-pr-report -->`), updated 
   - the Leek Duck list was read and every entry is covered or explained (0 `leekduck-missing`);
   - the week file has the review line (`Reviewed by the weekly review…`; the older `Reviewed by the weekly fix task…` and `Fixed after review by the weekly fix task…` still count).
 - The decision is in the PR report ("**Auto-merge:** merges once Checks passes" or "no; waiting for or blocked by: …").
-- The `automerge` job in `ci.yml` runs after Checks and PR helpers pass. It runs no PR code, merges only the checked commit (`--match-head-commit`), and starts `season.yml` on `main`, since a merge made with the Actions token triggers no other workflow. S1 adds the deploy there.
+- The `automerge` job in `ci.yml` runs after Checks and PR helpers pass. It runs no PR code, merges only the checked commit (`--match-head-commit`), and starts `deploy.yml` and `season.yml` on `main`, since a merge made with the Actions token triggers no other workflow.
 - Branches ending in `-dryrun` get the full decision but never merge (S2 test PRs).
 - Anything else (prompt edits, a red or unreviewed PR, season PRs) waits for a human.
 - A change to the decision (`src/ci/`, `scripts/pr-report.ts`) applies only to PRs opened after it is merged, since PR helpers runs the base branch's code.
 - **Bot PRs:** GitHub holds CI on PRs opened by GitHub Actions (season proposals) until a person clicks "Approve workflows to run" on the PR. `season.yml` also starts `ci.yml` on the branch, which validates the file but is not shown in the PR's checks.
 
+## Deploy (S1)
+
+- `.github/workflows/deploy.yml` runs on every push to `main` (merges by a person), on manual runs (Actions → Deploy → Run workflow), and when the `automerge` job starts it after merging a weekly PR. It runs `main`'s own code only.
+- Job **Build** (read-only token): `npm ci`, `npm run validate`, `npm run build`, then uploads `build/client` (prerendered pages at the site root, `404.html` as the fallback) as the Pages artifact.
+- Job **Deploy** (`pages: write`, `id-token: write`, environment `github-pages`): publishes the artifact with `actions/deploy-pages`. One deployment at a time (`concurrency: pages`); a newer run waits.
+- Repo setting needed (user): Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+- Site: <https://break7533.github.io/pogo-event-calendar/>.
