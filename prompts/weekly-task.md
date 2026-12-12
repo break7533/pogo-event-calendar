@@ -46,8 +46,10 @@ and blocks the file.
 - Stable ids (critical): read the latest published week file (the newest `content/weeks/*.json`
   before PERIOD_START) and the season files in `content/seasons/` before researching. Every item
   that is already in last week's file keeps its `id` and `category` exactly, even when its title
-  changed or it moved from news to an event; a raid boss that was news keeps that id in the
-  research log. Only new items get new ids, by the IDs rules below.
+  changed or it moved from news to an event. A raid boss that was news and is now a rotation
+  entry has no id of its own: log its page under the rotation's id (`five-star-raids-…`), never
+  under the old news id, which the file no longer has. Only new items get new ids, by the IDs
+  rules below.
 
 ## Cover
 Everything active at any moment in the period, including items that started earlier or end later:
