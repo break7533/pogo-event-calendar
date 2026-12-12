@@ -76,6 +76,30 @@ describe("renderReport", () => {
   });
 });
 
+describe("news after the news window (C5)", () => {
+  it("labels dropped news that starts after endsOn + 35 days, but still flags a GO Tour", () => {
+    const template = v3.news[0];
+    if (!template) throw new Error("fixture has no news");
+    const later = (id: string, on: string, category: "community-day" | "go-tour") => ({
+      ...structuredClone(template),
+      id,
+      category,
+      occurs: { start: { kind: "date" as const, on }, end: { kind: "date" as const, on } },
+    });
+    // v1 is the week of 2026-12-13, so its news window ends 2027-01-24.
+    const previous = { ...v3, news: [...v3.news, later("february-community-day-2027-02-06", "2027-02-06", "community-day"), later("pokemon-go-tour-test-2027-02-19", "2027-02-19", "go-tour")] };
+    const text = renderReport({
+      verdict: guardVerdict(changes, () => false),
+      changes,
+      weeks: [{ file, week: v1, issues: [], links: null, previous: { file: "content/weeks/2026-12-06.json", week: previous } }],
+      otherIssues: [],
+      otherLinks: [],
+    });
+    expect(text).toContain("`february-community-day-2027-02-06` (starts after the news window)");
+    expect(text).toContain("`pokemon-go-tour-test-2027-02-19` (**still running or upcoming: omitted?**)");
+  });
+});
+
 describe("season state (S3)", () => {
   it("marks a detected season known or new against the base branch's season files", async () => {
     const { readFile } = await import("node:fs/promises");

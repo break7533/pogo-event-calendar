@@ -6,9 +6,10 @@ import { getCategory } from "../content/categories.ts";
 import { compareWeeks, newsMovedTo, type WeekComparison } from "../content/identity.ts";
 import { COVERAGE_AREAS, type Week } from "../content/schema/index.ts";
 import type { Issue } from "../content/validate/index.ts";
-import { endEdge, formatPeriod, formatTimePoint, formatWindow, startEdge, type TimeWindow } from "../lib/time/index.ts";
+import { addDays, endEdge, formatPeriod, formatTimePoint, formatWindow, startEdge, type TimeWindow } from "../lib/time/index.ts";
 import { mergeLine, type MergeDecision } from "./automerge.ts";
 import type { FileChange, Verdict } from "./guard.ts";
+import { NEWS_DAYS } from "./leekduck.ts";
 import type { LinkResult } from "./links.ts";
 
 /** Marks the sticky comment so later runs update it instead of adding a new one. */
@@ -81,12 +82,15 @@ function linkProblems(links: LinkResult[] | null, labels: Map<string, string>): 
 function comparisonLines(week: Week, previous: { file: string; week: Week }): string[] {
   const { events, news } = compareWeeks(previous.week, week);
   const periodStart = startEdge({ kind: "date", on: week.startsOn }, "Etc/UTC") ?? 0;
+  // News leaves out what starts after NEWS_END (prompts/weekly-task.md), except GO Tour and GO Fest.
+  const newsEnd = endEdge({ kind: "date", on: addDays(week.endsOn, NEWS_DAYS) }, "Etc/UTC") ?? Infinity;
   const describe = (
     label: string,
     comparison: WeekComparison,
     titles: Map<string, string>,
     previousWindows: Map<string, TimeWindow>,
     movedTo: (id: string) => string | null = () => null,
+    afterNewsWindow: (id: string) => boolean = () => false,
   ) => {
     const fresh = comparison.current.filter((match) => match.status === "new").map((match) => titles.get(match.id) ?? match.id);
     const renamed = comparison.current
@@ -101,7 +105,9 @@ function comparisonLines(week: Week, previous: { file: string; week: Week }): st
       .map((id) => {
         const window = previousWindows.get(id);
         const end = window ? endEdge(window.end, "Etc/UTC") : null;
-        return end !== null && end <= periodStart ? `\`${id}\` (ended)` : `\`${id}\` (**still running or upcoming: omitted?**)`;
+        if (end !== null && end <= periodStart) return `\`${id}\` (ended)`;
+        if (afterNewsWindow(id)) return `\`${id}\` (starts after the news window)`;
+        return `\`${id}\` (**still running or upcoming: omitted?**)`;
       });
     const continuing = comparison.current.length - fresh.length;
     return [
@@ -117,10 +123,16 @@ function comparisonLines(week: Week, previous: { file: string; week: Week }): st
     const item = previousNews.get(id);
     return item ? newsMovedTo(item, week) : null;
   };
+  const newsLater = (id: string) => {
+    const item = previousNews.get(id);
+    if (!item || item.category === "go-tour") return false;
+    const start = startEdge(item.occurs.start, "Etc/UTC");
+    return start !== null && start > newsEnd;
+  };
   return [
     `#### Compared with ${previous.week.id} (\`${previous.file}\`)`,
     ...describe("Events", events, new Map(week.events.map((event) => [event.id, event.title])), new Map(previous.week.events.map((event) => [event.id, event.window]))),
-    ...describe("News", news, new Map(week.news.map((item) => [item.id, item.title])), new Map(previous.week.news.map((item) => [item.id, item.occurs])), newsMoved),
+    ...describe("News", news, new Map(week.news.map((item) => [item.id, item.title])), new Map(previous.week.news.map((item) => [item.id, item.occurs])), newsMoved, newsLater),
   ];
 }
 

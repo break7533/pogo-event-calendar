@@ -51,7 +51,7 @@ One sticky comment per PR (marker `<!-- go-field-guide-pr-report -->`), updated 
 
 - validation result and issues, including `research-log` warnings (dated ids named in the PR body's research log that the file lacks; the body is read as data) and `leekduck-missing` warnings, link check result and the links needing attention;
 - overview: intro, item counts, verification counts, season status, highlights;
-- **compared with the previous published week**: new, continuing (and which ones matched by identity rather than id), news that is now an event or rotation pool ("moved"), and items not carried over, flagged when they are still running ("omitted?");
+- **compared with the previous published week**: new, continuing (and which ones matched by identity rather than id), news that is now an event or rotation pool ("moved"), and items not carried over, flagged when they are still running ("omitted?"), except news that starts after the news window (`endsOn` + 35 days; GO Tours are still flagged);
 - coverage table (all 17 areas), and the events, rotations, news and deadlines in the site's date format;
 - the file's own unresolved items and warnings.
 
