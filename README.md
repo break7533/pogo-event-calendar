@@ -2,7 +2,7 @@
 
 An unofficial, English-language Pokémon GO weekly briefing and event calendar for players worldwide.
 
-> **Status:** site and publishing pipeline built; going live with S1 (deploy). Progress: [`docs/roadmap.md`](docs/roadmap.md).
+> **Status:** live; weekly briefings published on Sundays. Progress: [`docs/roadmap.md`](docs/roadmap.md).
 
 ## How it works
 
@@ -43,7 +43,7 @@ npm run check-week -- <id>   # CI's checks for one week file, plus the auto-merg
 
 ## Site
 
-Planned URL: <https://break7533.github.io/pogo-event-calendar/> (not live yet).
+<https://break7533.github.io/pogo-event-calendar/>
 
 ## License
 
