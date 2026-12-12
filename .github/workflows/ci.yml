@@ -1,6 +1,7 @@
 # Checks every pull request (spec §10). Jobs: "Checks" (typecheck, lint, test, validate, build,
 # end-to-end), "PR helpers" (guard label, link check, preview comment, auto-merge decision) and
-# "Auto-merge" (S2: merges a clean, reviewed weekly PR; never runs PR code).
+# "Auto-merge" (S2: merges a clean, reviewed weekly PR, then starts deploy.yml (S1) and
+# season.yml on main; never runs PR code).
 name: CI
 
 on:
@@ -217,10 +218,13 @@ jobs:
         run: |
           # Only the commit that was checked: a newer push gets its own run.
           gh pr merge "$PR" --repo "$REPO" --merge --match-head-commit "$HEAD_SHA" \
-            --subject "content: week $WEEK_ID (#$PR)" --body "Merged automatically: Checks and PR helpers green, reviewed by the weekly fix task."
+            --subject "content: week $WEEK_ID (#$PR)" --body "Merged automatically: Checks and PR helpers green, reviewed by the weekly review."
           echo "Merged PR #$PR (week $WEEK_ID)." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Start follow-up workflows on main
         if: needs.pr-helpers.outputs.dry-run != 'true'
-        run: gh workflow run season.yml --repo "$REPO" --ref main
+        run: |
+          # A merge made with the Actions token triggers no push workflows, so start them here.
+          gh workflow run deploy.yml --repo "$REPO" --ref main
+          gh workflow run season.yml --repo "$REPO" --ref main
 

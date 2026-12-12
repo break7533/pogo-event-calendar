@@ -2,13 +2,13 @@
 
 An unofficial, English-language Pokémon GO weekly briefing and event calendar for players worldwide.
 
-> **Status:** site shell built (W1); content pages and deployment still to come. Progress: [`docs/roadmap.md`](docs/roadmap.md).
+> **Status:** site and publishing pipeline built; going live with S1 (deploy). Progress: [`docs/roadmap.md`](docs/roadmap.md).
 
-## How it works (planned)
+## How it works
 
 - **Content is JSON in this repo.** One file per week, `content/weeks/<sunday>.json`, covering Sunday to the following Sunday (8 days). Seasons live in `content/seasons/`. Indexes (latest week, previous/next) are derived at build time.
 - **Static site.** Vite + React + TypeScript with React Router v8 (prerendered), deployed to GitHub Pages.
-- **Weekly publishing.** A scheduled ChatGPT task researches the week, commits that one JSON file on a new branch and opens a pull request. GitHub Actions validates it (schema, cross-file rules, link check), posts a readable preview, merges eligible weekly PRs and deploys.
+- **Weekly publishing.** On Sundays the `/weekly` Claude Code skill researches the week, checks and reviews the JSON locally, commits that one file on a new branch and opens a pull request. GitHub Actions validates it (schema, cross-file rules, link check, Leek Duck completeness check), posts a readable preview, merges eligible weekly PRs and deploys.
 - **Seasons.** A newly detected season opens a separate `season-proposal` PR with a proposed palette. It is always reviewed by hand.
 - **Times.** Event times are stored as the source states them: player-local by default, zoned only when the source names a zone.
 
@@ -38,6 +38,7 @@ npm run lint        # ESLint
 npm run typecheck   # React Router typegen + tsc
 npm run schema      # regenerate schema/week.schema.json from the Zod schema
 npm run validate    # check content/ (weeks + seasons) against the schema and cross-file rules
+npm run check-week -- <id>   # CI's checks for one week file, plus the auto-merge decision
 ```
 
 ## Site
