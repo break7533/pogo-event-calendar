@@ -6,6 +6,7 @@ import { itemHref } from "../content/links.ts";
 import { windowLiveStatus } from "../content/live.ts";
 import { CategoryLabel } from "../components/common/CategoryLabel.tsx";
 import { PageHeader } from "../components/common/PageHeader.tsx";
+import { Container } from "../components/layout/Container.tsx";
 import { TimeRange } from "../components/common/TimeText.tsx";
 import { useHydrated } from "../components/common/useHydrated.ts";
 import { useNow } from "../components/common/useNow.ts";
@@ -89,8 +90,10 @@ export function EventsPage({ entries, latestId }: Props) {
   };
 
   return (
-    <div className={styles.page}>
+    <>
       <PageHeader kicker="Events" title="Event calendar" lead="Every event and dated announcement from the weekly briefings, by month." />
+    <Container spaced>
+    <div className={styles.page}>
       <div className={styles.filters}>
         <label className={styles.select}>
           <span>Category</span>
@@ -139,5 +142,7 @@ export function EventsPage({ entries, latestId }: Props) {
       ))}
       {shown.length === 0 ? <p className={styles.empty}>{entries.length === 0 ? "No briefing has been published yet." : "Nothing matches these filters."}</p> : null}
     </div>
+    </Container>
+    </>
   );
 }

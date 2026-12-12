@@ -1,6 +1,22 @@
+/* Hero band (W8): the season primary edge to edge, text in its on-primary color. */
+.hero {
+  background: var(--season-primary);
+  color: var(--season-on-primary);
+}
+
+.hero a {
+  color: inherit;
+}
+
+.hero :focus-visible {
+  outline-color: var(--season-on-primary);
+}
+
 .header {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
+  /* Extra room at the bottom: the Right now panel overlaps the band. */
+  padding-block: var(--space-6) calc(var(--space-8) + var(--space-4));
 }
 
 .meta {
@@ -15,43 +31,34 @@
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--season-primary);
 }
 
 .season {
-  padding: 2px var(--space-2);
-  border: 1px solid var(--season-border);
-  border-radius: var(--radius-sm);
-  background: var(--season-accent);
-  color: var(--season-text);
+  padding: 2px var(--space-3);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--season-on-primary) 16%, transparent);
   font-size: var(--text-xs);
-  font-weight: 550;
+  font-weight: 600;
 }
 
 .title {
+  max-width: 18ch;
   font-size: var(--text-2xl);
-  font-variation-settings: "opsz" 72;
+  font-variation-settings: "opsz" 144;
   letter-spacing: -0.015em;
 }
 
 .intro {
   max-width: var(--measure);
-  font-size: var(--text-lg);
+  font-size: var(--text-body);
   line-height: 1.45;
-  color: var(--ink-muted);
-}
-
-@media (min-width: 640px) {
-  .title {
-    font-size: var(--text-3xl);
-  }
+  opacity: 0.92;
 }
 
 .nav {
   display: flex;
   justify-content: space-between;
   gap: var(--space-4);
-  margin-bottom: var(--space-2);
 }
 
 .navLink {
@@ -77,7 +84,7 @@
   display: block;
   font-size: var(--text-xs);
   font-weight: 500;
-  color: var(--ink-muted);
+  opacity: 0.85;
 }
 
 .notice {
@@ -86,14 +93,28 @@
   gap: var(--space-2);
   max-width: var(--measure);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--rule);
   border-radius: var(--radius-md);
-  background: var(--surface);
+  background: color-mix(in srgb, var(--season-on-primary) 14%, transparent);
   font-size: var(--text-sm);
 }
 
 .noticeIcon {
   flex: none;
   margin-top: 2px;
-  color: var(--status-info);
+}
+
+@media (min-width: 640px) {
+  .title {
+    font-size: var(--text-3xl);
+  }
+
+  .intro {
+    font-size: var(--text-lg);
+  }
+}
+
+@media (min-width: 960px) {
+  .title {
+    font-size: 3.25rem;
+  }
 }

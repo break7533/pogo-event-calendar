@@ -1,0 +1,23 @@
+{
+  "description": "Season secondary passes with the season's own text but is too dark under the site's muted text (W8 page background).",
+  "seasons": {
+    "example-season.json": {
+      "from": "seasons/example-season.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/theme/light/secondary",
+          "value": "#B8C2D0"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "theme-contrast",
+      "path": "theme.light.secondary",
+      "message": "the page background needs at least 4.5:1"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+.band {
+  padding-block: var(--space-7);
+}
+
+.tint {
+  background: var(--season-secondary);
+  color: var(--season-text);
+}
+
+.sand {
+  background: var(--season-accent);
+  color: var(--season-text);
+}
+
+@media (min-width: 960px) {
+  .band {
+    padding-block: var(--space-8);
+  }
+}

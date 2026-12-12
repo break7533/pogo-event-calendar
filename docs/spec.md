@@ -76,7 +76,8 @@ Brief `go-field-guide-codex-brief.md` defines an editorial Pokémon GO weekly br
 | `/season`, `/seasons/:id` | Date-active / specific; "season not recorded" state | v1 |
 | `/archive`, `/events/:eventId` | Archive list, event detail | Later |
 
-Homepage order: header (period, ‹ ›, season) → intro → 3 highlights → deadlines → at a glance (8 day groups) → featured → other events → rotations → passes → priorities → coming soon → sources/notes. Desktop: deadlines + short priorities in sticky aside (*replace* inline). Mobile: inline after highlights.
+Homepage order (W8, on the season tint, content in white cards): hero band in the season primary (‹ ›, period, season, headline, notices, intro) → "Right now" panel overlapping the hero (latest week after mount: sessions running now, running events that are featured or end this week, what starts next, at most 4; otherwise, and before mount, the featured events' dates as "Key dates") → 3 numbered highlight cards → Worth doing on the sand band (priorities with reasons, recommendation, bottom line) → featured cards with Expiring beside them → raids and battles (a card per rotation, pools as a table) → at a glance (a week strip, one card per day, scrolling sideways) → passes → other events (category-tone cards, category pills) → sources/notes → a link to News. No Coming soon on This week: announced events live on `/news`. Expiring groups deadlines as Next 48 hours (latest week, after mount), This week, Later, with a date tile and a countdown. Desktop: Expiring is a sticky aside beside the featured cards. Mobile: right before them.
+What is over folds away on the latest week, after mount: the days before today under "Earlier this week (n days)", passed deadlines under "Passed (n)", ended pools and ended other events under "Already over (n)" (featured cards never fold). These folds are the only closed sections that may hold times (`data-over`); every other closed section names windows, never times.
 
 ## 6. Wireframes
 **This week — desktop**
@@ -110,6 +111,7 @@ Homepage order: header (period, ‹ ›, season) → intro → 3 highlights → 
 └───────────────────────────────────────────────────────────────────────────┘
 ```
 **Mobile (360px)**: menu sheet; compact period bar (‹ 13–20 Dec ›); intro; highlights as stacked list; EXPIRING; WORTH DOING; timeline rows put time above title; feature card full-bleed; touch targets ≥44px.
+The sketch above is the W2 layout; W8 keeps its content and order and changes the frame (see "Homepage order"): bands instead of one column, the aside beside the featured cards, feature cards with a season header band, Pokémon as chips (star = Shiny available, dashed outline + "Rarer"), bonuses as an open grid and moves as chips.
 
 **Events**
 ```
@@ -132,8 +134,9 @@ FEBRUARY 2027 ──────────────────────
 - **Shape**: radius 6 / 10 / 16. 1px `--rule`. One shadow token (feature cards).
 - **Hierarchy**: L1 feature card (`featuredEventIds`, max 3) · L2 compact block · L3 row.
 - **Neutral tokens** (contrast-checked in W1): `--paper #FAF8F4`, `--surface #FFFFFF`, `--surface-sunken #F3F0EA`, `--ink #1D1C1A`, `--ink-muted #57544E`, `--rule #E4E0D8`.
-- **Season tokens**: `--season-primary/secondary/accent/background/surface/text/border` + `--season-on-primary`. Neutral fallback `#3E4C6B / #C9D1E3 / #E8ECF5 / #F5F7FB / #FFFFFF / #1D2433 / #D5DBE8`.
-- **Season usage**: kickers, active nav, feature-card edge, hero/band, chips. No body text on season fills unless contrast passes. No full-page wash.
+- **Season tokens**: `--season-primary/secondary/accent/background/surface/text/border` + `--season-on-primary`. Neutral fallback `#3E4C6B / #D8DFEC / #DDE3EF / #F5F7FB / #FFFFFF / #1D2433 / #D5DBE8`.
+- **Season usage** (W8): the page background is `secondary` (the light tint) on every page, with content in `--surface` cards; hero bands (This week and every page header), feature-card and rotation headers in `primary` (text in `on-primary`); the sand band in `accent`; kickers, day headings, active nav. Contrast: the validator checks `text`, the site's ink and muted ink on `secondary` and `accent`, and `primary` against white or ink (header band).
+- **Category tones** (W8): event cards carry a light band per category group (community, raid, battle, pass, event, research, other; `--tone-*`), always with the category as text and icon.
 - **Semantic**: official `#1F7A4D`, caution `#8A5A00`, disputed/cancelled `#B3261E`, info `#1F5FA8`. Icon + text always.
 - **Categories**: text + Lucide glyph, one ink colour. **Focus**: 2px `#1A5FB4` + 2px offset. **Motion**: disclosures only; reduced-motion off.
 - **Confidence**: shared status → one page notice; exceptions per item; "Sources (n)" disclosure.

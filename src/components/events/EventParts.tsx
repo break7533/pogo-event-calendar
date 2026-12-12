@@ -60,7 +60,7 @@ export function BonusList({ event, bonuses }: { event: Event; bonuses: Bonus[] }
       {[...groups].map(([heading, items]) => (
         <div key={heading}>
           {groups.size > 1 || heading !== "Throughout the event" ? <p className={styles.subhead}>{heading}</p> : null}
-          <ul className={styles.bullets}>
+          <ul className={styles.bonuses}>
             {items.map((bonus, index) => (
               <li key={`${bonus.text}-${index}`}>
                 {bonus.text}
@@ -77,10 +77,10 @@ export function BonusList({ event, bonuses }: { event: Event; bonuses: Bonus[] }
 
 const METHOD_LABELS: Record<MoveUnlock["method"], string | null> = { evolve: null, raid: "in raids", catch: "when caught", other: null };
 
-/** "Zweilous → Hydreigon: Brutal Swing". */
+/** "Zweilous → Hydreigon: Brutal Swing", one chip each. */
 export function MoveList({ event, moves }: { event: Event; moves: MoveUnlock[] }) {
   return (
-    <ul className={styles.bullets}>
+    <ul className={styles.moves}>
       {moves.map((move, index) => {
         const method = METHOD_LABELS[move.method];
         const during = windowLabel(event, move.windowId);

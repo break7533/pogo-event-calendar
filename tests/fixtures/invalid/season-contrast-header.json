@@ -1,0 +1,23 @@
+{
+  "description": "Season primary is a mid grey: neither white nor dark text reads on the header band (W8).",
+  "seasons": {
+    "example-season.json": {
+      "from": "seasons/example-season.json",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/theme/light/primary",
+          "value": "#808080"
+        }
+      ]
+    }
+  },
+  "expect": [
+    {
+      "level": "error",
+      "rule": "theme-contrast",
+      "path": "theme.light.primary",
+      "message": "the header band needs at least 4.5:1"
+    }
+  ]
+}

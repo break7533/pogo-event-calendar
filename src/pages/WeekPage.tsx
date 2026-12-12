@@ -1,14 +1,18 @@
 import { useMemo } from "react";
 import { PageHeader } from "../components/common/PageHeader.tsx";
 import { ItemContext } from "../components/events/context.ts";
+import { Band } from "../components/layout/Band.tsx";
+import { Container } from "../components/layout/Container.tsx";
 import { Highlights } from "../components/week/Highlights.tsx";
+import { RightNow } from "../components/week/RightNow.tsx";
 import { WeekAside } from "../components/week/WeekAside.tsx";
 import { WeekHeader } from "../components/week/WeekHeader.tsx";
 import {
   sharedVerification,
   VerificationNotice,
-  WeekComingSoon,
-  WeekEvents,
+  WeekFeatured,
+  WeekNewsLink,
+  WeekOtherEvents,
   WeekPasses,
   WeekPriorities,
   WeekRotations,
@@ -29,15 +33,11 @@ type Props = {
   newIds?: readonly string[];
 };
 
-/** "/" (latest week) and "/weeks/:id": the whole briefing (W2–W4). */
+/** "/" (latest week) and "/weeks/:id": the whole briefing on the season tint (W2–W4, W8). */
 export function WeekPage({ week, previous = null, next = null, isLatest = true, newIds = [] }: Props) {
   if (!week) {
     return (
-      <PageHeader
-        kicker="This week"
-        title="No briefing yet"
-        lead="The first weekly briefing will appear here once it is published."
-      />
+      <PageHeader kicker="This week" title="No briefing yet" lead="The first weekly briefing will appear here once it is published." />
     );
   }
   return <WeekContent week={week} previous={previous} next={next} isLatest={isLatest} newIds={newIds} />;
@@ -56,29 +56,33 @@ function WeekContent({ week, previous, next, isLatest, newIds }: Required<Props>
   );
   return (
     <ItemContext value={items}>
-      <div className={styles.page}>
-        <div className={styles.header}>
-          <WeekHeader week={week} previous={previous} next={next} isLatest={isLatest} />
+      <WeekHeader week={week} previous={previous} next={next} isLatest={isLatest} />
+      <Container>
+        <RightNow week={week} />
+      </Container>
+      <Container className={styles.top}>
+        <Highlights highlights={week.highlights} />
+        {shared ? <VerificationNotice level={shared} /> : null}
+      </Container>
+      <Band tone="sand" className={styles.worth}>
+        <WeekPriorities week={week} />
+      </Band>
+      <Container className={styles.sections}>
+        <div className={styles.featuredBand}>
+          <div className={styles.aside}>
+            <WeekAside week={week} />
+          </div>
+          <div className={styles.featured}>
+            <WeekFeatured week={week} />
+          </div>
         </div>
-        <div className={styles.highlights}>
-          <Highlights highlights={week.highlights} />
-        </div>
-        <div className={styles.aside}>
-          <WeekAside week={week} />
-        </div>
-        <div className={styles.timeline}>
-          <WeekTimeline week={week} />
-        </div>
-        <div className={styles.rest}>
-          {shared ? <VerificationNotice level={shared} /> : null}
-          <WeekEvents week={week} />
-          <WeekRotations week={week} />
-          <WeekPasses week={week} />
-          <WeekPriorities week={week} />
-          <WeekComingSoon week={week} />
-          <WeekSourcesNotes week={week} />
-        </div>
-      </div>
+        <WeekRotations week={week} />
+        <WeekTimeline week={week} />
+        <WeekPasses week={week} />
+        <WeekOtherEvents week={week} />
+        <WeekSourcesNotes week={week} />
+        <WeekNewsLink week={week} />
+      </Container>
     </ItemContext>
   );
 }

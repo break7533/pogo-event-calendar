@@ -13,7 +13,8 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--paper);
+  /* W8: the season's light tint everywhere; content sits in white cards and bands. */
+  background: var(--season-secondary);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--text-body);

@@ -1,49 +1,46 @@
 /*
- * One DOM order for every width: header, highlights, aside, timeline. Narrow screens show it
- * as is (deadlines inline after the highlights); from 960px the aside moves to a sticky column.
+ * This week (W8): hero band, Right now panel, highlights, Worth doing on the sand band, then the
+ * sections on the season tint: featured cards with Expiring beside them, raids and battles, At a
+ * glance, passes, other events, sources. One DOM order for every width: Expiring comes before the
+ * featured cards (right after Worth doing on narrow screens); from 960px it is a sticky column.
  */
-.page {
+.top {
   display: grid;
-  grid-template-areas: "header" "highlights" "aside" "timeline" "rest";
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+}
+
+.worth {
+  padding-block: var(--space-6);
+}
+
+.sections {
+  display: grid;
+  gap: var(--section-gap);
+  padding-block: var(--space-7) var(--space-8);
+}
+
+.featuredBand {
+  display: grid;
+  grid-template-areas: "aside" "featured";
   grid-template-columns: minmax(0, 1fr);
-  row-gap: var(--space-6);
-}
-
-.header {
-  grid-area: header;
-}
-
-.highlights {
-  grid-area: highlights;
+  gap: var(--space-6);
 }
 
 .aside {
   grid-area: aside;
 }
 
-.timeline {
-  grid-area: timeline;
-  margin-top: var(--space-4);
-}
-
-.rest {
-  grid-area: rest;
-  display: grid;
-  gap: var(--section-gap);
+.featured {
+  grid-area: featured;
   min-width: 0;
 }
 
 @media (min-width: 960px) {
-  .page {
-    grid-template-areas:
-      "header aside"
-      "highlights aside"
-      "timeline aside"
-      "rest aside";
-    grid-template-columns: minmax(0, var(--main)) var(--aside);
-    grid-template-rows: auto auto auto 1fr;
-    column-gap: var(--gutter);
-    justify-content: space-between;
+  .featuredBand {
+    grid-template-areas: "featured aside";
+    grid-template-columns: minmax(0, 1fr) var(--aside);
+    column-gap: var(--space-6);
   }
 
   .aside {

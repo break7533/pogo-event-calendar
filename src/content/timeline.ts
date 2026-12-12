@@ -28,6 +28,8 @@ import {
 
 export type TimelineRow = {
   key: string;
+  /** The event or rotation the row belongs to. */
+  source: string;
   /** session (has an end), start or end of a multi-day event, or a new rotation pool. */
   kind: "session" | "start" | "end" | "pool";
   /** The row's moment as stored (a session's start, or the start/end itself), for live status. */
@@ -114,7 +116,7 @@ export function buildTimeline(week: Week, zone?: string): TimelineDay[] {
 
   for (const event of week.events) {
     const tag = getCategory(event.category).label;
-    const base = { title: event.title, tag, category: event.category };
+    const base = { source: event.id, title: event.title, tag, category: event.category };
     const windows: TimeWindow[] = event.windows?.length ? event.windows : [event.window];
     windows.forEach((window, index) => {
       const key = `${event.id}:${window.id ?? index}`;
@@ -147,7 +149,7 @@ export function buildTimeline(week: Week, zone?: string): TimelineDay[] {
     rotation.entries.forEach((entry, index) => {
       const start = civil(entry.window.start, zone);
       if (!start) return;
-      add(start.date, { key: `${rotation.id}:${index}`, kind: "pool", at: entry.window.start, title: poolName(rotation, entry), note: "new", tag: rotation.title, ...timeFields(start) });
+      add(start.date, { key: `${rotation.id}:${index}`, source: rotation.id, kind: "pool", at: entry.window.start, title: poolName(rotation, entry), note: "new", tag: rotation.title, ...timeFields(start) });
     });
   }
 

@@ -27,6 +27,17 @@ const TEXT_PAIRS: [string, string, number][] = [
   ["season-text", "season-surface", TEXT_CONTRAST],
   ["season-text", "season-accent", TEXT_CONTRAST],
   ["season-on-primary", "season-primary", TEXT_CONTRAST],
+  // W8: text on the season's tinted bands.
+  ["season-text", "season-secondary", TEXT_CONTRAST],
+  ["ink", "season-secondary", TEXT_CONTRAST],
+  ["ink", "season-accent", TEXT_CONTRAST],
+  ["ink-muted", "season-secondary", TEXT_CONTRAST],
+  ["ink-muted", "season-accent", TEXT_CONTRAST],
+  // W8: category tones on event cards.
+  ...["community", "raid", "battle", "pass", "event", "research", "other"].flatMap((tone): [string, string, number][] => [
+    ["ink", `tone-${tone}`, TEXT_CONTRAST],
+    ["ink-muted", `tone-${tone}`, TEXT_CONTRAST],
+  ]),
   ["status-official", "paper", TEXT_CONTRAST],
   ["status-caution", "paper", TEXT_CONTRAST],
   ["status-disputed", "paper", TEXT_CONTRAST],

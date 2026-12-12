@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import type { DetectedSeason, Season } from "../content/schema/index.ts";
 import { getActiveSeason, nextSeason } from "../content/seasons.ts";
 import { PageHeader } from "../components/common/PageHeader.tsx";
+import { Container } from "../components/layout/Container.tsx";
 import { TimeRange } from "../components/common/TimeText.tsx";
 import { useHydrated } from "../components/common/useHydrated.ts";
 import { useNow } from "../components/common/useNow.ts";
@@ -23,8 +24,10 @@ const officialLink = (season: Season) => season.artwork?.sourceUrl ?? season.sou
 
 function NotRecorded({ detected }: { detected: DetectedSeason | null | undefined }) {
   return (
-    <div className={styles.page}>
+    <>
       <PageHeader kicker="Season" title="Season not yet recorded" lead="The season's dates, bonuses and colors appear here once its file has been reviewed and added." />
+    <Container spaced>
+    <div className={styles.page}>
       {detected ? (
         <section className={styles.detected} aria-labelledby="detected-heading">
           <h2 id="detected-heading" className={styles.heading}>
@@ -43,6 +46,8 @@ function NotRecorded({ detected }: { detected: DetectedSeason | null | undefined
         </section>
       ) : null}
     </div>
+    </Container>
+    </>
   );
 }
 
@@ -75,12 +80,8 @@ export function SeasonPage({ seasons, seasonId, byDate = false, detected = null 
   const link = officialLink(season);
   const notes = season.hemisphereNotes;
   return (
-    <div className={styles.page}>
-      <section className={styles.hero} aria-labelledby="season-title">
-        <p className={styles.kicker}>Season</p>
-        <h1 id="season-title" className={styles.title}>
-          {season.name}
-        </h1>
+    <>
+      <PageHeader kicker="Season" title={season.name}>
         <p className={styles.dates}>
           <TimeRange window={{ start: season.startsAt, end: season.endsAt }} />
         </p>
@@ -91,7 +92,9 @@ export function SeasonPage({ seasons, seasonId, byDate = false, detected = null 
             </a>
           </p>
         ) : null}
-      </section>
+      </PageHeader>
+    <Container spaced>
+    <div className={styles.page}>
       <List id="bonuses" title="Bonuses" items={season.bonuses} />
       <List id="features" title="Features" items={season.features} />
       {notes && (notes.northern || notes.southern) ? (
@@ -142,5 +145,7 @@ export function SeasonPage({ seasons, seasonId, byDate = false, detected = null 
         </section>
       ) : null}
     </div>
+    </Container>
+    </>
   );
 }
