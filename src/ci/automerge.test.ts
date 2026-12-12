@@ -8,6 +8,7 @@ const clean: MergeInput = {
   errors: 0,
   researchLogWarnings: 0,
   brokenLinks: 0,
+  leekDuckMissing: 0,
   reviewed: true,
 };
 
@@ -23,7 +24,9 @@ describe("decideMerge", () => {
     ["a broken source link", { brokenLinks: 1 }, "1 broken link"],
     ["links that were not checked", { brokenLinks: null }, "links not checked"],
     ["dropped research items", { researchLogWarnings: 3 }, "3 research-log warnings"],
-    ["a green research commit before the review", { reviewed: false }, "review line from the weekly fix task"],
+    ["Leek Duck entries the week misses", { leekDuckMissing: 2 }, "2 Leek Duck items missing"],
+    ["a Leek Duck list that could not be read", { leekDuckMissing: null }, "Leek Duck list not checked"],
+    ["a green research commit before the review", { reviewed: false }, "review line from the weekly review"],
   ])("blocks %s", (_name, change, blocker) => {
     const decision = decideMerge({ ...clean, ...change });
     expect(decision.merge).toBe(false);
@@ -53,7 +56,7 @@ describe("mergeLine", () => {
   it("says what happens, or what it waits for", () => {
     expect(mergeLine(decideMerge(clean))).toBe("**Auto-merge:** merges once Checks passes.");
     expect(mergeLine(decideMerge({ ...clean, reviewed: false, researchLogWarnings: 1 }))).toBe(
-      "**Auto-merge:** no; waiting for or blocked by: 1 research-log warning, review line from the weekly fix task.",
+      "**Auto-merge:** no; waiting for or blocked by: 1 research-log warning, review line from the weekly review.",
     );
     expect(mergeLine(decideMerge({ ...clean, branch: "week/x-dryrun" }))).toContain("dry run");
   });

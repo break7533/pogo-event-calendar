@@ -1,6 +1,6 @@
 # GO Field Guide — Phase 0 Specification
 
-> Copy of the approved Phase 0 plan (2026-12-10). Changes from the original: local absolute paths replaced with repo-relative ones; Node 24 → 26 (decided in F1: 24 is in maintenance LTS); probe fixture files renamed in F1 (mapping in §16); `tests/fixtures/source/` added to the §11 layout; React Router v7 → v8 and TypeScript 6.0 (decided in F2: v8 is current; typescript-eslint does not support TS 7 yet); `Season` gains `sources: Source[]` in §8 (F5a: its `sourceIds` had nothing to resolve to); F5 split into F5a (validator) and F5b (preview fixture); a second ChatGPT task, the fix task (`prompts/weekly-fix.md`), added in C4 at the user's suggestion. Progress lives in `docs/roadmap.md`.
+> Copy of the approved Phase 0 plan (2026-12-10). Changes from the original: local absolute paths replaced with repo-relative ones; Node 24 → 26 (decided in F1: 24 is in maintenance LTS); probe fixture files renamed in F1 (mapping in §16); `tests/fixtures/source/` added to the §11 layout; React Router v7 → v8 and TypeScript 6.0 (decided in F2: v8 is current; typescript-eslint does not support TS 7 yet); `Season` gains `sources: Source[]` in §8 (F5a: its `sourceIds` had nothing to resolve to); F5 split into F5a (validator) and F5b (preview fixture); a second ChatGPT task, the fix task (`prompts/weekly-fix.md`), added in C4 at the user's suggestion; in C5 the weekly run moved from the two ChatGPT tasks to the `/weekly` Claude Code skill, run by the user on Sundays (`prompts/weekly-review.md` replaces the fix task; §1, §10, §12 C5/S4 updated, the rest kept as history). Progress lives in `docs/roadmap.md`.
 
 ## Context
 Brief `go-field-guide-codex-brief.md` defines an editorial Pokémon GO weekly briefing + event calendar (React/TS/Vite, JSON canonical, GitHub Pages). Phase 0 = inspect repo, review brief + preview briefing, produce spec + prompt set, list decisions. Work proceeds in **small stop-safe phases (§12); approving this plan = start F1 only.** The schema probe (Appendix B, runs v1–v3) is done; findings are in §8/§16.
@@ -14,7 +14,7 @@ Brief `go-field-guide-codex-brief.md` defines an editorial Pokémon GO weekly br
 - Coverage: **Sunday → following Sunday (8 days)**; overlap Sunday intentional; homepage = **latest published**.
 - History v1: **all JSON kept in repo** + **week pages with ‹ prev / next ›**. Archive list later.
 - Preview `pokemon_go_weekly_briefing_2026-12-07_to_13.md` = **dev fixture**.
-- Publishing: **ChatGPT scheduled task, Sundays 10:00 Europe/Lisbon** researches, writes the weekly JSON, and through a **write-capable GitHub MCP connector** creates a branch, commits that one file and opens a PR — **nothing else, no repo reads**. **GitHub Actions does the rest**: validate, link check, preview, **auto-merge when green**, **season/colour PR (manual review)**, deploy. Alerts: GitHub email.
+- Publishing (since C5): the user runs **`/weekly` in Claude Code on Sundays**; it researches, writes the weekly JSON, checks and reviews it locally, then creates a branch, commits that one file and opens a PR — **nothing else**. (C3–C4: a ChatGPT scheduled task through a GitHub MCP connector.) **GitHub Actions does the rest**: validate, link check, preview, **auto-merge when green**, **season/colour PR (manual review)**, deploy. Alerts: GitHub email.
 - Old research prompt replaced by a new prompt set (Appendix A/B). Phase order: **pipeline early**.
 
 ---
@@ -59,7 +59,7 @@ Brief `go-field-guide-codex-brief.md` defines an editorial Pokémon GO weekly br
 
 ## 4. Architecture
 - **Stack**: Vite + React + TS 6.0, React Router v8 (framework mode, `ssr:false` + `prerender`), Zod, lucide-react, CSS Modules + custom properties. Vitest + Testing Library, ESLint. npm, Node 26 LTS.
-- **Content**: `content/weeks/<id>.json`, `content/seasons/<id>.json`. Build validates all, emits derived index (weeks, latest, prev/next, season table). JSON Schema exported to `schema/week.schema.json` for the ChatGPT task.
+- **Content**: `content/weeks/<id>.json`, `content/seasons/<id>.json`. Build validates all, emits derived index (weeks, latest, prev/next, season table). JSON Schema exported to `schema/week.schema.json` for the weekly run.
 - **History**: files never moved/deleted; new week = new file; "latest" derived.
 - **Routing**: prerender all routes → static HTML, 200s, link previews. `base: /pogo-event-calendar/`. SPA fallback → `404.html`.
 - **Time-relative UI** client-side after mount; inline head script sets `data-season` before paint.
@@ -259,19 +259,21 @@ type Season = Attestation & {
 7. Theme per page: `/`, `/season` → date-active; `/weeks/:id` → that week's season if known, else neutral.
 8. Merged in advance → switches automatically on start date.
 
-## 10. Weekly publishing workflow (ChatGPT → PR; GitHub Actions does the rest)
-**ChatGPT's job, and nothing else** (Sundays 10:00 Europe/Lisbon, web search on): research → build the weekly JSON → through a **write-capable GitHub MCP connector** (developer mode): create branch `week/<id>-<HHMM>` from `main`, commit `content/weeks/<id>.json`, open PR "Week <id> → <endsOn>". **No repo reads.** The full prompt (A2) is pasted into the scheduled task, because a task "can't access files you uploaded or stored in that project".
+## 10. Weekly publishing workflow (`/weekly` → PR; GitHub Actions does the rest)
+**`/weekly` (C5)**, a Claude Code skill (`.claude/skills/weekly/SKILL.md`) the user runs on Sundays: research (`prompts/weekly-task.md`, reading last week's file and the season files) → `content/weeks/<id>.json` → `npm run check-week` (CI's checks locally, including the Leek Duck completeness check) → review (`prompts/weekly-review.md`: fixes, fact check, official sources, rotation gaps, stable ids, review line) → branch `week/<id>-<HHMM>`, one commit, PR labelled `weekly-auto` → watches CI and fixes the file on the same branch until the report says it merges (at most three rounds). Typing `/weekly` is the approval for that push and PR; it never merges. It uses the user's own git/`gh` credentials. Details: `docs/publishing.md`.
+**Prompt drift**: the JSON carries `promptVersion`; CI warns if it differs from `prompts/VERSION` (the skill reads the prompts from the repo, so this only catches a stale run).
+
+*C3–C4 (replaced):* **ChatGPT's job, and nothing else** (Sundays 10:00 Europe/Lisbon, web search on): research → build the weekly JSON → through a **write-capable GitHub MCP connector** (developer mode): create branch `week/<id>-<HHMM>` from `main`, commit `content/weeks/<id>.json`, open PR "Week <id> → <endsOn>". **No repo reads.** The full prompt (A2) is pasted into the scheduled task, because a task "can't access files you uploaded or stored in that project".
 **Connector token**: fine-grained PAT scoped to this repo only — Contents RW + Pull requests RW, **no Workflows permission** (can't touch `.github/workflows/`). The PR author is you, so `pull_request` workflows run normally. Write actions may pause the task for approval → approve from the notification.
-**Prompt drift**: the JSON carries `promptVersion`; CI warns if it differs from `prompts/VERSION` (the task text is a copy; update it when the repo prompt changes).
 
 **GitHub Actions** (`.github/workflows/`):
-- `ci.yml` (`pull_request` + `workflow_dispatch`): typecheck · lint · test · validate · **link check** (fetch every source URL; 404/410 → fail, 403/other → warn) · build+prerender · contrast · **preview comment** (readable Markdown of the JSON: coverage table, verification counts, unresolved, season status, new/continuing vs previous week via identityKey) · **guard**: `weekly-auto` only if the PR *adds* exactly one `content/weeks/<id>.json`, `id` is a Sunday and no such file exists on `main`; else `manual`.
+- `ci.yml` (`pull_request` + `workflow_dispatch`): typecheck · lint · test · validate · **link check** (fetch every source URL; 404/410 → fail, 403/other → warn) · **Leek Duck check** (C5: every Leek Duck entry for the period and news window has an item or an explanation; blocks auto-merge) · build+prerender · contrast · **preview comment** (readable Markdown of the JSON: coverage table, verification counts, unresolved, season status, new/continuing vs previous week via identityKey) · **guard**: `weekly-auto` only if the PR *adds* exactly one `content/weeks/<id>.json`, `id` is a Sunday and no such file exists on `main`; else `manual`.
 - `automerge` job (last job in `ci.yml`, `weekly-auto` + all green): season step (§9) → `gh pr merge --squash --delete-branch` → `gh workflow run deploy.yml` (a `GITHUB_TOKEN` merge doesn't trigger `push` workflows).
 - `deploy.yml`: `push` main + `workflow_dispatch` → validate → build → `actions/deploy-pages`.
 - **Dedupe**: a second PR for an already-published week fails the guard → the workflow closes it with a comment.
-- **Failure**: PR stays open + red → GitHub email; site keeps last week + stale notice. Fix by editing the file in the PR or re-running the task.
+- **Failure**: PR stays open + red → GitHub email; site keeps last week + stale notice. Fix by editing the file in the PR or running `/weekly` again (it continues on the open PR).
 - `main` ruleset: PR required + required checks, no required reviews; repo-admin bypass.
-**Fallback** (connector or scheduling broken): run the prompt manually, take the attached file, upload it on a new branch in the GitHub web UI and open a PR → same path.
+**Fallback** (no Claude Code session): run `prompts/weekly-task.md` in any assistant with web access, save the JSON, upload it on a new branch in the GitHub web UI and open a PR → same path (it waits for the review line, so it merges only after a review commit or by hand).
 
 ## 11. Component architecture
 ```
@@ -298,7 +300,7 @@ lib: time/ · content/ (load, resolve, aggregate, latestWeek, prevNext) · seaso
 **Repo layout**
 ```
 content/{weeks,seasons}/   schema/ (generated)
-prompts/{weekly-task.md,VERSION,README.md}   (weekly-task.md = exact text pasted into the ChatGPT task)
+prompts/{weekly-task.md,weekly-review.md,VERSION,README.md}   (read by the /weekly skill, .claude/skills/weekly/)
 src/{app,pages,components/{layout,week,events,news,season,common},content,lib,theme}
 scripts/{validate-content,check-links,detect-season,propose-season,check-contrast,render-preview,guard}.ts
 tests/fixtures/{source/,weeks/2026-12-07.json,probe/,invalid/}   (source/ = raw backup of the dev investigation, not read by code; may be removed later)
@@ -349,6 +351,9 @@ Done when: ChatGPT opened a PR by itself; CI ran on it; the result is reviewed; 
 **C4 — Prompt tuning (repeatable, optional).** Fix rule gaps found in C3, bump `prompts/VERSION`, run again.
 Done when: one manual run passes with no rule errors and full coverage. Can be repeated any time.
 
+**C5 — Weekly run in Claude Code** (added 2026-12-12, after the simulated Sunday run PR #41). The `/weekly` skill replaces the ChatGPT tasks: research, local checks (`npm run check-week`), review, PR and CI fixes in one session the user starts. Pipeline fixes: the research-log check reads the first commit with items; ids an earlier week uses skip the naming warnings; the report recognizes news that became an event or rotation pool; a Leek Duck completeness check in PR helpers blocks auto-merge on unexplained misses.
+Done when: checks pass; a dry run (`/weekly <id> dryrun`) gets "dry run: would merge" from CI and scores at least as well as PR #41.
+
 #### Track W — Website (works on fixture/real files already in `content/weeks/`)
 **W1 — Design system + shell.** Tokens, self-hosted fonts, neutral theme, SiteLayout, header/nav, mobile menu, footer disclaimer, empty pages for This week / Events / News / Season.
 Done when: shell responsive at 360/768/1280, keyboard nav + visible focus, axe 0 serious/critical.
@@ -381,8 +386,8 @@ Done when: a `weekly-auto` PR merges + deploys unattended; a `manual` PR stays o
 **S3 — Season PRs.** `detect-season`, `propose-season`, contrast check, palette comment, CI dispatch on the season branch; repo setting "Allow GitHub Actions to create and approve pull requests" (you).
 Done when: a simulated new season opens a `season-proposal` PR that is **not** merged; a known season is ignored.
 
-**S4 — Schedule on.** You: create the ChatGPT scheduled task (Sundays 10:00 Europe/Lisbon) with the `prompts/weekly-task.md` text.
-Done when: one Sunday cycle runs end-to-end unattended (task → PR → checks → merge → deploy).
+**S4 — Weekly run on** (redefined in C5: no schedule; the user runs `/weekly` on Sundays).
+Done when: one real Sunday `/weekly` run goes end-to-end with no hand edits (run → PR → checks → auto-merge → deploy).
 
 **Later**: Archive list page, event detail pages, dark mode, display-tz selector, artwork revisit.
 
@@ -393,10 +398,11 @@ Testing (brief §13, adopted wholesale): data cases → F3–F5 · publishing ca
 2. Wrong time basis → `local` default, `zoned` only when the source names a zone; DST/zone edge tests.
 3. Large nested JSON written during research → schema file + validator + format-only retries; the probe measures this early.
 4. IP/trademark → disclaimer, no stored art. Not legal advice.
-5. **Unverified**: whether ChatGPT scheduled tasks can use custom write-capable MCP connectors, on which plan, and whether every write pauses for approval. Verify in C3 (manual run) before S4 (schedule); manual-upload fallback defined (§10).
-5b. Connector token leak → scoped to one repo, contents + PRs only, no Workflows permission; guard blocks anything except one new week file.
+5. *(C3, obsolete since C5)* **Unverified**: whether ChatGPT scheduled tasks can use custom write-capable MCP connectors, on which plan, and whether every write pauses for approval. Verify in C3 (manual run) before S4 (schedule); manual-upload fallback defined (§10).
+5b. *(C3, obsolete since C5)* Connector token leak → scoped to one repo, contents + PRs only, no Workflows permission; guard blocks anything except one new week file.
 5c. Prompt drift (task copy vs repo) → `promptVersion` warning in CI.
-5d. No previous-week context → identityKey matching at build; title drift could split one event into two → validator warns on near-duplicates.
+5d. No previous-week context → identityKey matching at build; title drift could split one event into two → validator warns on near-duplicates. C5: the run reads last week's file and keeps its ids.
+5e. (C5) `/weekly` runs with the user's credentials, so it could push more than the week file → skill rules limit it to its own branch and file; the guard labels any other PR `manual`; PR helpers still runs only the base branch's code.
 6. Schema churn → `schemaVersion`; prompts change in the same PR as schema.
 7. Overlap Sunday duplicates items → stable IDs + newest-wins aggregation.
 8. Prerender vs client clock → relative UI client-only.
@@ -414,7 +420,7 @@ Testing (brief §13, adopted wholesale): data cases → F3–F5 · publishing ca
 - D17 Footer disclaimer (§7). D18 Prompt set (Appendix A/B).
 
 ## 15. Unresolved questions
-None blocking F1. Verify in C3/S4: custom MCP connector usable from a ChatGPT *scheduled* task; approval-pause behaviour; schedule time zone (10:00 Europe/Lisbon).
+None blocking F1. Verify in C3/S4: custom MCP connector usable from a ChatGPT *scheduled* task; approval-pause behaviour; schedule time zone (10:00 Europe/Lisbon). (C3 verified the connector; C5 replaced the tasks with `/weekly`.)
 
 ## 16. Schema probe v1 results (run 2026-12-10, `probe-2026-12-13.json`)
 **Fixture files** (in `tests/fixtures/source/`, renamed in F1; contents unchanged): v1 `probe-2026-12-13.json` → `probe-v1-2026-12-13.rtf.json` (still RTF; cleaned in F5) · v2 `go-field-guide-weekly-2026-12-06.json` → `probe-v2-2026-12-06.json` · v3 `go-field-guide-weekly-2026-12-06 (1).json` → `probe-v3-2026-12-06.json` · preview `pokemon_go_weekly_briefing_2026-12-07_to_13.md` unchanged.
@@ -480,6 +486,7 @@ None blocking F1. Verify in C3/S4: custom MCP connector usable from a ChatGPT *s
 | Free-form output | Unconvertible | JSON against schema + validator |
 
 ### A2. `prompts/weekly-task.md` — the one prompt pasted into the ChatGPT scheduled task
+*(History: the plan for prompt 1. The current text is `prompts/weekly-task.md`, read by `/weekly` since C5.)*
 = Appendix B (v3, after the probe is reviewed) with these changes:
 - **Remove** the probe parts ("This run also tests the schema", `SCHEMA:` notes, file-attachment output).
 - **Season**: status is always "proposal-required" when a season is detected (registry unknown); CI decides known/new.

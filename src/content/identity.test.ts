@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { compareItems, identityKey, sameItem, titleOverlap, type Identifiable } from "./identity.ts";
+import { compareItems, identityKey, newsMovedTo, sameItem, titleOverlap, type Identifiable } from "./identity.ts";
+import type { NewsItem, Week } from "./schema/index.ts";
 
 const item = (id: string, title: string, category = "event", on = "2026-12-11"): Identifiable => ({
   id,
@@ -59,5 +60,33 @@ describe("compareItems", () => {
       current: [{ id: "b", status: "continuing", previousId: "b", matchedBy: "id" }],
       missing: ["a"],
     });
+  });
+});
+
+describe("newsMovedTo (PR #41: last week's news that became events or rotation pools)", () => {
+  const local = (at: string) => ({ kind: "local" as const, at });
+  const news = (id: string, title: string, start: string) => ({ id, title, occurs: { start: local(start), end: local(start) } }) as unknown as NewsItem;
+  const week = {
+    events: [
+      { id: "dynamax-eevee-during-max-monday-2026-12-14", title: "Dynamax Eevee during Max Monday", window: { start: local("2026-12-14T06:00") } },
+      { id: "choose-your-path-2026-12-15", title: "Choose Your Path", window: { start: local("2026-12-15T10:00") } },
+    ],
+    rotations: [
+      { title: "Five-star raid rotation", entries: [{ pokemon: [{ name: "Ho-Oh" }], window: { start: local("2026-12-16T06:00") } }] },
+      { title: "GO Battle League rotation", entries: [{ leagues: ["Ultra League: Mega Edition", "Holiday Cup: Great League Edition"], window: { start: local("2026-12-15T13:00") } }] },
+    ],
+  } as unknown as Week;
+
+  it.each([
+    [news("dynamax-eevee-during-max-monday-2026-12-14", "Dynamax Eevee during Max Monday", "2026-12-14T06:00"), 'event "Dynamax Eevee during Max Monday"'],
+    [news("choose-your-path-daydream-destinations-2026-12-15", "Choose Your Path: Daydream Destinations", "2026-12-15T10:00"), 'event "Choose Your Path"'],
+    [news("ho-oh-in-five-star-raid-battles-2026-12-16", "Ho-Oh in Five-Star Raid Battles", "2026-12-16T06:00"), 'rotation "Five-star raid rotation"'],
+    [news("ultra-league-mega-edition-and-holiday-cup-2026-12-15", "Ultra League: Mega Edition and Holiday Cup: Great League Edition", "2026-12-15T13:00"), 'rotation "GO Battle League rotation"'],
+  ])("%#: finds where it went", (item, where) => {
+    expect(newsMovedTo(item, week)).toBe(where);
+  });
+
+  it("is null when nothing this week starts that day with that name", () => {
+    expect(newsMovedTo(news("choose-your-path-daydream-destinations-2027-01-26", "Choose Your Path: Daydream Destinations", "2027-01-26T10:00"), week)).toBeNull();
   });
 });

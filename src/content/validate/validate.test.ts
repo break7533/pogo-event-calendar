@@ -20,6 +20,18 @@ const withoutListingWarnings = (issues: Issue[]) =>
 // Older runs predate the prose-time and rotation-id rules; the regression tests below ignore them.
 const withoutProseTimes = (issues: Issue[]) => issues.filter((issue) => issue.rule !== "prose-time" && issue.rule !== "rotation-id");
 
+describe("stable ids win over the naming rules", () => {
+  it("does not ask to rename an id an earlier week already uses (PR #41: Lugia, Therian Formes)", () => {
+    const renamed = (v1 as { news: { id: string }[] }).news[1]?.id ?? "";
+    const earlier = { id: "2026-12-06", news: [{ id: renamed }] };
+    const issues = validateContent({ weeks: [week(earlier, "2026-12-06.json"), week(v1, "2026-12-13.json")], seasons: [] });
+    const v1Lines = summary(issues.filter((issue) => issue.file === "content/weeks/2026-12-13.json"));
+    expect(v1Lines).not.toContain("warning slug-title news[1].id");
+    // Without the earlier week the same id still gets the warning.
+    expect(summary(validateContent({ weeks: [week(v1, "2026-12-13.json")], seasons: [] }))).toContain("warning slug-title news[1].id");
+  });
+});
+
 describe("probe runs (real model output)", () => {
   it("v3 has no errors, only two schedule/overview pages and a missing Sunday Max Battle pool", () => {
     expect(summary(withoutProseTimes(validateContent({ weeks: [week(v3, "2026-12-06.json")], seasons: [] })))).toEqual([

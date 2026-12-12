@@ -5,8 +5,11 @@
  */
 import type { Verdict } from "./guard.ts";
 
-/** Lines the fix task adds once it has reviewed the week (prompts/weekly-fix.md). */
-export const REVIEW_LINES = ["Reviewed by the weekly fix task", "Fixed after review by the weekly fix task"];
+/**
+ * Lines the review step adds once it has reviewed the week: /weekly's review (C5,
+ * prompts/weekly-review.md) and, for older PRs, the ChatGPT fix task.
+ */
+export const REVIEW_LINES = ["Reviewed by the weekly review", "Reviewed by the weekly fix task", "Fixed after review by the weekly fix task"];
 
 /** A branch ending like this gets the full decision but is never merged (S2 test PRs). */
 export const DRY_RUN_SUFFIX = "-dryrun";
@@ -21,6 +24,8 @@ export type MergeInput = {
   researchLogWarnings: number;
   /** Source links that returned 404/410; null when links were not checked. */
   brokenLinks: number | null;
+  /** leekduck-missing warnings: Leek Duck entries the week neither covers nor explains; null when the list could not be read. */
+  leekDuckMissing: number | null;
   /** The week file's validationSummary.warnings has a review line. */
   reviewed: boolean;
 };
@@ -41,7 +46,9 @@ export function decideMerge(input: MergeInput): MergeDecision {
   if (input.brokenLinks === null) blockers.push("links not checked");
   else if (input.brokenLinks > 0) blockers.push(`${input.brokenLinks} broken link${input.brokenLinks === 1 ? "" : "s"}`);
   if (input.researchLogWarnings > 0) blockers.push(`${input.researchLogWarnings} research-log warning${input.researchLogWarnings === 1 ? "" : "s"}`);
-  if (!input.reviewed) blockers.push("review line from the weekly fix task");
+  if (input.leekDuckMissing === null) blockers.push("Leek Duck list not checked");
+  else if (input.leekDuckMissing > 0) blockers.push(`${input.leekDuckMissing} Leek Duck item${input.leekDuckMissing === 1 ? "" : "s"} missing`);
+  if (!input.reviewed) blockers.push("review line from the weekly review");
   return { merge: blockers.length === 0, dryRun: input.branch.endsWith(DRY_RUN_SUFFIX), blockers };
 }
 

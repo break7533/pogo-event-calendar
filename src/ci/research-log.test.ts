@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { parseResearchLog, researchLogIssues } from "./research-log.ts";
+import { parseResearchLog, researchLogIssues, researchVersionOf } from "./research-log.ts";
 
 // Shape of the PR #24 body (prompt 4): the Champions Celebration id was logged but never written.
 const body = [
@@ -75,3 +75,14 @@ describe("researchLogIssues with the research commit's version (fix-task renames
   });
 });
 
+
+describe("researchVersionOf", () => {
+  it("skips placeholder commits (PR #41: `{}`, then a stub, then the research)", () => {
+    const research = { ...week, events: [{ id: "lugia-in-five-star-raid-battles-2026-12-23" }] };
+    expect(researchVersionOf([{}, { version: 1 }, research, week])).toBe(research);
+  });
+
+  it("is undefined when no version has items", () => {
+    expect(researchVersionOf([{}, null, "text"])).toBeUndefined();
+  });
+});

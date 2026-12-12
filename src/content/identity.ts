@@ -108,3 +108,32 @@ export function compareWeeks(previous: Week, current: Week): { events: WeekCompa
     news: compareItems(previous.news.map(newsIdentity), current.news.map(newsIdentity)),
   };
 }
+
+/** Every word of `name` (stop words aside) appears in `title`. */
+const namesAll = (title: string, name: string) => {
+  const words = titleTokens(title);
+  const named = titleTokens(name);
+  return named.size > 0 && [...named].every((word) => words.has(word));
+};
+
+/**
+ * Where last week's news item went when it is no longer news this week: an event with its id,
+ * or one starting the same day whose title it names, or a rotation pool starting that day whose
+ * Pokémon or leagues it names ("Ho-Oh in Five-Star Raid Battles" → the five-star rotation).
+ * Null when it is gone. Used by the PR report, so moved items are not flagged as omitted.
+ */
+export function newsMovedTo(item: NewsItem, week: Week): string | null {
+  const day = startKey(item.occurs.start);
+  const event =
+    week.events.find((candidate) => candidate.id === item.id) ??
+    week.events.find((candidate) => startKey(candidate.window.start) === day && (namesAll(item.title, candidate.title) || titleOverlap(item.title, candidate.title) >= TITLE_OVERLAP));
+  if (event) return `event "${event.title}"`;
+  for (const rotation of week.rotations) {
+    for (const entry of rotation.entries) {
+      if (startKey(entry.window.start) !== day) continue;
+      const names = [...(entry.pokemon ?? []).map((pokemon) => pokemon.name), ...(entry.leagues ?? [])];
+      if (names.some((name) => namesAll(item.title, name))) return `rotation "${rotation.title}"`;
+    }
+  }
+  return null;
+}

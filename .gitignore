@@ -37,3 +37,9 @@ Thumbs.db
 test-results/
 playwright-report/
 blob-report/
+
+# /weekly skill scratch files (research log, PR body)
+.weekly/
+
+# Claude Code local settings
+.claude/settings.local.json

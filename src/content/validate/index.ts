@@ -25,8 +25,22 @@ function parse<T>(schema: z.ZodType<T>, file: ContentFile, report: Report): T | 
   return null;
 }
 
+type Loose = Record<string, unknown>;
+const looseList = (value: unknown): Loose[] => (Array.isArray(value) ? (value as Loose[]) : []);
+
+/** A raw week file's id and item ids; works on files that fail the schema too. */
+function rawWeekIds(data: unknown): { weekId: string | null; ids: string[] } {
+  const week = (data && typeof data === "object" ? data : {}) as Loose;
+  const items = [...looseList(week.events), ...looseList(week.rotations), ...looseList(week.news)];
+  return { weekId: typeof week.id === "string" ? week.id : null, ids: items.flatMap((item) => (typeof item.id === "string" ? [item.id] : [])) };
+}
+
 export function validateContent(input: ContentInput): Issue[] {
   const issues: Issue[] = [];
+  const weekIds = input.weeks.map((file) => rawWeekIds(file.data));
+  /** Item ids of every week file before `weekId`. */
+  const earlierIds = (weekId: string) =>
+    new Set(weekIds.flatMap((entry) => (entry.weekId !== null && entry.weekId < weekId ? entry.ids : [])));
 
   const seasons: { file: string; season: Season; report: Report }[] = [];
   for (const file of input.seasons) {
@@ -45,7 +59,7 @@ export function validateContent(input: ContentInput): Issue[] {
     const version = input.promptVersion === undefined ? {} : { promptVersion: input.promptVersion };
     const week = parse(WeekSchema, file, report);
     if (week) {
-      validateWeek(week, { file: file.file, seasonIds, report, ...version });
+      validateWeek(week, { file: file.file, seasonIds, report, earlierIds: earlierIds(week.id), ...version });
       weeks.push({ file: file.file, week, report });
       continue;
     }
@@ -63,6 +77,7 @@ export function validateContent(input: ContentInput): Issue[] {
       file: file.file,
       seasonIds,
       report: remapped,
+      earlierIds: earlierIds(salvage.week.id),
       partial: { sections: salvage.sections, ids: salvage.ids },
       ...version,
     });

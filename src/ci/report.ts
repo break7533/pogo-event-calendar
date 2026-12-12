@@ -3,7 +3,7 @@
  * changed week, compared with the previous week. Posted as one sticky PR comment.
  */
 import { getCategory } from "../content/categories.ts";
-import { compareWeeks, type WeekComparison } from "../content/identity.ts";
+import { compareWeeks, newsMovedTo, type WeekComparison } from "../content/identity.ts";
 import { COVERAGE_AREAS, type Week } from "../content/schema/index.ts";
 import type { Issue } from "../content/validate/index.ts";
 import { endEdge, formatPeriod, formatTimePoint, formatWindow, startEdge, type TimeWindow } from "../lib/time/index.ts";
@@ -81,28 +81,46 @@ function linkProblems(links: LinkResult[] | null, labels: Map<string, string>): 
 function comparisonLines(week: Week, previous: { file: string; week: Week }): string[] {
   const { events, news } = compareWeeks(previous.week, week);
   const periodStart = startEdge({ kind: "date", on: week.startsOn }, "Etc/UTC") ?? 0;
-  const describe = (label: string, comparison: WeekComparison, titles: Map<string, string>, previousWindows: Map<string, TimeWindow>) => {
+  const describe = (
+    label: string,
+    comparison: WeekComparison,
+    titles: Map<string, string>,
+    previousWindows: Map<string, TimeWindow>,
+    movedTo: (id: string) => string | null = () => null,
+  ) => {
     const fresh = comparison.current.filter((match) => match.status === "new").map((match) => titles.get(match.id) ?? match.id);
     const renamed = comparison.current
       .filter((match) => match.matchedBy === "identity")
       .map((match) => `${titles.get(match.id) ?? match.id} (id was \`${match.previousId}\`)`);
-    const gone = comparison.missing.map((id) => {
-      const window = previousWindows.get(id);
-      const end = window ? endEdge(window.end, "Etc/UTC") : null;
-      return end !== null && end <= periodStart ? `\`${id}\` (ended)` : `\`${id}\` (**still running or upcoming: omitted?**)`;
+    const moved = comparison.missing.flatMap((id) => {
+      const where = movedTo(id);
+      return where ? [`\`${id}\` → ${where}`] : [];
     });
+    const gone = comparison.missing
+      .filter((id) => movedTo(id) === null)
+      .map((id) => {
+        const window = previousWindows.get(id);
+        const end = window ? endEdge(window.end, "Etc/UTC") : null;
+        return end !== null && end <= periodStart ? `\`${id}\` (ended)` : `\`${id}\` (**still running or upcoming: omitted?**)`;
+      });
     const continuing = comparison.current.length - fresh.length;
     return [
-      `- **${label}:** ${fresh.length} new, ${continuing} continuing, ${gone.length} not carried over.`,
+      `- **${label}:** ${fresh.length} new, ${continuing} continuing, ${moved.length ? `${moved.length} moved, ` : ""}${gone.length} not carried over.`,
       ...(fresh.length ? [`  - New: ${fresh.join(" · ")}`] : []),
       ...(renamed.length ? [`  - Matched by identity, not id: ${renamed.join(" · ")}`] : []),
+      ...(moved.length ? [`  - Now an event or rotation pool: ${moved.join(" · ")}`] : []),
       ...(gone.length ? [`  - Not carried over: ${gone.join(" · ")}`] : []),
     ];
+  };
+  const previousNews = new Map(previous.week.news.map((item) => [item.id, item]));
+  const newsMoved = (id: string) => {
+    const item = previousNews.get(id);
+    return item ? newsMovedTo(item, week) : null;
   };
   return [
     `#### Compared with ${previous.week.id} (\`${previous.file}\`)`,
     ...describe("Events", events, new Map(week.events.map((event) => [event.id, event.title])), new Map(previous.week.events.map((event) => [event.id, event.window]))),
-    ...describe("News", news, new Map(week.news.map((item) => [item.id, item.title])), new Map(previous.week.news.map((item) => [item.id, item.occurs]))),
+    ...describe("News", news, new Map(week.news.map((item) => [item.id, item.title])), new Map(previous.week.news.map((item) => [item.id, item.occurs])), newsMoved),
   ];
 }
 

@@ -19,8 +19,8 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 
 ## Always ask first
 
-- Before every push, merge or PR creation.
-- Before any GitHub setting change (visibility, Pages, rulesets, Actions permissions) or ChatGPT task/connector change. The user makes these changes.
+- Before every push, merge or PR creation. Exception: a `/weekly` run pushes its `week/…` branch and opens its PR without asking (the user typing `/weekly` is the approval); it never merges.
+- Before any GitHub setting change (visibility, Pages, rulesets, Actions permissions). The user makes these changes.
 - Before touching a published file in `content/weeks/` (only `corrections[]`, via manual PR) or anything in `content/seasons/`.
 
 ## Stack and commands
@@ -58,12 +58,19 @@ GO Field Guide: unofficial Pokémon GO weekly briefing + event calendar. Static 
 
 ## CI and PRs (`docs/publishing.md`)
 
-- `.github/workflows/ci.yml`: job **Checks** (runs the PR's code, read-only token) and job **PR helpers** (guard label, link check, sticky preview comment; write token for labels/comments only).
+- `.github/workflows/ci.yml`: job **Checks** (runs the PR's code, read-only token) and job **PR helpers** (guard label, link check, Leek Duck check, sticky preview comment; write token for labels/comments only).
 - PR helpers run the **base** branch's `scripts/pr-report.ts` and `src/ci/` against the PR head as data. Never change that job to run code from the PR head.
 - A change to `src/ci/` or `scripts/pr-report.ts` only takes effect on PRs opened after it is merged. To test one before merging, open a throwaway PR whose base is the phase branch.
 - Actions are pinned by commit SHA with the version in a comment.
-- `ci.yml` job **Auto-merge** (S2) merges a `weekly-auto` PR only when PR helpers' decision says so (`src/ci/automerge.ts`: no errors, no broken links, no `research-log` warnings, the fix task's review line); it runs no PR code. Branches ending in `-dryrun` never merge.
+- `ci.yml` job **Auto-merge** (S2) merges a `weekly-auto` PR only when PR helpers' decision says so (`src/ci/automerge.ts`: no errors, no broken links, no `research-log` warnings, Leek Duck list read with nothing missing, the review line); it runs no PR code. Branches ending in `-dryrun` never merge.
 - `.github/workflows/season.yml` (S3) proposes `content/seasons/<id>.json` for a new detected season as a `season-proposal` PR, on merges to `main` and manual runs; it never merges.
+
+## Weekly run (`/weekly`, C5)
+
+- `.claude/skills/weekly/SKILL.md`: the user runs `/weekly` on Sundays (`/weekly <id> dryrun` for a test). It follows `prompts/weekly-task.md` (research, delivery) and `prompts/weekly-review.md` (review, CI fixes), and changes only `content/weeks/<id>.json` on its own branch. Research log and PR body go to `.weekly/` (git-ignored).
+- `npm run check-week -- <id> [--log <file>]` runs CI's checks on the local file (validation, research log, links, Leek Duck list) and prints the auto-merge decision. Needs the sandbox off (network).
+- Leek Duck check (`src/ci/leekduck.ts`): every Leek Duck entry for the period and the 35-day news window needs an item or a `Leek Duck: left out <title>: <reason>.` line in `validationSummary.warnings`. Fixture `tests/fixtures/leekduck/`.
+- Ids that an earlier week uses are stable: the `slug-title` / `id-date` warnings skip them.
 
 ## Times (`docs/time-semantics.md`)
 
