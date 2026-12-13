@@ -52,10 +52,15 @@ describe("WeekPage", () => {
   it("names the detected season and lists deadlines in time order", () => {
     render(<MemoryRouter><WeekPage week={real} /></MemoryRouter>);
     expect(screen.getByText("Daydream Destinations")).toBeInTheDocument();
-    const times = within(screen.getByRole("region", { name: "Expiring" }))
-      .getAllByRole("listitem")
-      .map((item) => item.querySelector("time")?.getAttribute("datetime") ?? "");
-    expect(times).toEqual([...times].sort());
+    // Deadlines are grouped by urgency against the real clock (passed ones fold away at the end),
+    // so the order is checked inside each group, and every deadline is listed once.
+    const region = screen.getByRole("region", { name: "Expiring" });
+    const datetime = (item: HTMLElement) => item.querySelector("time")?.getAttribute("datetime") ?? "";
+    for (const list of within(region).getAllByRole("list", { hidden: true })) {
+      const times = within(list).getAllByRole("listitem", { hidden: true }).map(datetime);
+      expect(times).toEqual([...times].sort());
+    }
+    expect(within(region).getAllByRole("listitem", { hidden: true })).toHaveLength(real.deadlines.length);
   });
 
   it.each([
