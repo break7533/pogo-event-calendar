@@ -2,16 +2,25 @@ import { render, screen, within } from "@testing-library/react";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectedTextsAt, normalize, readCoverageRows } from "../../../tests/support/coverage.ts";
 import { readFixture } from "../../../tests/support/fixtures.ts";
 import { VERIFICATION_NOTICES } from "../../content/labels.ts";
 import { WeekSchema, type Week } from "../../content/schema/index.ts";
 import { NewsPage } from "../../pages/NewsPage.tsx";
 import { WeekPage } from "../../pages/WeekPage.tsx";
+import { civilToInstant, getViewerTimeZone } from "../../lib/time/index.ts";
 
 const real = WeekSchema.parse(JSON.parse(await readFile(path.resolve(import.meta.dirname, "../../../content/weeks/2026-12-06.json"), "utf8")));
 const fixture = WeekSchema.parse(await readFixture("weeks/2026-12-07.json"));
+
+// These tests check the briefing as written, so the clock is pinned before both weeks start: the
+// live view of the latest week (folds, promoted events, W9) is covered in WeekHistory.test.tsx.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(civilToInstant({ year: 2026, month: 12, day: 1, hour: 12, minute: 0 }, getViewerTimeZone()));
+});
+afterEach(() => vi.useRealTimers());
 
 // The dev fixture is not a published week, so the aggregation skips it: build its News page entries here.
 const fixtureNews = fixture.news.map((item) => ({

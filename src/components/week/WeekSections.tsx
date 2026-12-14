@@ -1,9 +1,10 @@
-import { ArrowRight, Info } from "lucide-react";
+import { ArrowRight, CircleCheck, Info } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { getCategory, type CategoryId } from "../../content/categories.ts";
 import { entryName, simultaneousLabel, VERIFICATION_NOTICES } from "../../content/labels.ts";
 import { windowLiveStatus } from "../../content/live.ts";
+import { featuredEvents, liveFeatured, livePriorities, type LivePriority } from "../../content/liveWeek.ts";
 import type { Event, Rotation, RotationEntry, Verification, Week } from "../../content/schema/index.ts";
 import { formatDate, startEdge } from "../../lib/time/index.ts";
 import { Disclosure } from "../common/Disclosure.tsx";
@@ -48,15 +49,19 @@ export function VerificationNotice({ level }: { level: Verification }) {
 
 const startKey = (event: Event) => startEdge(event.window.start, "Etc/UTC") ?? Number.NEGATIVE_INFINITY;
 
-/** The featured events (featuredEventIds, in order). */
-export function featuredEvents(week: Week): Event[] {
-  const byId = new Map(week.events.map((event) => [event.id, event]));
-  return week.featuredEventIds.flatMap((id) => byId.get(id) ?? []);
+/**
+ * The featured events: the briefing's own (featuredEventIds, in order) before mount and on older
+ * weeks; on the latest week, after mount, without the ended ones and with promoted events in
+ * their slots (W9, liveFeatured).
+ */
+function useFeatured(week: Week): Event[] {
+  const clock = useLiveClock();
+  return clock ? liveFeatured(week, clock) : featuredEvents(week);
 }
 
 /** Feature cards, in featured order, with the chip legend. */
 export function WeekFeatured({ week }: { week: Week }) {
-  const featured = featuredEvents(week);
+  const featured = useFeatured(week);
   if (featured.length === 0) return null;
   const hasShiny = featured.some((event) => event.encounters?.some((group) => group.pokemon.some((pokemon) => pokemon.shiny?.availability === "available")));
   return (
@@ -83,7 +88,7 @@ function useIsOver() {
 export function WeekOtherEvents({ week }: { week: Week }) {
   const isOver = useIsOver();
   const [category, setCategory] = useState<CategoryId | null>(null);
-  const featuredIds = new Set(week.featuredEventIds);
+  const featuredIds = new Set(useFeatured(week).map((event) => event.id));
   const others = week.events
     .filter((event) => !featuredIds.has(event.id) && !(event.category === "go-pass" && event.pass))
     .sort((a, b) => startKey(a) - startKey(b));
@@ -330,18 +335,24 @@ export function WeekPasses({ week }: { week: Week }) {
 
 /** Worth doing (W8: right after the highlights, on the sand band): priorities with reasons, recommendation, bottom line. */
 export function WeekPriorities({ week }: { week: Week }) {
-  const priorities = [...week.priorities].sort((a, b) => a.rank - b.rank);
+  const clock = useLiveClock();
+  // On the latest week, after mount, priorities whose items have all ended move last (W9).
+  const priorities: LivePriority[] = clock
+    ? livePriorities(week, clock)
+    : [...week.priorities].sort((a, b) => a.rank - b.rank).map((priority) => ({ ...priority, ended: false }));
   if (priorities.length === 0 && !week.recommendation && !week.bottomLine) return null;
+  let position = 0;
   return (
     <Section id="worth-doing" title="Worth doing">
       {priorities.length > 0 ? (
         <ol className={styles.priorities}>
           {priorities.map((priority) => (
-            <li key={priority.rank} className={styles.priority}>
+            <li key={priority.rank} className={styles.priority} {...(priority.ended ? { "data-ended": "" } : {})}>
               <span className={styles.priorityRank} aria-hidden="true">
-                {priority.rank}
+                {priority.ended ? <CircleCheck size={18} strokeWidth={2} /> : ++position}
               </span>
               <span className={styles.priorityText}>
+                {priority.ended ? <span className={styles.priorityEnded}>Ended</span> : null}
                 <strong className={styles.priorityTitle}>{priority.title}</strong>
                 <span className={styles.priorityReason}>{priority.reason}</span>
               </span>

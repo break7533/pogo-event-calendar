@@ -3202,6 +3202,12 @@
       "checkedAt": "2026-12-13"
     }
   ],
+  "corrections": [
+    {
+      "on": "2026-12-14",
+      "text": "adidas × Pokémon Timed Research: the start time shown (25 September, 10:00) is not from a source. The official post gives September 25, 2026 as the start date without a time."
+    }
+  ],
   "validationSummary": {
     "checkedAt": "2026-12-13T21:57:46Z",
     "checkedBy": "model",
