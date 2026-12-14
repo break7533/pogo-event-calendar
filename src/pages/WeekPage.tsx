@@ -61,7 +61,7 @@ function WeekContent({ week, previous, next, isLatest, newIds }: Required<Props>
         <RightNow week={week} />
       </Container>
       <Container className={styles.top}>
-        <Highlights highlights={week.highlights} />
+        <Highlights week={week} />
         {shared ? <VerificationNotice level={shared} /> : null}
       </Container>
       <Band tone="sand" className={styles.worth}>

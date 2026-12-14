@@ -1,6 +1,7 @@
 // "/weeks/:id" behavior (W4): prev/next at both ends, notices, live labels only on the latest week.
 // W8: the Right now panel and the folds for what is over.
 import { render, screen, within } from "@testing-library/react";
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { MemoryRouter } from "react-router";
@@ -119,8 +120,47 @@ describe("right now and what is over (W8)", () => {
   it("unfolds the days once the week is over, and folds its passed deadlines", () => {
     const { container } = renderAt(afterTheWeek());
     expect(screen.getByRole("region", { name: "Key dates" })).toBeInTheDocument();
-    expect(folds(container)).toEqual(["Passed (1)", "Already over (1)", "Already over (1)", "Already over (1)", "Already over (4)"]);
+    // Community Day was featured; once it has ended it folds with the other events (W9).
+    expect(folds(container)).toEqual(["Passed (1)", "Already over (1)", "Already over (1)", "Already over (1)", "Already over (5)"]);
     const expiring = screen.getByRole("region", { name: "Expiring" });
     expect(expiring.querySelector("details[data-over]")).toHaveTextContent("Kingambit");
+  });
+});
+
+describe("what has ended leaves the top (W9)", () => {
+  const thisWeek = WeekSchema.parse(JSON.parse(readFileSync(path.resolve(import.meta.dirname, "../../content/weeks/2026-12-13.json"), "utf8")));
+  /** Monday 14 Dec, 09:00: Community Day (featured, highlight 2, priority 1) has ended. */
+  const monday = () => civilToInstant({ year: 2026, month: 12, day: 14, hour: 9, minute: 0 }, getViewerTimeZone());
+  const renderWeek = (isLatest: boolean) => {
+    vi.setSystemTime(monday());
+    return render(
+      <MemoryRouter>
+        <WeekPage week={thisWeek} isLatest={isLatest} />
+      </MemoryRouter>,
+    );
+  };
+  const featuredTitles = () => within(screen.getByRole("region", { name: "Featured" })).getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent);
+
+  it("moves an ended featured event to Already over and promotes the next ranked event", () => {
+    renderWeek(true);
+    expect(featuredTitles()).toEqual(["Clone Special Raid Day", "Pokémon Champions Celebration Event 2026", "Ho-Oh Raid Hour"]);
+    const over = within(screen.getByRole("region", { name: "Other events" })).getByText(/^Already over/).closest("details");
+    expect(over).toHaveTextContent("December Community Day 2026");
+    expect(within(screen.getByRole("region", { name: "Other events" })).queryAllByRole("heading", { name: "Ho-Oh Raid Hour" })).toHaveLength(0);
+  });
+
+  it("replaces the ended highlight and moves the ended priority last", () => {
+    renderWeek(true);
+    const highlights = within(screen.getByRole("region", { name: "Highlights" })).getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent);
+    expect(highlights).toEqual(["Clone Special Raid Day", "Ho-Oh in five-star raids", "Ho-Oh Raid Hour"]);
+    const priorities = within(screen.getByRole("region", { name: "Worth doing" })).getAllByRole("listitem");
+    expect(priorities.at(-1)).toHaveTextContent(/^EndedCommunity Day evolutions/);
+    expect(priorities.at(-1)).toHaveAttribute("data-ended");
+  });
+
+  it("leaves older weeks as the briefing wrote them", () => {
+    renderWeek(false);
+    expect(featuredTitles()).toEqual(["Clone Special Raid Day", "December Community Day 2026", "Pokémon Champions Celebration Event 2026"]);
+    expect(within(screen.getByRole("region", { name: "Highlights" })).getAllByRole("heading", { level: 3 })[1]).toHaveTextContent("Community Day, day two");
   });
 });
