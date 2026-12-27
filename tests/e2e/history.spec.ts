@@ -7,8 +7,9 @@ test.skip(!latestWeek, "no published week in content/weeks/");
 
 const period = (startsOn: string, endsOn: string) => {
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const [, m1, d1] = startsOn.split("-").map(Number) as [number, number, number];
-  const [, m2, d2] = endsOn.split("-").map(Number) as [number, number, number];
+  const [y1, m1, d1] = startsOn.split("-").map(Number) as [number, number, number];
+  const [y2, m2, d2] = endsOn.split("-").map(Number) as [number, number, number];
+  if (y1 !== y2) return `${d1} ${months[m1 - 1]} ${y1} – ${d2} ${months[m2 - 1]} ${y2}`;
   return m1 === m2 ? `${d1}–${d2} ${months[m2 - 1]}` : `${d1} ${months[m1 - 1]} – ${d2} ${months[m2 - 1]}`;
 };
 
